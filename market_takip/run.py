@@ -11,6 +11,11 @@ from typing import Any, Callable
 
 from .config import load_config
 from .connectors.a101 import run_a101
+from .connectors.a101_app import (
+    A101_APP_QUERY_LABEL,
+    _app_cfg,
+    search_a101_app_for_queries,
+)
 from .connectors.akakce import search_akakce_for_queries
 from .connectors.base import PoliteHttpClient
 from .connectors.bim import run_bim
@@ -43,6 +48,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--force-brochures", action="store_true", help="Broşür HTML önbelleğini yoksayıp yeniden çek")
     parser.add_argument("--no-yunus-verify", action="store_true", help="Öne çıkan ürünler için Yunus hedefli aramasını atla")
     parser.add_argument("--no-verify", action="store_true", help="Öne çıkan ürünler için 3'lü dış fiyat doğrulamasını atla")
+    parser.add_argument("--no-a101-app", action="store_true", help="Öne çıkan fırsatlar için Android A101 uygulaması doğrulamasını atla")
     parser.add_argument("--notify", action="store_true", help="Yeni Extreme fırsatlar için push/Telegram bildirimi gönder")
     parser.add_argument("--max-posters", type=int, default=None, help="Tek çalıştırmada okunacak maksimum yeni afiş sayısı")
     parser.add_argument("--config", default=None, help="config.yaml dosya yolu")
@@ -191,16 +197,20 @@ def main(argv: list[str] | None = None) -> int:
 
         evaluated = evaluate_offers(all_offers, cfg, db=db, today=today)
 
-        # 3-way parallel verification (Market Fiyatı + Akakçe + Yunus) for ALL worth-listing deals
+        # Parallel verification (Market Fiyatı + Akakçe + Yunus + Android A101 App) for ALL worth-listing deals
         if not args.report_only and not args.no_verify:
+            a1cfg = _app_cfg(cfg)
             seen_mf = db.load_searched_queries("marketfiyati.org.tr", max_age_hours=24)
             seen_ak = db.load_searched_queries("Akakçe (Web)", max_age_hours=24)
             seen_yn = db.load_searched_queries("Yunus Online", max_age_hours=24)
+            seen_a1 = db.load_searched_queries(A101_APP_QUERY_LABEL, max_age_hours=int(a1cfg["cache_hours"]))
 
             worth_deals = list(evaluated["extreme"]) + list(evaluated["normal"]) + list(evaluated["upcoming"])
             mf_queries: list[str] = []
             ak_queries: list[str] = []
             yn_queries: list[str] = []
+            a1_queries: list[str] = []
+            a1_max_queries = int(a1cfg.get("max_queries", 30))
 
             for e in worth_deals:
                 q = build_yunus_query(e.offer.brand, e.offer.product_name)
@@ -219,6 +229,14 @@ def main(argv: list[str] | None = None) -> int:
                     and len(yn_queries) < 30
                 ):
                     yn_queries.append(q)
+                if (
+                    a1cfg.get("enabled", True)
+                    and not args.no_a101_app
+                    and q not in seen_a1
+                    and q not in a1_queries
+                    and len(a1_queries) < a1_max_queries
+                ):
+                    a1_queries.append(q)
 
             verify_jobs: list[tuple[str, str, Callable[[], tuple[list[Any], list[tuple[str, int]]]]]] = []
             if mf_queries:
@@ -245,10 +263,18 @@ def main(argv: list[str] | None = None) -> int:
                         lambda qs=yn_queries: search_yunus_for_queries(qs, http_client, snack_filter, today=today),
                     )
                 )
+            if a1cfg.get("enabled", True) and not args.no_a101_app and a1_queries:
+                verify_jobs.append(
+                    (
+                        A101_APP_QUERY_LABEL,
+                        f"A101 Uygulama ({len(a1_queries)})",
+                        lambda qs=a1_queries: search_a101_app_for_queries(qs, snack_filter, cfg, today=today),
+                    )
+                )
 
             if verify_jobs:
                 print(
-                    "  [3'lü doğrulama] " + " + ".join(lbl for _, lbl, _ in verify_jobs) + " paralel sorgulanıyor...",
+                    "  [Dış doğrulama] " + " + ".join(lbl for _, lbl, _ in verify_jobs) + " paralel sorgulanıyor...",
                     flush=True,
                 )
                 extra_all: list[Any] = []

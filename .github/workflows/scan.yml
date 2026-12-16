@@ -46,12 +46,22 @@ jobs:
           pip install -r requirements.txt
           playwright install --with-deps chromium
 
+      - name: Tailscale özel ağına bağlan (A101 telefonu için)
+        if: ${{ secrets.TS_OAUTH_CLIENT_ID != '' && secrets.TS_OAUTH_SECRET != '' }}
+        uses: tailscale/github-action@v3
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
+
       - name: Market taramasını çalıştır
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          A101_REMOTE_URL: ${{ secrets.A101_REMOTE_URL }}
+          A101_REMOTE_TOKEN: ${{ secrets.A101_REMOTE_TOKEN }}
           PUBLIC_APP_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: |
           FLAGS="--notify"

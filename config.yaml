@@ -503,3 +503,18 @@ filters:
     - "yoga"
     - "barfiks"
     - "halter"
+
+# Android A101 Uygulaması (ADB otomasyonu) doğrulama ayarları
+a101_app:
+  enabled: true
+  backend: "auto"             # auto | u2 | adb (u2 çok daha hızlıdır)
+  demo_path: "C:/Users/reco/.gemini/antigravity/scratch/a101-android-demo"
+  serial: "16f6c281"          # Belirli cihaz seri numarası (boş bırakılırsa hazır ilk cihaz)
+  max_queries: 30             # Tek çalışmada telefonda aranacak maksimum benzersiz sorgu
+  max_items_per_query: 12     # Uygulamadan sorgu başına okunacak ham kart sayısı
+  max_scrolls: 0              # Uygulama içi kaydırma sayısı (0 = en hızlı, yalnızca ilk ekran)
+  max_per_query: 6            # Filtre sonrası sorgu başına saklanacak maksimum ürün
+  cache_hours: 12             # Aynı sorgunun tekrar aranmaması için önbellek süresi (saat)
+  remote_url: ""              # Opsiyonel: Tailscale/LAN telefon adresi (veya A101_REMOTE_URL env, ör. http://100.x.y.z:8765)
+  remote_token: ""            # Repoda boş bırakın; A101_REMOTE_TOKEN ortam değişkeni / GitHub Secret kullanın
+  remote_timeout_sec: 300     # Uzak telefon toplu sorgu zaman aşımı (sn)
