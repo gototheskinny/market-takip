@@ -95,10 +95,11 @@ def export_web_data(
         },
         "markets": markets_out,
         "vision": {
-            "model": cfg.get("gemini", {}).get("model", "gemini-3.5-flash-lite"),
+            "model": cfg.get("gemini", {}).get("model", "gemini-3.1-flash-lite"),
             "cache_hits": int(vision_stats.get("cache_hits", 0)),
             "api_calls": int(vision_stats.get("api_calls", 0)),
             "errors": int(vision_stats.get("errors", 0)),
+            "last_error": str(vision_stats.get("last_error") or "")[:200],
         },
         "filtered": dict(sorted(total_filtered.items())),
         "deals": {

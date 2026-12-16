@@ -4,6 +4,7 @@ import base64
 import hashlib
 import json
 import os
+import random
 import sys
 import threading
 import time
@@ -83,13 +84,33 @@ BATCH_POSTER_PROMPT = (
 
 RETRYABLE_MARKERS = (
     "503",
+    "502",
+    "504",
     "429",
+    "error code: 500",
     "unavailable",
     "resource_exhausted",
+    "rate limit",
     "timeout",
     "timed out",
+    "readtimeout",
+    "connecttimeout",
+    "apitimeouterror",
+    "apiconnectionerror",
+    "connecterror",
+    "readerror",
+    "remoteprotocolerror",
+    "internalservererror",
     "high demand",
     "overloaded",
+)
+
+MINIMAL_THINKING_MODELS = frozenset(
+    {
+        "gemini-3.1-flash-lite",
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash",
+    }
 )
 
 
@@ -177,7 +198,7 @@ class PosterVisionExtractor:
         self.snack_filter = snack_filter
         self.http_client = http_client
         g_cfg = cfg.get("gemini", {})
-        self.model: str = g_cfg.get("model", "gemini-3.5-flash-lite")
+        self.model: str = g_cfg.get("model", "gemini-3.1-flash-lite")
         self.fallback_model: str = g_cfg.get("fallback_model", "")
         raw_fallbacks = g_cfg.get("fallback_models") or ([self.fallback_model] if self.fallback_model else [])
         self.fallback_models: list[str] = list(
@@ -185,8 +206,9 @@ class PosterVisionExtractor:
         )
         self.max_posters: int = int(g_cfg.get("max_posters_per_run", 50))
         self.batch_size: int = max(1, int(g_cfg.get("batch_size", 5)))
-        self.max_workers: int = max(1, int(g_cfg.get("max_workers", 4)))
-        self.timeout_ms: int = int(g_cfg.get("timeout_ms", 30000))
+        self.max_workers: int = max(1, int(g_cfg.get("max_workers", 2)))
+        self.timeout_ms: int = int(g_cfg.get("timeout_ms", 25000))
+        self.retry_rounds: int = max(1, int(g_cfg.get("retry_rounds", 2)))
         self._client_factory = client_factory
         self._tls = threading.local()
 
@@ -295,36 +317,56 @@ class PosterVisionExtractor:
             interaction = None
             used_model = self.model
             last_call_exc: Optional[Exception] = None
-            for m_idx, m_name in enumerate(models_to_try):
-                try:
-                    print(f"  [Vision] Okunuyor ({m_name}): {lbl}", flush=True)
-                    interaction = client.interactions.create(
-                        model=m_name,
-                        input=req_input,
-                        response_format={
-                            "type": "text",
-                            "mime_type": "application/json",
-                            "schema": schema,
-                        },
-                        store=False,
-                    )
-                    used_model = m_name
+            timeout_sec = max(5.0, self.timeout_ms / 1000.0)
+            rounds = self.retry_rounds if allow_split else 1
+            resp_fmt = {
+                "type": "text",
+                "mime_type": "application/json",
+                "schema": schema,
+            }
+            for round_idx in range(rounds):
+                for m_idx, m_name in enumerate(models_to_try):
+                    try:
+                        print(
+                            f"  [Vision] Okunuyor ({m_name}, tur {round_idx + 1}/{rounds}): {lbl}",
+                            flush=True,
+                        )
+                        create_kwargs: dict[str, Any] = {
+                            "model": m_name,
+                            "input": req_input,
+                            "response_format": resp_fmt,
+                            "store": False,
+                            "timeout": timeout_sec,
+                        }
+                        if m_name in MINIMAL_THINKING_MODELS:
+                            create_kwargs["generation_config"] = {"thinking_level": "minimal"}
+                        interaction = client.interactions.create(**create_kwargs)
+                        used_model = m_name
+                        break
+                    except Exception as call_exc:
+                        last_call_exc = call_exc
+                        err_s = f"{type(call_exc).__name__}: {call_exc}".lower()
+                        if any(code in err_s for code in RETRYABLE_MARKERS):
+                            if m_idx + 1 < len(models_to_try):
+                                time.sleep(1.5 + random.uniform(0.0, 0.5))
+                            continue
+                        if allow_split and len(entries) > 1:
+                            mid = len(entries) // 2
+                            res_l, calls_l = _call_models(entries[:mid], allow_split=False)
+                            res_r, calls_r = _call_models(entries[mid:], allow_split=False)
+                            return res_l + res_r, calls_l + calls_r
+                        return [{"ok": False, "poster": e[0], "error": _mask_err(call_exc)} for e in entries], 0
+                if interaction is not None:
                     break
-                except Exception as call_exc:
-                    last_call_exc = call_exc
-                    err_s = str(call_exc).lower()
-                    if any(code in err_s for code in RETRYABLE_MARKERS):
-                        if m_idx + 1 < len(models_to_try):
-                            time.sleep(1.0)
-                        continue
-                    if allow_split and len(entries) > 1:
-                        mid = len(entries) // 2
-                        res_l, calls_l = _call_models(entries[:mid], allow_split=False)
-                        res_r, calls_r = _call_models(entries[mid:], allow_split=False)
-                        return res_l + res_r, calls_l + calls_r
-                    return [{"ok": False, "poster": e[0], "error": _mask_err(call_exc)} for e in entries], 0
+                if round_idx + 1 < rounds:
+                    time.sleep(3.5 + random.uniform(0.0, 1.0))
 
             if interaction is None:
+                if allow_split and len(entries) > 1:
+                    mid = len(entries) // 2
+                    res_l, calls_l = _call_models(entries[:mid], allow_split=False)
+                    res_r, calls_r = _call_models(entries[mid:], allow_split=False)
+                    return res_l + res_r, calls_l + calls_r
                 return [
                     {"ok": False, "poster": e[0], "error": _mask_err(last_call_exc or RuntimeError("Vision failed"))}
                     for e in entries

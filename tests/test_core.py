@@ -10,6 +10,8 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
+import httpx
+
 from market_takip.config import load_config
 from market_takip.connectors.akakce import search_akakce_for_queries
 from market_takip.connectors.indirimcipanda import _date_text_from_slug, _extract_brochure_posters
@@ -372,6 +374,8 @@ class TestMatcherAndVision(unittest.TestCase):
             out2 = ex.process_pending(posters, today=date(2026, 12, 14), enable_vision=True)
             self.assertEqual(out2["api_calls"], 1)
             self.assertEqual(dummy_interactions.last_kwargs["model"], self.cfg["gemini"]["model"])
+            self.assertEqual(dummy_interactions.last_kwargs["timeout"], self.cfg["gemini"]["timeout_ms"] / 1000.0)
+            self.assertEqual(dummy_interactions.last_kwargs["generation_config"], {"thinking_level": "minimal"})
             self.assertEqual(dummy_interactions.last_kwargs["response_format"]["mime_type"], "application/json")
             self.assertEqual(len(out2["offers"]), 1)
             self.assertEqual(out2["offers"][0].brand, "Haribo")
@@ -631,6 +635,9 @@ class TestMatcherAndVision(unittest.TestCase):
         self.assertTrue(out_json.exists())
         parsed = json.loads(out_json.read_text(encoding="utf-8"))
         self.assertEqual(parsed["counts"]["extreme"], 1)
+        self.assertEqual(parsed["vision"]["last_error"], "")
+        payload2 = export_web_data(run_res, evaluated, {"cache_hits": 0, "api_calls": 1, "errors": 1, "last_error": "e" * 250}, self.cfg, out_json)
+        self.assertEqual(len(payload2["vision"]["last_error"]), 200)
         self.assertEqual(parsed["deals"]["extreme"][0]["product_name"], "Snickers Bar Çikolata 3x50 G")
         self.assertIn("market", parsed["markets"][0])
         self.assertNotIn("GEMINI_API_KEY", out_json.read_text(encoding="utf-8"))
@@ -750,6 +757,127 @@ class TestMatcherAndVision(unittest.TestCase):
                     self.assertEqual(out_fo["per_market"]["ŞOK"]["posters_read"], 2)
             finally:
                 db2.close()
+
+    def test_vision_retry_rounds_and_split_on_exhausted_retryable(self) -> None:
+        class DummyHttp:
+            def get_bytes(self, url: str) -> tuple[bytes, str]:
+                return url.encode("utf-8"), "image/webp"
+
+        sf = SnackFilter(self.cfg)
+        posters = [
+            {"market": "ŞOK", "poster_url": f"https://cdn/r{i}.webp", "date_text": "16-22 Aralık"}
+            for i in range(2)
+        ]
+
+        # Case A: retry_rounds=2 recovers after httpx.ReadTimeout("") and 503 high demand
+        with tempfile.TemporaryDirectory() as tmp_a:
+            db_a = MarketDB(Path(tmp_a) / "a.db")
+            try:
+                cfg_a = {
+                    **self.cfg,
+                    "gemini": {
+                        "model": "gemini-3.1-flash-lite",
+                        "fallback_models": ["gemini-3.5-flash-lite"],
+                        "max_posters_per_run": 10,
+                        "batch_size": 2,
+                        "max_workers": 1,
+                        "timeout_ms": 25000,
+                        "retry_rounds": 2,
+                    },
+                }
+
+                class RetryRoundsInteractions:
+                    def __init__(self) -> None:
+                        self.calls = 0
+                        self.kwargs_seen: list[dict] = []
+
+                    def create(self, **kwargs):
+                        self.calls += 1
+                        self.kwargs_seen.append(kwargs)
+                        if self.calls == 1:
+                            raise httpx.ReadTimeout("")
+                        if self.calls == 2:
+                            raise RuntimeError("503 high demand")
+                        return SimpleNamespace(
+                            output_text=json.dumps(
+                                {
+                                    "pages": [
+                                        {
+                                            "page_index": 0,
+                                            "items": [
+                                                {
+                                                    "product_name": "Haribo Altın Ayıcık 130 g",
+                                                    "brand": "Haribo",
+                                                    "gram_text": "130 g",
+                                                    "campaign_price": 32.5,
+                                                }
+                                            ],
+                                        },
+                                        {"page_index": 1, "items": []},
+                                    ]
+                                }
+                            )
+                        )
+
+                dummy_a = RetryRoundsInteractions()
+                with patch.dict(os.environ, {"GEMINI_API_KEY": "test-key"}, clear=False), patch(
+                    "market_takip.vision.time.sleep", return_value=None
+                ):
+                    ex_a = PosterVisionExtractor(
+                        cfg_a, db_a, sf, DummyHttp(), client_factory=lambda _k: SimpleNamespace(interactions=dummy_a)
+                    )
+                    out_a = ex_a.process_pending(posters, today=date(2026, 12, 16), enable_vision=True)
+                    self.assertEqual(out_a["errors"], 0)
+                    self.assertEqual(out_a["api_calls"], 1)
+                    self.assertEqual(out_a["per_market"]["ŞOK"]["posters_read"], 2)
+                    self.assertEqual(dummy_a.calls, 3)
+                    self.assertEqual(dummy_a.kwargs_seen[-1]["generation_config"], {"thinking_level": "minimal"})
+                    self.assertEqual(dummy_a.kwargs_seen[-1]["timeout"], 25.0)
+            finally:
+                db_a.close()
+
+        # Case B: retry_rounds=1 exhausts retryable 503 on 2-image batch -> splits into 1-image calls
+        with tempfile.TemporaryDirectory() as tmp_b:
+            db_b = MarketDB(Path(tmp_b) / "b.db")
+            try:
+                cfg_b = {
+                    **self.cfg,
+                    "gemini": {
+                        "model": "m-primary",
+                        "fallback_models": [],
+                        "max_posters_per_run": 10,
+                        "batch_size": 2,
+                        "max_workers": 1,
+                        "timeout_ms": 25000,
+                        "retry_rounds": 1,
+                    },
+                }
+
+                class SplitRetryableInteractions:
+                    def __init__(self) -> None:
+                        self.kwargs_seen: list[dict] = []
+
+                    def create(self, **kwargs):
+                        self.kwargs_seen.append(kwargs)
+                        img_count = sum(1 for x in kwargs["input"] if x.get("type") == "image")
+                        if img_count > 1:
+                            raise RuntimeError("503 high demand")
+                        return SimpleNamespace(output_text='{"items": []}')
+
+                dummy_b = SplitRetryableInteractions()
+                with patch.dict(os.environ, {"GEMINI_API_KEY": "test-key"}, clear=False), patch(
+                    "market_takip.vision.time.sleep", return_value=None
+                ):
+                    ex_b = PosterVisionExtractor(
+                        cfg_b, db_b, sf, DummyHttp(), client_factory=lambda _k: SimpleNamespace(interactions=dummy_b)
+                    )
+                    out_b = ex_b.process_pending(posters, today=date(2026, 12, 16), enable_vision=True)
+                    self.assertEqual(out_b["errors"], 0)
+                    self.assertEqual(out_b["api_calls"], 2)
+                    self.assertEqual(out_b["per_market"]["ŞOK"]["posters_read"], 2)
+                    self.assertTrue(all("generation_config" not in kw for kw in dummy_b.kwargs_seen))
+            finally:
+                db_b.close()
 
 
 if __name__ == "__main__":
