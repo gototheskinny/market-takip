@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 import re
 import time
 from datetime import date, datetime
@@ -197,10 +198,16 @@ def run_yunus(
     raw_count = 0
     seen_urls: set[str] = set()
     camp_pages_read = 0
+    in_ci = os.environ.get("GITHUB_ACTIONS") == "true"
+
+    def _fetch(url: str) -> str:
+        if in_ci:
+            return http_client.get_text(url, timeout=6.0, max_retries=0)
+        return http_client.get_text(url)
 
     try:
         for _cat_name, base_url in YUNUS_CATEGORIES:
-            html = http_client.get_text(base_url)
+            html = _fetch(base_url)
             cat_offers, cat_raw = _parse_yunus_cards(
                 html,
                 snack_filter,
@@ -214,7 +221,7 @@ def run_yunus(
 
         # Campaign discovery (/campaigns -> -c-XXXX)
         try:
-            camp_html = http_client.get_text(YUNUS_CAMPAIGNS_URL)
+            camp_html = _fetch(YUNUS_CAMPAIGNS_URL)
             camp_soup = BeautifulSoup(camp_html, "html.parser")
             camp_hrefs: list[str] = []
             for a in camp_soup.select("a[href]"):
@@ -229,7 +236,7 @@ def run_yunus(
                     continue
                 full_camp_url = f"https://www.yunusonline.com{href}" if href.startswith("/") else href
                 try:
-                    c_html = http_client.get_text(full_camp_url)
+                    c_html = _fetch(full_camp_url)
                 except BlockedError:
                     raise
                 except Exception:
@@ -305,6 +312,7 @@ def search_yunus_for_queries(
     seen_queries: set[str] = set()
     seen_urls: set[str] = set()
     filtered_counts: dict[str, int] = {}
+    consecutive_failures = 0
 
     for raw_q in queries:
         q = raw_q.strip()
@@ -313,9 +321,13 @@ def search_yunus_for_queries(
         seen_queries.add(q)
         try:
             html = http_client.post_form(YUNUS_SEARCH_URL, data={"query": q})
+            consecutive_failures = 0
         except BlockedError:
             break
         except Exception:
+            consecutive_failures += 1
+            if consecutive_failures >= 2:
+                break
             continue
         q_offers, _ = _parse_yunus_cards(
             html,

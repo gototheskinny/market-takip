@@ -529,6 +529,20 @@ class TestMatcherAndVision(unittest.TestCase):
         self.assertEqual(len(extra), 1)
         self.assertEqual(extra[0].product_name, "SNICKERS 50 GR.")
 
+        class FailingYunusHttp:
+            def __init__(self) -> None:
+                self.calls = 0
+
+            def post_form(self, url: str, data: dict, headers=None) -> str:
+                self.calls += 1
+                raise RuntimeError("timed out")
+
+        fail_http = FailingYunusHttp()
+        ex_fail, chk_fail = search_yunus_for_queries(["q1", "q2", "q3", "q4", "q5"], fail_http, sf)
+        self.assertEqual(fail_http.calls, 2)
+        self.assertEqual(ex_fail, [])
+        self.assertEqual(chk_fail, [])
+
     def test_distinctive_one_token_match_and_akakce_verifier(self) -> None:
         self.assertEqual(build_yunus_query("Lay's", "Lay's Klasik Mega Boy 193 g"), "lays")
         self.assertEqual(build_yunus_query("By İzzet", "By İzzet Antep Fıstığı 200 G"), "by izzet antep")

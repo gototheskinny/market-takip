@@ -61,6 +61,7 @@ def main(argv: list[str] | None = None) -> int:
 
     run_results: list[MarketRunResult] = []
     vision_stats: dict[str, Any] = {"cache_hits": 0, "api_calls": 0, "skipped_no_key": 0, "errors": 0}
+    yunus_ok = True
 
     try:
         db.clear_stale_offers(today)
@@ -158,6 +159,8 @@ def main(argv: list[str] | None = None) -> int:
                             print(f"  [Tamamlandı] {label}", flush=True)
                         else:
                             res = out
+                            if key == "yunus":
+                                yunus_ok = res.status == "OK"
                             db.upsert_offers(res.offers, obs_date=today)
                             db.log_market_run(res)
                             ordered_blocks.append((order, [res]))
@@ -209,6 +212,7 @@ def main(argv: list[str] | None = None) -> int:
                     ak_queries.append(q)
                 if (
                     not args.no_yunus_verify
+                    and yunus_ok
                     and e.offer.market != "Yunus Online"
                     and q not in seen_yn
                     and q not in yn_queries

@@ -93,16 +93,23 @@ class PoliteHttpClient:
                     time.sleep(target - elapsed)
             self._last_req[host] = time.monotonic()
 
-    def get_text(self, url: str) -> str:
+    def get_text(
+        self,
+        url: str,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> str:
+        retries = self.max_retries if max_retries is None else max_retries
+        req_timeout = self.timeout if timeout is None else timeout
         last_exc: Exception | None = None
-        for attempt in range(self.max_retries + 1):
+        for attempt in range(retries + 1):
             self._pace(url)
             try:
-                resp = self._client.get(url)
+                resp = self._client.get(url, timeout=req_timeout)
                 if resp.status_code == 403:
                     raise BlockedError(f"HTTP 403 Yasak: {url}")
                 if resp.status_code in (429, 500, 502, 503, 504):
-                    if attempt < self.max_retries:
+                    if attempt < retries:
                         time.sleep((2 ** attempt) * 2.0)
                         continue
                     if resp.status_code == 429:
@@ -117,7 +124,7 @@ class PoliteHttpClient:
                 raise
             except Exception as exc:
                 last_exc = exc
-                if attempt < self.max_retries:
+                if attempt < retries:
                     time.sleep(1.5)
                     continue
         raise RuntimeError(f"HTTP hatası ({url}): {last_exc}")
