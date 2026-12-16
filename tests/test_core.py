@@ -412,7 +412,7 @@ class TestMatcherAndVision(unittest.TestCase):
 
         dummy_client = SimpleNamespace(interactions=DummyInteractions())
         sf = SnackFilter(self.cfg)
-        cfg_copy = {**self.cfg, "gemini": {**self.cfg["gemini"], "max_posters_per_run": 3}}
+        cfg_copy = {**self.cfg, "gemini": {**self.cfg["gemini"], "max_posters_per_run": 3, "batch_size": 1}}
         posters = [
             {"market": "A101", "poster_url": "https://cdn/a1.webp", "date_text": "12-18 Aralık"},
             {"market": "A101", "poster_url": "https://cdn/a2.webp", "date_text": "12-18 Aralık"},
@@ -441,7 +441,7 @@ class TestMatcherAndVision(unittest.TestCase):
                 return SimpleNamespace(output_text='{"items": []}')
 
         sf = SnackFilter(self.cfg)
-        cfg_copy = {**self.cfg, "gemini": {**self.cfg["gemini"], "max_posters_per_run": 6, "max_workers": 6}}
+        cfg_copy = {**self.cfg, "gemini": {**self.cfg["gemini"], "max_posters_per_run": 6, "max_workers": 6, "batch_size": 1}}
         posters = [
             {"market": "ŞOK", "poster_url": f"https://cdn/p{i}.webp", "date_text": "16-22 Aralık"}
             for i in range(6)
@@ -668,6 +668,88 @@ class TestMatcherAndVision(unittest.TestCase):
         self.assertIn(".github/workflows/scan.yml", collected_paths)
         self.assertIn(".github/workflows/build-apk.yml", collected_paths)
         self.assertFalse(any(p.startswith(".venv/") or p.endswith(".db") or p.endswith(".pyc") for p in collected_paths))
+
+    def test_vision_native_batch_and_failover(self) -> None:
+        class DummyHttp:
+            def get_bytes(self, url: str) -> tuple[bytes, str]:
+                return url.encode("utf-8"), "image/webp"
+
+        sf = SnackFilter(self.cfg)
+        cfg_batch = {
+            **self.cfg,
+            "gemini": {
+                "model": "m-primary",
+                "fallback_models": ["m-backup"],
+                "max_posters_per_run": 20,
+                "batch_size": 4,
+                "max_workers": 2,
+            },
+        }
+        posters = [
+            {"market": "ŞOK", "poster_url": f"https://cdn/b{i}.webp", "date_text": "16-22 Aralık"}
+            for i in range(10)
+        ]
+
+        class DummyBatchInteractions:
+            def __init__(self) -> None:
+                self.models_seen: list[str] = []
+
+            def create(self, **kwargs):
+                self.models_seen.append(kwargs["model"])
+                img_count = sum(1 for x in kwargs["input"] if x.get("type") == "image")
+                pages = []
+                for idx in range(img_count):
+                    items = (
+                        [{"product_name": f"Haribo Batch {img_count}", "brand": "Haribo", "gram_text": "130 g", "campaign_price": 32.5}]
+                        if idx == 0
+                        else []
+                    )
+                    pages.append({"page_index": idx, "items": items})
+                return SimpleNamespace(output_text=json.dumps({"pages": pages}))
+
+        dummy_int = DummyBatchInteractions()
+        with patch.dict(os.environ, {"GEMINI_API_KEY": "test-key"}, clear=False):
+            ex = PosterVisionExtractor(cfg_batch, self.db, sf, DummyHttp(), client_factory=lambda _k: SimpleNamespace(interactions=dummy_int))
+            out1 = ex.process_pending(posters, today=date(2026, 12, 16), enable_vision=True)
+            self.assertEqual(out1["api_calls"], 3)
+            self.assertEqual(out1["errors"], 0)
+            self.assertEqual(len(out1["offers"]), 3)
+            self.assertEqual(out1["per_market"]["ŞOK"]["posters_read"], 10)
+
+            out2 = ex.process_pending(posters, today=date(2026, 12, 16), enable_vision=True)
+            self.assertEqual(out2["api_calls"], 0)
+            self.assertEqual(out2["cache_hits"], 10)
+
+        # Failover + split recovery test on a fresh DB
+        with tempfile.TemporaryDirectory() as tmp2:
+            db2 = MarketDB(Path(tmp2) / "t2.db")
+            try:
+                class FailoverInteractions:
+                    def __init__(self) -> None:
+                        self.calls = 0
+
+                    def create(self, **kwargs):
+                        self.calls += 1
+                        if kwargs["model"] == "m-primary":
+                            raise RuntimeError("503 service_unavailable high demand")
+                        img_count = sum(1 for x in kwargs["input"] if x.get("type") == "image")
+                        if img_count > 1:
+                            return SimpleNamespace(output_text="not-json-at-all")
+                        return SimpleNamespace(output_text='{"items": []}')
+
+                with patch.dict(os.environ, {"GEMINI_API_KEY": "test-key"}, clear=False), patch("market_takip.vision.time.sleep", return_value=None):
+                    ex2 = PosterVisionExtractor(
+                        {**cfg_batch, "gemini": {**cfg_batch["gemini"], "batch_size": 2, "max_workers": 1}},
+                        db2,
+                        sf,
+                        DummyHttp(),
+                        client_factory=lambda _k: SimpleNamespace(interactions=FailoverInteractions()),
+                    )
+                    out_fo = ex2.process_pending(posters[:2], today=date(2026, 12, 16), enable_vision=True)
+                    self.assertEqual(out_fo["errors"], 0)
+                    self.assertEqual(out_fo["per_market"]["ŞOK"]["posters_read"], 2)
+            finally:
+                db2.close()
 
 
 if __name__ == "__main__":

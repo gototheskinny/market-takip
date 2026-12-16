@@ -23,10 +23,15 @@ pacing:
 
 gemini:
   model: "gemini-3.5-flash-lite"
-  fallback_model: "gemini-4-hydrogen"
-  max_posters_per_run: 30
-  max_workers: 10
-  timeout_ms: 15000
+  fallback_model: "gemini-3.8-flash"
+  fallback_models:
+    - "gemini-3.8-flash"
+    - "gemini-4-hydrogen"
+    - "gemini-3.5-flash"
+  max_posters_per_run: 50
+  batch_size: 5
+  max_workers: 4
+  timeout_ms: 30000
 
 filters:
   boycott_brands:
