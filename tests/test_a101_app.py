@@ -2,11 +2,13 @@ from __future__ import annotations
 
 import json
 import os
+import tempfile
 import threading
 import unittest
 import urllib.error
 from datetime import date
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
 from unittest.mock import patch
 
 from market_takip.a101_check import compare_deal_to_a101
@@ -211,6 +213,99 @@ class TestA101AppConnector(unittest.TestCase):
             )
         self.assertEqual(offers2, [])
         self.assertEqual(checked2, [])
+
+    def test_export_web_data_includes_a101_app_and_is_backward_compatible(self) -> None:
+        from market_takip.web_exporter import export_web_data
+
+        evaluated = {"extreme": [], "normal": [], "upcoming": [], "zayif": [], "ending_today": []}
+        vision_stats = {"cache_hits": 2, "api_calls": 1, "errors": 0}
+        with tempfile.TemporaryDirectory() as td:
+            out_default = Path(td) / "default.json"
+            payload_default = export_web_data([], evaluated, vision_stats, self.cfg, out_default)
+            self.assertEqual(payload_default["a101_app"]["status"], "SKIPPED")
+            self.assertEqual(payload_default["a101_app"]["queries_done"], 0)
+
+            out_custom = Path(td) / "custom.json"
+            stats = {
+                "status": "OK",
+                "queries_requested": 6,
+                "queries_done": 5,
+                "offers_found": 3,
+                "duration_sec": 14.2,
+                "note": "5/6 sorgu, 3 ürün",
+            }
+            payload_custom = export_web_data(
+                [],
+                evaluated,
+                vision_stats,
+                self.cfg,
+                out_custom,
+                a101_app_stats=stats,
+            )
+            self.assertEqual(payload_custom["a101_app"], stats)
+            loaded = json.loads(out_custom.read_text(encoding="utf-8"))
+            self.assertEqual(loaded["a101_app"]["status"], "OK")
+            self.assertEqual(loaded["a101_app"]["offers_found"], 3)
+
+    def test_run_a101_only_skips_market_scrapers_and_bypasses_cache(self) -> None:
+        from market_takip import run as run_mod
+        from market_takip.connectors.a101_app import A101_APP_QUERY_LABEL
+        from market_takip.db import MarketDB
+
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            tmp_cfg = dict(self.cfg)
+            tmp_cfg["_project_root"] = str(tmp)
+
+            today = date.today()
+            seed_offer = finalize_offer(
+                market="BİM",
+                source="BİM (bim.com.tr)",
+                product_name="Haribo Altın Ayıcık 130 G",
+                brand="Haribo",
+                checkout_price=19.5,
+                today=today,
+            )
+            ref_offer = finalize_offer(
+                market="Migros",
+                source="Migros (migros.com.tr)",
+                product_name="Haribo Altın Ayıcık 130 G",
+                brand="Haribo",
+                checkout_price=49.5,
+                today=today,
+                is_snack_baseline=True,
+            )
+            db = MarketDB(tmp / "data" / "market_takip.db")
+            try:
+                db.upsert_offers([seed_offer, ref_offer], obs_date=today)
+                db.save_searched_queries(A101_APP_QUERY_LABEL, [("Haribo Altın Ayıcık", 0)])
+            finally:
+                db.close()
+
+            returned_offer = finalize_offer(
+                market=A101_APP_MARKET,
+                source=A101_APP_SOURCE,
+                product_name="Haribo Altın Ayıcık 130 G",
+                brand="Haribo",
+                checkout_price=24.0,
+                today=today,
+                is_snack_baseline=True,
+            )
+
+            with (
+                patch.object(run_mod, "load_config", return_value=tmp_cfg),
+                patch.object(run_mod, "run_bim", side_effect=AssertionError("run_bim should not run")),
+                patch.object(run_mod, "search_marketfiyati_for_queries", side_effect=AssertionError("MF should not run")),
+                patch.object(run_mod, "search_a101_app_for_queries", return_value=([returned_offer], [("Haribo Altın Ayıcık", 1)])) as mock_a101,
+            ):
+                rc = run_mod.main(["--a101-only"])
+
+            self.assertEqual(rc, 0)
+            mock_a101.assert_called_once()
+            web_data = json.loads((tmp / "docs" / "data.json").read_text(encoding="utf-8"))
+            self.assertEqual(web_data["a101_app"]["status"], "OK")
+            self.assertEqual(web_data["a101_app"]["queries_done"], 1)
+            self.assertEqual(web_data["a101_app"]["offers_found"], 1)
 
 
 if __name__ == "__main__":

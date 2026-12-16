@@ -11,6 +11,11 @@ on:
         required: false
         type: boolean
         default: false
+      a101_only:
+        description: 'Yalnızca Android A101 telefonunu hızlıca tara (önbelleği yoksay)'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -46,7 +51,9 @@ jobs:
       - name: Python bağımlılıkları ve Chromium kur
         run: |
           pip install -r requirements.txt
-          playwright install --with-deps chromium
+          if [ "${{ inputs.a101_only }}" != "true" ]; then
+            playwright install --with-deps chromium
+          fi
 
       - name: Tailscale özel ağına bağlan (A101 telefonu için)
         if: env.TAILSCALE_ENABLED == 'true'
@@ -69,6 +76,9 @@ jobs:
           FLAGS="--notify"
           if [ "${{ inputs.force_brochures }}" = "true" ]; then
             FLAGS="$FLAGS --force-brochures"
+          fi
+          if [ "${{ inputs.a101_only }}" = "true" ]; then
+            FLAGS="$FLAGS --a101-only"
           fi
           python -m market_takip.run $FLAGS
 

@@ -49,6 +49,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--no-yunus-verify", action="store_true", help="Öne çıkan ürünler için Yunus hedefli aramasını atla")
     parser.add_argument("--no-verify", action="store_true", help="Öne çıkan ürünler için 3'lü dış fiyat doğrulamasını atla")
     parser.add_argument("--no-a101-app", action="store_true", help="Öne çıkan fırsatlar için Android A101 uygulaması doğrulamasını atla")
+    parser.add_argument("--a101-only", action="store_true", help="Yalnızca Android A101 uygulaması doğrulamasını çalıştır ve veriyi güncelle")
     parser.add_argument("--notify", action="store_true", help="Yeni Extreme fırsatlar için push/Telegram bildirimi gönder")
     parser.add_argument("--max-posters", type=int, default=None, help="Tek çalıştırmada okunacak maksimum yeni afiş sayısı")
     parser.add_argument("--config", default=None, help="config.yaml dosya yolu")
@@ -67,12 +68,20 @@ def main(argv: list[str] | None = None) -> int:
 
     run_results: list[MarketRunResult] = []
     vision_stats: dict[str, Any] = {"cache_hits": 0, "api_calls": 0, "skipped_no_key": 0, "errors": 0}
+    a101_app_stats: dict[str, Any] = {
+        "status": "SKIPPED",
+        "queries_requested": 0,
+        "queries_done": 0,
+        "offers_found": 0,
+        "duration_sec": 0.0,
+        "note": "",
+    }
     yunus_ok = True
 
     try:
         db.clear_stale_offers(today)
 
-        if not args.report_only:
+        if not args.report_only and not args.a101_only:
             selected = {m.strip().lower() for m in args.markets.split(",")}
             run_all = "all" in selected
 
@@ -175,7 +184,7 @@ def main(argv: list[str] | None = None) -> int:
                 for _, block in sorted(ordered_blocks, key=lambda x: x[0]):
                     run_results.extend(block)
 
-        if args.report_only and not run_results:
+        if (args.report_only or args.a101_only) and not run_results:
             run_results = db.load_latest_market_runs()
         elif not args.report_only and not run_all:
             run_results = db.load_latest_market_runs()
@@ -198,45 +207,47 @@ def main(argv: list[str] | None = None) -> int:
         evaluated = evaluate_offers(all_offers, cfg, db=db, today=today)
 
         # Parallel verification (Market Fiyatı + Akakçe + Yunus + Android A101 App) for ALL worth-listing deals
-        if not args.report_only and not args.no_verify:
+        if not args.report_only and (not args.no_verify or args.a101_only):
             a1cfg = _app_cfg(cfg)
             seen_mf = db.load_searched_queries("marketfiyati.org.tr", max_age_hours=24)
             seen_ak = db.load_searched_queries("Akakçe (Web)", max_age_hours=24)
             seen_yn = db.load_searched_queries("Yunus Online", max_age_hours=24)
-            seen_a1 = db.load_searched_queries(A101_APP_QUERY_LABEL, max_age_hours=int(a1cfg["cache_hours"]))
+            seen_a1 = set() if args.a101_only else db.load_searched_queries(
+                A101_APP_QUERY_LABEL,
+                max_age_hours=int(a1cfg["cache_hours"]),
+            )
 
             worth_deals = list(evaluated["extreme"]) + list(evaluated["normal"]) + list(evaluated["upcoming"])
             mf_queries: list[str] = []
             ak_queries: list[str] = []
             yn_queries: list[str] = []
             a1_queries: list[str] = []
+            a1_queries_raw: list[str] = []
             a1_max_queries = int(a1cfg.get("max_queries", 30))
 
             for e in worth_deals:
                 q = build_yunus_query(e.offer.brand, e.offer.product_name)
                 if not q:
                     continue
-                if q not in seen_mf and q not in mf_queries and len(mf_queries) < 40:
-                    mf_queries.append(q)
-                if q not in seen_ak and q not in ak_queries and len(ak_queries) < 40:
-                    ak_queries.append(q)
-                if (
-                    not args.no_yunus_verify
-                    and yunus_ok
-                    and e.offer.market != "Yunus Online"
-                    and q not in seen_yn
-                    and q not in yn_queries
-                    and len(yn_queries) < 30
-                ):
-                    yn_queries.append(q)
-                if (
-                    a1cfg.get("enabled", True)
-                    and not args.no_a101_app
-                    and q not in seen_a1
-                    and q not in a1_queries
-                    and len(a1_queries) < a1_max_queries
-                ):
-                    a1_queries.append(q)
+                if not args.a101_only:
+                    if q not in seen_mf and q not in mf_queries and len(mf_queries) < 40:
+                        mf_queries.append(q)
+                    if q not in seen_ak and q not in ak_queries and len(ak_queries) < 40:
+                        ak_queries.append(q)
+                    if (
+                        not args.no_yunus_verify
+                        and yunus_ok
+                        and e.offer.market != "Yunus Online"
+                        and q not in seen_yn
+                        and q not in yn_queries
+                        and len(yn_queries) < 30
+                    ):
+                        yn_queries.append(q)
+                if a1cfg.get("enabled", True) and (args.a101_only or not args.no_a101_app):
+                    if q not in a1_queries_raw:
+                        a1_queries_raw.append(q)
+                    if q not in seen_a1 and q not in a1_queries and len(a1_queries) < a1_max_queries:
+                        a1_queries.append(q)
 
             verify_jobs: list[tuple[str, str, Callable[[], tuple[list[Any], list[tuple[str, int]]]]]] = []
             if mf_queries:
@@ -263,14 +274,43 @@ def main(argv: list[str] | None = None) -> int:
                         lambda qs=yn_queries: search_yunus_for_queries(qs, http_client, snack_filter, today=today),
                     )
                 )
-            if a1cfg.get("enabled", True) and not args.no_a101_app and a1_queries:
-                verify_jobs.append(
-                    (
-                        A101_APP_QUERY_LABEL,
-                        f"A101 Uygulama ({len(a1_queries)})",
-                        lambda qs=a1_queries: search_a101_app_for_queries(qs, snack_filter, cfg, today=today),
+            if a1cfg.get("enabled", True) and (args.a101_only or not args.no_a101_app):
+                if a1_queries:
+                    def _run_a101_job(qs: list[str] = a1_queries) -> tuple[list[Any], list[tuple[str, int]]]:
+                        t0 = time.monotonic()
+                        offers_out, checked_out = search_a101_app_for_queries(qs, snack_filter, cfg, today=today)
+                        dt = round(time.monotonic() - t0, 1)
+                        a101_app_stats["queries_requested"] = len(qs)
+                        a101_app_stats["queries_done"] = len(checked_out)
+                        a101_app_stats["offers_found"] = len(offers_out)
+                        a101_app_stats["duration_sec"] = dt
+                        if checked_out:
+                            a101_app_stats["status"] = "OK"
+                            a101_app_stats["note"] = f"{len(checked_out)}/{len(qs)} sorgu, {len(offers_out)} ürün"
+                        else:
+                            a101_app_stats["status"] = "ERROR"
+                            a101_app_stats["note"] = "Telefon erişilemedi veya sonuç yok"
+                        return offers_out, checked_out
+
+                    verify_jobs.append(
+                        (
+                            A101_APP_QUERY_LABEL,
+                            f"A101 Uygulama ({len(a1_queries)})",
+                            _run_a101_job,
+                        )
                     )
-                )
+                elif a1_queries_raw:
+                    a101_app_stats["status"] = "CACHED"
+                    a101_app_stats["note"] = f"{len(a1_queries_raw)} sorgu önbellekte"
+                else:
+                    a101_app_stats["status"] = "SKIPPED"
+                    a101_app_stats["note"] = "Sorgulanacak fırsat yok"
+            elif not a1cfg.get("enabled", True):
+                a101_app_stats["status"] = "SKIPPED"
+                a101_app_stats["note"] = "Ayarlarda devre dışı"
+            else:
+                a101_app_stats["status"] = "SKIPPED"
+                a101_app_stats["note"] = "--no-a101-app ile atlandı"
 
             if verify_jobs:
                 print(
@@ -307,7 +347,15 @@ def main(argv: list[str] | None = None) -> int:
         report_path = root / "reports" / f"rapor_{today.isoformat()}.md"
         generate_markdown_report(run_results, evaluated, vision_stats, cfg, report_path, extra_filtered=refilter_counts)
         web_json_path = root / "docs" / "data.json"
-        export_web_data(run_results, evaluated, vision_stats, cfg, web_json_path, extra_filtered=refilter_counts)
+        export_web_data(
+            run_results,
+            evaluated,
+            vision_stats,
+            cfg,
+            web_json_path,
+            extra_filtered=refilter_counts,
+            a101_app_stats=a101_app_stats,
+        )
 
         if args.notify or os.environ.get("GITHUB_ACTIONS") == "true":
             notif = send_extreme_notifications(evaluated, db, http_client)

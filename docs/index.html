@@ -69,8 +69,14 @@
       gap: 6px;
     }
     .btn-primary { background: var(--emerald); color: #042f2e; border-color: var(--emerald); }
+    .btn-a101 { background: #1e293b; border-color: #38bdf8; color: #bae6fd; }
     .btn-icon { padding: 8px 10px; font-size: 15px; }
     .btn:disabled { opacity: 0.6; cursor: wait; }
+    @media (max-width: 420px) {
+      .actions { gap: 6px; }
+      .btn { padding: 7px 9px; font-size: 12px; }
+      .btn-icon { padding: 7px 9px; font-size: 14px; }
+    }
 
     .container { max-width: 820px; margin: 0 auto; padding: 12px 14px; }
 
@@ -194,6 +200,7 @@
     .m-other { background: var(--surface-2); color: var(--muted); }
     .b-urgent { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.45); }
     .b-cond { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+    .b-app { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.38); }
     .hide-btn {
       border: none;
       background: transparent;
@@ -297,7 +304,8 @@
         <small id="updatedLabel">Veri yükleniyor...</small>
       </div>
       <div class="actions">
-        <button id="scanBtn" class="btn btn-primary" type="button">↻ Şimdi Tara</button>
+        <button id="scanBtn" class="btn btn-primary" type="button" title="Tüm marketleri ve A101 telefonunu tara">↻ Tara</button>
+        <button id="a101Btn" class="btn btn-a101" type="button" title="Yalnızca Android A101 telefonunu hızlı tara">📱 A101</button>
         <button id="settingsBtn" class="btn btn-icon" type="button" title="Ayarlar">⚙</button>
       </div>
     </div>
@@ -351,8 +359,9 @@
         <input id="ghRepoInput" type="text" placeholder="kullanici/market-takip" />
       </div>
       <div class="field">
-        <label for="ghPatInput">GitHub Token (opsiyonel — Actions: Write)</label>
+        <label for="ghPatInput">GitHub Token (opsiyonel — Actions: Read and write)</label>
         <input id="ghPatInput" type="password" placeholder="github_pat_..." />
+        <small id="patStatusLabel" style="display:block;color:var(--muted);margin-top:6px"></small>
       </div>
       <div class="modal-actions">
         <button id="saveSettingsBtn" class="btn btn-primary" type="button">Kaydet</button>
@@ -423,6 +432,10 @@
         if (low.includes("yunus")) return "m-yunus";
         if (low.includes("tarım") || low.includes("tarim")) return "m-tarim";
         return "m-other";
+      }
+
+      function isHttpUrl(u) {
+        return typeof u === "string" && /^https?:\/\//i.test(u.trim());
       }
 
       function fmtMoney(v) {
@@ -503,8 +516,11 @@
         const condBadge = (d.condition_label_tr && d.condition_label_tr !== "Tekli Peşin")
           ? `<span class="badge b-cond">${esc(d.condition_label_tr)}</span>`
           : "";
+        const appBadge = d.source === "A101 Uygulama (Android)"
+          ? `<span class="badge b-app">📱 Uygulama</span>`
+          : "";
         const noteLine = d.note ? `<div>${esc(d.note)}</div>` : "";
-        const titleInner = d.url
+        const titleInner = isHttpUrl(d.url)
           ? `<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.product_name)}</a>`
           : esc(d.product_name);
 
@@ -513,6 +529,7 @@
             <div class="card-top">
               <div class="badges">
                 <span class="badge ${marketClass(d.market)}">${esc(d.market)}</span>
+                ${appBadge}
                 ${urgentBadge}
                 ${condBadge}
                 ${dateBadge}
@@ -544,6 +561,18 @@
         if (activeTab === "status") {
           const rows = appData.markets || [];
           const v = appData.vision || {};
+          const a1 = appData.a101_app || {};
+          const a1Status = a1.status || "SKIPPED";
+          const a1Cls = (a1Status === "OK" || a1Status === "CACHED") ? "st-ok" : (a1Status === "ERROR" ? "st-err" : "st-blk");
+          const a1Dur = Number(a1.duration_sec || 0);
+          const a1Html = `
+            <div class="status-row">
+              <div class="status-top">
+                <span>📱 A101 Uygulama <small style="color:var(--muted);font-weight:400">(Android)</small></span>
+                <span class="${a1Cls}">${esc(a1Status)}${a1Dur ? " · " + a1Dur + "s" : ""}</span>
+              </div>
+              <small style="color:var(--muted)">Sorgu: ${a1.queries_done || 0}/${a1.queries_requested || 0} · Bulunan: ${a1.offers_found || 0}${a1.note ? " · " + esc(a1.note) : ""}</small>
+            </div>`;
           const visHtml = `
             <div class="status-row">
               <div class="status-top"><span>Gemini Vision (${esc(v.model || "-")})</span><span class="st-ok">OK</span></div>
@@ -559,7 +588,7 @@
                 </div>
                 <small style="color:var(--muted)">Ham: ${m.raw_count} · Kalan: ${m.kept_count}${m.note ? " · " + esc(m.note) : ""}</small>
               </div>`;
-          }).join("") + visHtml;
+          }).join("") + a1Html + visHtml;
           return;
         }
 
@@ -611,7 +640,7 @@
         b.classList.add("show");
       }
 
-      async function triggerScan() {
+      async function triggerScan(a101Only) {
         const repo = getRepo();
         const pat = getPat();
         if (!repo) {
@@ -620,16 +649,39 @@
           return;
         }
         if (!pat) {
-          window.open(`https://github.com/${repo}/actions/workflows/scan.yml`, "_blank", "noopener");
+          const wfUrl = `https://github.com/${repo}/actions/workflows/scan.yml`;
+          const w = window.open(wfUrl, "_blank", "noopener");
+          if (!w) {
+            window.location.href = wfUrl;
+            return;
+          }
           showScanMsg("GitHub Actions sayfası açıldı (tek dokunuş için Ayarlar'a token ekleyebilirsin).");
           return;
         }
 
-        const btn = document.getElementById("scanBtn");
-        btn.disabled = true;
-        btn.textContent = "⏳ Taranıyor...";
-        showScanMsg("GitHub Actions taraması başlatılıyor...");
+        const scanBtn = document.getElementById("scanBtn");
+        const a101Btn = document.getElementById("a101Btn");
+        const activeBtn = a101Only ? a101Btn : scanBtn;
+        const modeLabel = a101Only ? "A101 telefon taraması" : "Tam market taraması";
+        const prevGenAt = (appData && appData.generated_at) || "";
+
+        scanBtn.disabled = true;
+        a101Btn.disabled = true;
+        activeBtn.textContent = a101Only ? "⏳ A101..." : "⏳ Taranıyor...";
+        showScanMsg(`${modeLabel} başlatılıyor...`);
         try {
+          let prevRunId = 0;
+          try {
+            const pre = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/scan.yml/runs?per_page=1`, {
+              headers: { "Authorization": `Bearer ${pat}`, "Accept": "application/vnd.github+json" },
+            });
+            if (pre.ok) {
+              const pj = await pre.json();
+              if (pj.workflow_runs && pj.workflow_runs[0]) prevRunId = Number(pj.workflow_runs[0].id) || 0;
+            }
+          } catch (e) {}
+
+          const payload = a101Only ? { ref: "main", inputs: { a101_only: "true" } } : { ref: "main" };
           const disp = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/scan.yml/dispatches`, {
             method: "POST",
             headers: {
@@ -637,38 +689,76 @@
               "Accept": "application/vnd.github+json",
               "Content-Type": "application/json",
             },
-            body: JSON.stringify({ ref: "main" }),
+            body: JSON.stringify(payload),
           });
-          if (!disp.ok) throw new Error("GitHub HTTP " + disp.status);
-          showScanMsg("Tarama kuyruğa alındı (~30-60 sn sürer), tamamlanması bekleniyor...");
-          for (let i = 0; i < 18; i++) {
-            await new Promise((r) => setTimeout(r, 8000));
-            const r = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/scan.yml/runs?per_page=1`, {
+          if (!disp.ok) {
+            const hint = (disp.status === 401 || disp.status === 403)
+              ? " (Token yetkisini kontrol et: Actions Read & write)"
+              : "";
+            throw new Error("GitHub HTTP " + disp.status + hint);
+          }
+          showScanMsg(`${modeLabel} kuyruğa alındı, tamamlanması bekleniyor...`);
+
+          let finishedRun = null;
+          for (let i = 0; i < 36; i++) {
+            await new Promise((r) => setTimeout(r, 6000));
+            const r = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/scan.yml/runs?per_page=5`, {
               headers: { "Authorization": `Bearer ${pat}`, "Accept": "application/vnd.github+json" },
             });
-            if (r.ok) {
-              const j = await r.json();
-              const latest = j.workflow_runs && j.workflow_runs[0];
-              if (latest && latest.status === "completed") {
-                await loadData(true);
-                showScanMsg(latest.conclusion === "success" ? "✅ Tarama tamamlandı ve veriler güncellendi." : "⚠️ Tarama bitti: " + latest.conclusion);
-                return;
-              }
+            if (!r.ok) continue;
+            const j = await r.json();
+            const runs = j.workflow_runs || [];
+            const target = prevRunId
+              ? runs.find((x) => Number(x.id) > prevRunId)
+              : runs[0];
+            if (!target) continue;
+            if (target.status === "completed") {
+              finishedRun = target;
+              break;
             }
+            const stText = target.status === "in_progress" ? "çalışıyor" : "sırada";
+            showScanMsg(`⏳ ${modeLabel} ${stText} (#${target.run_number || ""})...`);
           }
-          await loadData(true);
-          showScanMsg("Tarama arka planda sürüyor; birazdan 'Veriyi Yenile' ile kontrol edebilirsin.");
+
+          if (!finishedRun) {
+            await loadData(true);
+            showScanMsg("Tarama arka planda sürüyor; birazdan 'Veriyi Yenile' ile kontrol edebilirsin.");
+            return;
+          }
+
+          if (finishedRun.conclusion !== "success") {
+            await loadData(true);
+            showScanMsg("⚠️ Tarama bitti: " + finishedRun.conclusion);
+            return;
+          }
+
+          showScanMsg("📦 Veri yayınlanıyor, sayfaya aktarılıyor...");
+          for (let k = 0; k < 7; k++) {
+            await loadData(true);
+            if (appData && appData.generated_at && appData.generated_at !== prevGenAt) {
+              showScanMsg(`✅ ${modeLabel} tamamlandı ve veriler güncellendi.`);
+              return;
+            }
+            await new Promise((r) => setTimeout(r, 5000));
+          }
+          showScanMsg(`✅ ${modeLabel} tamamlandı; Pages yayını birkaç sn gecikirse 'Veriyi Yenile'ye bas.`);
         } catch (err) {
           showScanMsg("Tetiklenemedi: " + err.message);
         } finally {
-          btn.disabled = false;
-          btn.textContent = "↻ Şimdi Tara";
+          scanBtn.disabled = false;
+          a101Btn.disabled = false;
+          scanBtn.textContent = "↻ Tara";
+          a101Btn.textContent = "📱 A101";
         }
       }
 
       function openSettings() {
+        const pat = getPat();
         document.getElementById("ghRepoInput").value = getRepo();
-        document.getElementById("ghPatInput").value = getPat();
+        document.getElementById("ghPatInput").value = pat;
+        document.getElementById("patStatusLabel").textContent = pat
+          ? "Token bu cihazda kayıtlı (tek dokunuşla tarama aktif)."
+          : "Kayıtlı token yok. Tek dokunuş için Fine-grained PAT (Actions: Read and write) girebilirsin.";
         document.getElementById("settingsModal").classList.add("open");
       }
       function closeSettings() {
@@ -682,7 +772,8 @@
         searchQuery = (e.target.value || "").trim().toLowerCase();
         renderList();
       });
-      document.getElementById("scanBtn").addEventListener("click", triggerScan);
+      document.getElementById("scanBtn").addEventListener("click", () => triggerScan(false));
+      document.getElementById("a101Btn").addEventListener("click", () => triggerScan(true));
       document.getElementById("settingsBtn").addEventListener("click", openSettings);
       document.getElementById("closeSettingsBtn").addEventListener("click", closeSettings);
       document.getElementById("saveSettingsBtn").addEventListener("click", () => {

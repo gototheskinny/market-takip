@@ -47,6 +47,7 @@ def export_web_data(
     cfg: dict[str, Any],
     output_path: Path,
     extra_filtered: dict[str, int] | None = None,
+    a101_app_stats: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Export static secret-free JSON snapshot for the GitHub Pages PWA / Android WebView."""
     now = datetime.now()
@@ -101,6 +102,17 @@ def export_web_data(
             "errors": int(vision_stats.get("errors", 0)),
             "last_error": str(vision_stats.get("last_error") or "")[:200],
         },
+        "a101_app": dict(
+            a101_app_stats
+            or {
+                "status": "SKIPPED",
+                "queries_requested": 0,
+                "queries_done": 0,
+                "offers_found": 0,
+                "duration_sec": 0.0,
+                "note": "",
+            }
+        ),
         "filtered": dict(sorted(total_filtered.items())),
         "deals": {
             "ending_today": [_serialize_offer(ev, i) for i, ev in enumerate(ending_today)],

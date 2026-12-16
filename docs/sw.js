@@ -1,4 +1,4 @@
-const SHELL_CACHE = "cankiri-firsat-shell-v1";
+const SHELL_CACHE = "cankiri-firsat-shell-v2";
 const SHELL_FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", (event) => {
