@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f14" />
+  <title>Çankırı Fırsatlar</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --surface: #131a22;
+      --surface-2: #19222d;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --blue: #38bdf8;
+      --blue-bg: rgba(56, 189, 248, 0.14);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.4;
+      padding-bottom: 48px;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 15, 20, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+    }
+    .topbar-row {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; flex-direction: column; min-width: 0; }
+    .brand h1 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.2px; }
+    .brand small { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--emerald); color: #042f2e; border-color: var(--emerald); }
+    .btn-icon { padding: 8px 10px; font-size: 15px; }
+    .btn:disabled { opacity: 0.6; cursor: wait; }
+
+    .container { max-width: 820px; margin: 0 auto; padding: 12px 14px; }
+
+    .banner {
+      display: none;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--amber-bg);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      font-size: 13px;
+    }
+    .banner.show { display: block; }
+    .banner strong { color: var(--amber); }
+
+    .scan-banner {
+      display: none;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--blue-bg);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 13px;
+      color: var(--blue);
+    }
+    .scan-banner.show { display: block; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      color: var(--text);
+    }
+    .stat-card.active { border-color: var(--emerald); background: var(--surface-2); }
+    .stat-val { font-size: 20px; font-weight: 800; line-height: 1.1; }
+    .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .c-ext { color: var(--emerald); }
+    .c-nrm { color: var(--blue); }
+    .c-upc { color: var(--amber); }
+    .c-zyf { color: var(--red); }
+
+    .search-box {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 14px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--emerald); }
+
+    .scroll-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .scroll-row::-webkit-scrollbar { display: none; }
+
+    .chip {
+      flex-shrink: 0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .chip.active { background: var(--emerald-bg); color: var(--emerald); border-color: var(--emerald); }
+
+    .tabs { border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 12px; }
+    .tab-btn {
+      flex-shrink: 0;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .tab-btn.active { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+
+    .list { display: flex; flex-direction: column; gap: 10px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      position: relative;
+    }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .badges { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 7px;
+      display: inline-block;
+    }
+    .m-bim { background: rgba(239, 68, 68, 0.16); color: #fca5a5; }
+    .m-migros { background: rgba(249, 115, 22, 0.18); color: #fdba74; }
+    .m-sok { background: rgba(234, 179, 8, 0.18); color: #fde047; }
+    .m-a101 { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+    .m-yunus { background: rgba(168, 85, 247, 0.18); color: #d8b4fe; }
+    .m-tarim { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+    .m-other { background: var(--surface-2); color: var(--muted); }
+    .b-urgent { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.45); }
+    .b-cond { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+    .hide-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 16px;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .hide-btn:hover { background: var(--surface-2); color: var(--text); }
+
+    .title { font-size: 15px; font-weight: 650; margin: 0 0 8px 0; color: var(--text); }
+    .title a:hover { text-decoration: underline; }
+
+    .price-row { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .price-main { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .price-now { font-size: 21px; font-weight: 800; color: #fff; }
+    .price-old { font-size: 13px; color: var(--muted); text-decoration: line-through; }
+    .price-kg { font-size: 12px; color: var(--muted); }
+
+    .diff-pill { font-size: 12px; font-weight: 800; padding: 4px 9px; border-radius: 8px; }
+    .diff-ext { background: var(--emerald-bg); color: var(--emerald); }
+    .diff-nrm { background: var(--blue-bg); color: var(--blue); }
+    .diff-zyf { background: var(--red-bg); color: var(--red); }
+
+    .meta-row {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(30, 41, 59, 0.7);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .rival strong { color: var(--text); }
+
+    .empty {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      font-size: 14px;
+    }
+
+    .status-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .status-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; }
+    .st-ok { color: var(--emerald); }
+    .st-blk { color: var(--amber); }
+    .st-err { color: var(--red); }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.72);
+      padding: 18px;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .modal h2 { margin: 0 0 6px 0; font-size: 16px; }
+    .modal p { margin: 0 0 12px 0; font-size: 12px; color: var(--muted); }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .field input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 11px;
+      border-radius: 9px;
+      font-size: 13px;
+    }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand">
+        <h1>Çankırı Fırsatlar</h1>
+        <small id="updatedLabel">Veri yükleniyor...</small>
+      </div>
+      <div class="actions">
+        <button id="scanBtn" class="btn btn-primary" type="button">↻ Şimdi Tara</button>
+        <button id="settingsBtn" class="btn btn-icon" type="button" title="Ayarlar">⚙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="scanBanner" class="scan-banner"></div>
+    <div id="endingBanner" class="banner"></div>
+
+    <section class="stats-grid" aria-label="Özet">
+      <button class="stat-card active" data-tab="extreme" type="button">
+        <div class="stat-val c-ext" id="cntExtreme">0</div>
+        <div class="stat-lbl">Extreme</div>
+      </button>
+      <button class="stat-card" data-tab="normal" type="button">
+        <div class="stat-val c-nrm" id="cntNormal">0</div>
+        <div class="stat-lbl">Normal</div>
+      </button>
+      <button class="stat-card" data-tab="upcoming" type="button">
+        <div class="stat-val c-upc" id="cntUpcoming">0</div>
+        <div class="stat-lbl">Gelecek</div>
+      </button>
+      <button class="stat-card" data-tab="zayif" type="button">
+        <div class="stat-val c-zyf" id="cntZayif">0</div>
+        <div class="stat-lbl">Tuzak</div>
+      </button>
+    </section>
+
+    <input id="searchInput" class="search-box" type="search" placeholder="Ürün veya marka ara (ör. snickers, haribo, doritos)..." />
+
+    <div id="marketChips" class="scroll-row" aria-label="Market filtresi"></div>
+
+    <nav class="scroll-row tabs" aria-label="Sekmeler">
+      <button class="tab-btn active" data-tab="extreme" type="button">🔥 Extreme</button>
+      <button class="tab-btn" data-tab="normal" type="button">✅ Normal</button>
+      <button class="tab-btn" data-tab="upcoming" type="button">📅 Gelecek</button>
+      <button class="tab-btn" data-tab="other" type="button">📋 Diğer</button>
+      <button class="tab-btn" data-tab="zayif" type="button">⚠️ Tuzak</button>
+      <button class="tab-btn" data-tab="status" type="button">📡 Durum</button>
+    </nav>
+
+    <section id="contentList" class="list"></section>
+  </main>
+
+  <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h2>Ayarlar &amp; Uzaktan Tarama</h2>
+      <p>İstersen tek dokunuşla tarama tetiklemek için GitHub deponu ve sadece Actions yetkili tokenını ekleyebilirsin (yalnızca bu cihazda saklanır).</p>
+      <div class="field">
+        <label for="ghRepoInput">GitHub Repo (kullanıcı/repo)</label>
+        <input id="ghRepoInput" type="text" placeholder="kullanici/market-takip" />
+      </div>
+      <div class="field">
+        <label for="ghPatInput">GitHub Token (opsiyonel — Actions: Write)</label>
+        <input id="ghPatInput" type="password" placeholder="github_pat_..." />
+      </div>
+      <div class="modal-actions">
+        <button id="saveSettingsBtn" class="btn btn-primary" type="button">Kaydet</button>
+        <button id="refreshDataBtn" class="btn" type="button">Veriyi Yenile</button>
+        <button id="resetHiddenBtn" class="btn" type="button">Gizlenenleri Sıfırla</button>
+        <button id="closeSettingsBtn" class="btn" type="button">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const HIDDEN_KEY = "mkt_hidden_ids_v1";
+      const REPO_KEY = "mkt_gh_repo_v1";
+      const PAT_KEY = "mkt_gh_pat_v1";
+      const MARKETS = ["Tümü", "BİM", "ŞOK", "Migros", "A101", "Yunus Online", "Tarım Kredi Koop"];
+
+      let appData = null;
+      let activeTab = "extreme";
+      let activeMarket = "Tümü";
+      let searchQuery = "";
+
+      function loadHidden() {
+        try {
+          return new Set(JSON.parse(localStorage.getItem(HIDDEN_KEY) || "[]"));
+        } catch (e) {
+          return new Set();
+        }
+      }
+      function saveHidden(set) {
+        try { localStorage.setItem(HIDDEN_KEY, JSON.stringify(Array.from(set))); } catch (e) {}
+      }
+
+      function inferRepoFromHost() {
+        try {
+          const host = window.location.hostname || "";
+          const m = host.match(/^([^.]+)\.github\.io$/i);
+          if (!m) return "";
+          const owner = m[1];
+          const seg = (window.location.pathname || "").split("/").filter(Boolean)[0] || "market-takip";
+          return owner + "/" + seg;
+        } catch (e) {
+          return "";
+        }
+      }
+
+      function getRepo() {
+        try { return (localStorage.getItem(REPO_KEY) || "").trim() || inferRepoFromHost(); } catch (e) { return inferRepoFromHost(); }
+      }
+      function getPat() {
+        try { return (localStorage.getItem(PAT_KEY) || "").trim(); } catch (e) { return ""; }
+      }
+
+      function esc(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function marketClass(m) {
+        const low = (m || "").toLowerCase();
+        if (low.includes("bim") || low.includes("bİm") || low.includes("bım")) return "m-bim";
+        if (low.includes("migros")) return "m-migros";
+        if (low.includes("şok") || low.includes("sok")) return "m-sok";
+        if (low.includes("a101")) return "m-a101";
+        if (low.includes("yunus")) return "m-yunus";
+        if (low.includes("tarım") || low.includes("tarim")) return "m-tarim";
+        return "m-other";
+      }
+
+      function fmtMoney(v) {
+        return Number(v).toFixed(2).replace(".", ",") + " TL";
+      }
+
+      function renderChips() {
+        const box = document.getElementById("marketChips");
+        box.innerHTML = MARKETS.map((m) =>
+          `<button type="button" class="chip ${activeMarket === m ? "active" : ""}" data-market="${esc(m)}">${esc(m)}</button>`
+        ).join("");
+        box.querySelectorAll(".chip").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeMarket = btn.getAttribute("data-market");
+            renderChips();
+            renderList();
+          });
+        });
+      }
+
+      function setActiveTab(tab) {
+        activeTab = tab;
+        document.querySelectorAll("[data-tab]").forEach((el) => {
+          el.classList.toggle("active", el.getAttribute("data-tab") === tab);
+        });
+        renderList();
+      }
+
+      function renderHeaderAndStats() {
+        if (!appData) return;
+        const loc = appData.location || "Çankırı Merkez";
+        const lbl = appData.generated_label || "-";
+        document.getElementById("updatedLabel").textContent = `${loc} · Son güncelleme: ${lbl}`;
+
+        const c = appData.counts || {};
+        document.getElementById("cntExtreme").textContent = c.extreme || 0;
+        document.getElementById("cntNormal").textContent = c.normal || 0;
+        document.getElementById("cntUpcoming").textContent = c.upcoming || 0;
+        document.getElementById("cntZayif").textContent = c.zayif || 0;
+
+        const ending = (appData.deals && appData.deals.ending_today) || [];
+        const eb = document.getElementById("endingBanner");
+        if (ending.length > 0) {
+          const names = ending.slice(0, 3).map((x) => `${x.market}: ${x.product_name} (${fmtMoney(x.effective_unit_price)})`).join(" · ");
+          eb.innerHTML = `<strong>⏰ Bugün Biten (${ending.length}):</strong> ${esc(names)}`;
+          eb.classList.add("show");
+        } else {
+          eb.classList.remove("show");
+        }
+      }
+
+      function dealCardHtml(d, tabName) {
+        const priceKg = d.tl_per_kg_or_l
+          ? `${Number(d.tl_per_kg_or_l).toFixed(1).replace(".", ",")} TL/${d.unit_kind === "ml" ? "L" : "kg"}`
+          : "";
+        const showOld = d.regular_price && d.regular_price > d.effective_unit_price;
+        const unitSuffix = (d.condition_type === "MULTI_BUY" || d.condition_type === "POINTS_CASHBACK") ? "/ad." : "";
+
+        let diffHtml = "";
+        let diffCls = tabName === "zayif" ? "diff-zyf" : (tabName === "extreme" ? "diff-ext" : "diff-nrm");
+        if (d.diff_pct !== null && d.diff_pct !== undefined) {
+          const sign = d.diff_pct > 0 ? "+" : "";
+          diffHtml = `<span class="diff-pill ${diffCls}">${sign}${Number(d.diff_pct).toFixed(1).replace(".", ",")}%</span>`;
+        } else if (d.discount_pct_own) {
+          diffHtml = `<span class="diff-pill ${diffCls}">-${Number(d.discount_pct_own).toFixed(1).replace(".", ",")}%</span>`;
+        } else if (d.upcoming_verdict) {
+          diffHtml = `<span class="diff-pill diff-nrm">${esc(d.upcoming_verdict)}</span>`;
+        }
+
+        const rivalLine = d.cheapest_rival_market
+          ? `<div class="rival">En ucuz rakip: <strong>${esc(d.cheapest_rival_market)}</strong> · ${fmtMoney(d.cheapest_rival_unit_price)}${d.cheapest_rival_tl_per_kg ? ` (${Number(d.cheapest_rival_tl_per_kg).toFixed(1).replace(".", ",")} TL/${d.unit_kind === "ml" ? "L" : "kg"})` : ""}</div>`
+          : `<div class="rival">Rakip eşleşmesi yok</div>`;
+
+        const dateBadge = (d.valid_from || d.valid_to)
+          ? `<span class="badge b-cond">${esc((d.valid_from || "").slice(5).split("-").reverse().join("."))}${d.valid_to ? "–" + esc(d.valid_to.slice(5).split("-").reverse().join(".")) : "+"}</span>`
+          : "";
+        const urgentBadge = d.status === "ENDING_TODAY" ? `<span class="badge b-urgent">BUGÜN SON</span>` : "";
+        const condBadge = (d.condition_label_tr && d.condition_label_tr !== "Tekli Peşin")
+          ? `<span class="badge b-cond">${esc(d.condition_label_tr)}</span>`
+          : "";
+        const noteLine = d.note ? `<div>${esc(d.note)}</div>` : "";
+        const titleInner = d.url
+          ? `<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.product_name)}</a>`
+          : esc(d.product_name);
+
+        return `
+          <article class="card">
+            <div class="card-top">
+              <div class="badges">
+                <span class="badge ${marketClass(d.market)}">${esc(d.market)}</span>
+                ${urgentBadge}
+                ${condBadge}
+                ${dateBadge}
+              </div>
+              <button class="hide-btn" type="button" data-hide-id="${esc(d.id)}" title="Gizle">✕</button>
+            </div>
+            <h3 class="title">${titleInner}</h3>
+            <div class="price-row">
+              <div class="price-main">
+                <span class="price-now">${fmtMoney(d.effective_unit_price)}${unitSuffix}</span>
+                ${showOld ? `<span class="price-old">${fmtMoney(d.regular_price)}</span>` : ""}
+                ${priceKg ? `<span class="price-kg">(${priceKg})</span>` : ""}
+              </div>
+              ${diffHtml}
+            </div>
+            <div class="meta-row">
+              ${rivalLine}
+              ${noteLine}
+            </div>
+          </article>`;
+      }
+
+      function renderList() {
+        const list = document.getElementById("contentList");
+        if (!appData) {
+          list.innerHTML = `<div class="empty">Veri henüz yüklenemedi.</div>`;
+          return;
+        }
+        if (activeTab === "status") {
+          const rows = appData.markets || [];
+          const v = appData.vision || {};
+          const visHtml = `
+            <div class="status-row">
+              <div class="status-top"><span>Gemini Vision (${esc(v.model || "-")})</span><span class="st-ok">OK</span></div>
+              <small style="color:var(--muted)">Önbellek: ${v.cache_hits || 0} · Yeni API: ${v.api_calls || 0} · Hata: ${v.errors || 0}</small>
+            </div>`;
+          list.innerHTML = rows.map((m) => {
+            const stCls = m.status === "OK" ? "st-ok" : (m.status === "BLOCKED" ? "st-blk" : "st-err");
+            return `
+              <div class="status-row">
+                <div class="status-top">
+                  <span>${esc(m.market)} <small style="color:var(--muted);font-weight:400">(${esc(m.source)})</small></span>
+                  <span class="${stCls}">${esc(m.status)} · ${m.duration_sec}s</span>
+                </div>
+                <small style="color:var(--muted)">Ham: ${m.raw_count} · Kalan: ${m.kept_count}${m.note ? " · " + esc(m.note) : ""}</small>
+              </div>`;
+          }).join("") + visHtml;
+          return;
+        }
+
+        const hidden = loadHidden();
+        const items = ((appData.deals && appData.deals[activeTab]) || []).filter((d) => {
+          if (hidden.has(d.id)) return false;
+          if (activeMarket !== "Tümü" && d.market !== activeMarket) return false;
+          if (searchQuery) {
+            const hay = `${d.market} ${d.brand} ${d.product_name}`.toLowerCase();
+            if (!hay.includes(searchQuery)) return false;
+          }
+          return true;
+        });
+
+        if (items.length === 0) {
+          list.innerHTML = `<div class="empty">Bu filtrelerle eşleşen ürün bulunamadı.</div>`;
+          return;
+        }
+
+        list.innerHTML = items.map((d) => dealCardHtml(d, activeTab)).join("");
+        list.querySelectorAll("[data-hide-id]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const h = loadHidden();
+            h.add(btn.getAttribute("data-hide-id"));
+            saveHidden(h);
+            renderList();
+          });
+        });
+      }
+
+      async function loadData(bustCache) {
+        const url = bustCache ? `data.json?t=${Date.now()}` : "data.json";
+        try {
+          const resp = await fetch(url, { cache: "no-store" });
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+          appData = await resp.json();
+          renderHeaderAndStats();
+          renderList();
+        } catch (err) {
+          document.getElementById("updatedLabel").textContent = "data.json okunamadı";
+          document.getElementById("contentList").innerHTML = `<div class="empty">Fırsat verisi yüklenemedi (${esc(err.message)}).</div>`;
+        }
+      }
+
+      function showScanMsg(msg) {
+        const b = document.getElementById("scanBanner");
+        if (!msg) { b.classList.remove("show"); return; }
+        b.textContent = msg;
+        b.classList.add("show");
+      }
+
+      async function triggerScan() {
+        const repo = getRepo();
+        const pat = getPat();
+        if (!repo) {
+          openSettings();
+          showScanMsg("Önce Ayarlar'dan GitHub kullanıcı/repo bilgisini gir.");
+          return;
+        }
+        if (!pat) {
+          window.open(`https://github.com/${repo}/actions/workflows/scan.yml`, "_blank", "noopener");
+          showScanMsg("GitHub Actions sayfası açıldı (tek dokunuş için Ayarlar'a token ekleyebilirsin).");
+          return;
+        }
+
+        const btn = document.getElementById("scanBtn");
+        btn.disabled = true;
+        btn.textContent = "⏳ Taranıyor...";
+        showScanMsg("GitHub Actions taraması başlatılıyor...");
+        try {
+          const disp = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/scan.yml/dispatches`, {
+            method: "POST",
+            headers: {
+              "Authorization": `Bearer ${pat}`,
+              "Accept": "application/vnd.github+json",
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ ref: "main" }),
+          });
+          if (!disp.ok) throw new Error("GitHub HTTP " + disp.status);
+          showScanMsg("Tarama kuyruğa alındı (~30-60 sn sürer), tamamlanması bekleniyor...");
+          for (let i = 0; i < 18; i++) {
+            await new Promise((r) => setTimeout(r, 8000));
+            const r = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/scan.yml/runs?per_page=1`, {
+              headers: { "Authorization": `Bearer ${pat}`, "Accept": "application/vnd.github+json" },
+            });
+            if (r.ok) {
+              const j = await r.json();
+              const latest = j.workflow_runs && j.workflow_runs[0];
+              if (latest && latest.status === "completed") {
+                await loadData(true);
+                showScanMsg(latest.conclusion === "success" ? "✅ Tarama tamamlandı ve veriler güncellendi." : "⚠️ Tarama bitti: " + latest.conclusion);
+                return;
+              }
+            }
+          }
+          await loadData(true);
+          showScanMsg("Tarama arka planda sürüyor; birazdan 'Veriyi Yenile' ile kontrol edebilirsin.");
+        } catch (err) {
+          showScanMsg("Tetiklenemedi: " + err.message);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "↻ Şimdi Tara";
+        }
+      }
+
+      function openSettings() {
+        document.getElementById("ghRepoInput").value = getRepo();
+        document.getElementById("ghPatInput").value = getPat();
+        document.getElementById("settingsModal").classList.add("open");
+      }
+      function closeSettings() {
+        document.getElementById("settingsModal").classList.remove("open");
+      }
+
+      document.querySelectorAll("[data-tab]").forEach((el) => {
+        el.addEventListener("click", () => setActiveTab(el.getAttribute("data-tab")));
+      });
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        searchQuery = (e.target.value || "").trim().toLowerCase();
+        renderList();
+      });
+      document.getElementById("scanBtn").addEventListener("click", triggerScan);
+      document.getElementById("settingsBtn").addEventListener("click", openSettings);
+      document.getElementById("closeSettingsBtn").addEventListener("click", closeSettings);
+      document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+        try {
+          localStorage.setItem(REPO_KEY, document.getElementById("ghRepoInput").value.trim());
+          localStorage.setItem(PAT_KEY, document.getElementById("ghPatInput").value.trim());
+        } catch (e) {}
+        closeSettings();
+        showScanMsg("Ayarlar kaydedildi.");
+      });
+      document.getElementById("refreshDataBtn").addEventListener("click", async () => {
+        closeSettings();
+        await loadData(true);
+        showScanMsg("Veri yenilendi.");
+      });
+      document.getElementById("resetHiddenBtn").addEventListener("click", () => {
+        try { localStorage.removeItem(HIDDEN_KEY); } catch (e) {}
+        closeSettings();
+        renderList();
+        showScanMsg("Gizlenen ürünler geri getirildi.");
+      });
+
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+
+      renderChips();
+      loadData(true);
+    })();
+  </script>
+</body>
+</html>

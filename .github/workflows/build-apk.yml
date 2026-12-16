@@ -1,0 +1,53 @@
+name: Android APK Derle
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'android-app/**'
+      - '.github/workflows/build-apk.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Debug APK derle
+        run: |
+          gradle --project-dir android-app assembleDebug -PappUrl="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
+          cp android-app/app/build/outputs/apk/debug/app-debug.apk MarketTakip.apk
+
+      - name: APK artifact yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: MarketTakip-APK
+          path: MarketTakip.apk
+          retention-days: 30
+
+      - name: Release üzerine MarketTakip.apk yükle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v1.0-latest >/dev/null 2>&1; then
+            gh release upload v1.0-latest MarketTakip.apk --clobber
+          else
+            gh release create v1.0-latest MarketTakip.apk \
+              --title "Çankırı Fırsatlar APK" \
+              --notes "Otomatik derlenen Android APK. İndirip doğrudan telefona kurabilirsiniz."
+          fi
