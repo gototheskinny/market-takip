@@ -14,7 +14,8 @@ import httpx
 
 from market_takip.config import load_config
 from market_takip.connectors.akakce import search_akakce_for_queries
-from market_takip.connectors.indirimcipanda import _date_text_from_slug, _extract_brochure_posters
+from market_takip.connectors.indirimcipanda import _brochure_priority, _date_text_from_slug, _extract_brochure_posters
+from market_takip.connectors.marketfiyati import _canon_market
 from market_takip.connectors.yunus import _condition_from_campaign_slug, build_yunus_query, run_yunus, search_yunus_for_queries
 from market_takip.db import MarketDB
 from market_takip.filters import SnackFilter
@@ -878,6 +879,26 @@ class TestMatcherAndVision(unittest.TestCase):
                     self.assertTrue(all("generation_config" not in kw for kw in dummy_b.kwargs_seen))
             finally:
                 db_b.close()
+
+    def test_brochure_priority_and_canon_market(self) -> None:
+        links = [
+            "/brosur/a-101-facebook-paylasimi-16-18-aralik-2026",
+            "/brosur/a-101-instagram-postu-16-22-aralik-2026",
+            "/brosur/a-101-haftanin-yildizlari-12-18-aralik-2026",
+            "/brosur/a-101-aldin-aldin-17-23-aralik-2026",
+        ]
+        ordered = sorted(links, key=_brochure_priority)
+        self.assertEqual(
+            ordered,
+            [
+                "/brosur/a-101-haftanin-yildizlari-12-18-aralik-2026",
+                "/brosur/a-101-aldin-aldin-17-23-aralik-2026",
+                "/brosur/a-101-facebook-paylasimi-16-18-aralik-2026",
+                "/brosur/a-101-instagram-postu-16-22-aralik-2026",
+            ],
+        )
+        self.assertEqual(_canon_market("tarim_kredi"), "Tarım Kredi Koop")
+        self.assertEqual(_canon_market("tarım_kredi"), "Tarım Kredi Koop")
 
 
 if __name__ == "__main__":

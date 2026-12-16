@@ -57,7 +57,29 @@ def _date_text_from_slug(slug: str) -> str:
     return ""
 
 
-def _extract_brochure_posters(bhtml: str, brand_slug: str, max_pages: int = 8) -> list[str]:
+def _brochure_priority(href: str) -> int:
+    low = href.lower()
+    if any(tok in low for tok in ("facebook-paylasimi", "instagram-postu", "sosyal-medya", "story", "reel")):
+        return 2
+    if any(
+        tok in low
+        for tok in (
+            "aldin-aldin",
+            "haftanin-yildizlari",
+            "haftanin-firsatlari",
+            "aktuel",
+            "katalog",
+            "brosur",
+            "indirimli-urunler",
+            "indirim-brosuru",
+            "firsat",
+        )
+    ):
+        return 0
+    return 1
+
+
+def _extract_brochure_posters(bhtml: str, brand_slug: str, max_pages: int = 16) -> list[str]:
     urls = list(
         dict.fromkeys(
             re.findall(
@@ -123,6 +145,8 @@ def run_indirimcipanda(
                     continue
                 if href not in bro_links:
                     bro_links.append(href)
+
+            bro_links.sort(key=_brochure_priority)
 
             # Inspect up to 6 newest active/upcoming brochures per brand
             inspected = 0
@@ -214,7 +238,7 @@ def run_indirimcipanda(
                 # 2. Collect full-page brochure poster URLs for Gemini Vision (prioritize UPCOMING & Tarım Kredi / ŞOK / A101)
                 poster_urls: list[str] = []
                 if status == OfferStatus.UPCOMING or market_name in ("Tarım Kredi Koop", "A101", "ŞOK"):
-                    poster_urls = _extract_brochure_posters(bhtml, slug, max_pages=8)
+                    poster_urls = _extract_brochure_posters(bhtml, slug, max_pages=16)
                     for purl in poster_urls:
                         if purl in seen_poster_urls:
                             continue

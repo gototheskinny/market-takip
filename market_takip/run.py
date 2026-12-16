@@ -107,7 +107,7 @@ def main(argv: list[str] | None = None) -> int:
                     tasks.append((5, "migros", "Migros (migros.com.tr)", lambda: run_migros(cfg, snack_filter, today=today)))
                 if run_all or "sok" in selected:
                     tasks.append((6, "sok", "ŞOK (sokmarket.com.tr)", lambda: run_sok(cfg, snack_filter, today=today)))
-                if run_all or "a101" in selected:
+                if "a101" in selected:
                     tasks.append((7, "a101", "A101 (a101.com.tr)", lambda: run_a101(cfg, snack_filter, today=today)))
 
             if tasks:
@@ -197,7 +197,7 @@ def main(argv: list[str] | None = None) -> int:
             seen_ak = db.load_searched_queries("Akakçe (Web)", max_age_hours=24)
             seen_yn = db.load_searched_queries("Yunus Online", max_age_hours=24)
 
-            worth_deals = list(evaluated["extreme"]) + list(evaluated["normal"])
+            worth_deals = list(evaluated["extreme"]) + list(evaluated["normal"]) + list(evaluated["upcoming"])
             mf_queries: list[str] = []
             ak_queries: list[str] = []
             yn_queries: list[str] = []
@@ -206,9 +206,9 @@ def main(argv: list[str] | None = None) -> int:
                 q = build_yunus_query(e.offer.brand, e.offer.product_name)
                 if not q:
                     continue
-                if q not in seen_mf and q not in mf_queries and len(mf_queries) < 16:
+                if q not in seen_mf and q not in mf_queries and len(mf_queries) < 40:
                     mf_queries.append(q)
-                if q not in seen_ak and q not in ak_queries and len(ak_queries) < 16:
+                if q not in seen_ak and q not in ak_queries and len(ak_queries) < 40:
                     ak_queries.append(q)
                 if (
                     not args.no_yunus_verify
@@ -216,7 +216,7 @@ def main(argv: list[str] | None = None) -> int:
                     and e.offer.market != "Yunus Online"
                     and q not in seen_yn
                     and q not in yn_queries
-                    and len(yn_queries) < 16
+                    and len(yn_queries) < 30
                 ):
                     yn_queries.append(q)
 

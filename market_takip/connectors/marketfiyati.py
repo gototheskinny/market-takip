@@ -24,7 +24,7 @@ CHAIN_CANONICAL = {
 
 
 def _canon_market(name: str) -> str:
-    low = name.strip().lower()
+    low = name.strip().lower().replace("_", " ").replace("-", " ")
     for k, v in CHAIN_CANONICAL.items():
         if k in low:
             return v
@@ -251,7 +251,7 @@ def search_marketfiyati_for_queries(
         try:
             payload = http_client.post_json(
                 url_search,
-                {"keywords": q, "pages": 0, "size": 8},
+                {"keywords": q, "pages": 0, "size": 16},
                 headers=headers,
             )
         except BlockedError:
