@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-17T14:54:55",
-  "generated_label": "17.12.2026 14:54",
+  "generated_at": "2026-12-17T15:03:35",
+  "generated_label": "17.12.2026 15:03",
   "location": "Çankırı Merkez",
   "counts": {
     "ending_today": 0,
@@ -8,7 +8,7 @@
     "normal": 17,
     "upcoming": 5,
     "other": 37,
-    "zayif": 33
+    "zayif": 32
   },
   "markets": [
     {
@@ -17,53 +17,53 @@
       "status": "OK",
       "raw_count": 532,
       "kept_count": 21,
-      "duration_sec": 9.9,
+      "duration_sec": 10.9,
       "note": "9 aktif/gelecek sekme tarandı"
     },
     {
       "market": "BİM",
       "source": "indirimcipanda.com",
       "status": "OK",
-      "raw_count": 248,
-      "kept_count": 8,
-      "duration_sec": 4.8,
-      "note": "6 broşür tarandı (1 önbellekten), 0 afiş görseli tespit edildi"
+      "raw_count": 0,
+      "kept_count": 0,
+      "duration_sec": 0.9,
+      "note": "6 broşür tarandı (6 önbellekten), 0 afiş görseli tespit edildi"
     },
     {
       "market": "A101",
       "source": "indirimcipanda.com",
       "status": "OK",
-      "raw_count": 40,
+      "raw_count": 1,
       "kept_count": 1,
-      "duration_sec": 4.3,
-      "note": "6 broşür tarandı (1 önbellekten), 21 afiş görseli tespit edildi, Vision: 1 ürün (4 yeni / 17 önbellek afiş)"
+      "duration_sec": 0.6,
+      "note": "6 broşür tarandı (6 önbellekten), 21 afiş görseli tespit edildi, Vision: 1 ürün (0 yeni / 21 önbellek afiş)"
     },
     {
       "market": "ŞOK",
       "source": "indirimcipanda.com",
       "status": "OK",
-      "raw_count": 112,
-      "kept_count": 17,
-      "duration_sec": 5.2,
-      "note": "6 broşür tarandı (1 önbellekten), 17 afiş görseli tespit edildi, Vision: 14 ürün (1 yeni / 16 önbellek afiş)"
+      "raw_count": 14,
+      "kept_count": 14,
+      "duration_sec": 0.7,
+      "note": "6 broşür tarandı (6 önbellekten), 17 afiş görseli tespit edildi, Vision: 14 ürün (0 yeni / 17 önbellek afiş)"
     },
     {
       "market": "Tarım Kredi Koop",
       "source": "indirimcipanda.com",
       "status": "OK",
-      "raw_count": 29,
-      "kept_count": 3,
-      "duration_sec": 6.6,
-      "note": "6 broşür tarandı, 9 afiş görseli tespit edildi, Vision: 2 ürün (4 yeni / 5 önbellek afiş)"
+      "raw_count": 2,
+      "kept_count": 2,
+      "duration_sec": 0.5,
+      "note": "6 broşür tarandı (6 önbellekten), 9 afiş görseli tespit edildi, Vision: 2 ürün (0 yeni / 9 önbellek afiş)"
     },
     {
       "market": "Migros",
       "source": "indirimcipanda.com",
       "status": "OK",
-      "raw_count": 794,
-      "kept_count": 21,
-      "duration_sec": 4.7,
-      "note": "4 broşür tarandı, 0 afiş görseli tespit edildi"
+      "raw_count": 0,
+      "kept_count": 0,
+      "duration_sec": 0.9,
+      "note": "4 broşür tarandı (4 önbellekten), 0 afiş görseli tespit edildi"
     },
     {
       "market": "Yunus Online",
@@ -80,7 +80,7 @@
       "status": "OK",
       "raw_count": 35,
       "kept_count": 19,
-      "duration_sec": 9.8,
+      "duration_sec": 8.6,
       "note": "Çankırı zincir filtresi aktif (CarrefourSA/Hakmar hariç); 19 ürün (0 API hatası)"
     },
     {
@@ -89,7 +89,7 @@
       "status": "OK",
       "raw_count": 79,
       "kept_count": 16,
-      "duration_sec": 11.0,
+      "duration_sec": 12.2,
       "note": "3 indirim görünümü tarandı"
     },
     {
@@ -98,37 +98,36 @@
       "status": "OK",
       "raw_count": 120,
       "kept_count": 48,
-      "duration_sec": 10.2,
+      "duration_sec": 11.2,
       "note": "Cepte ŞOK indirim taraması tamamlandı"
     }
   ],
   "vision": {
     "model": "gemini-3.1-flash-lite",
-    "cache_hits": 38,
-    "api_calls": 2,
+    "cache_hits": 47,
+    "api_calls": 0,
     "errors": 0,
     "last_error": ""
   },
   "a101_app": {
-    "status": "OK",
-    "queries_requested": 28,
-    "queries_done": 28,
-    "offers_found": 27,
-    "duration_sec": 99.0,
-    "note": "28/28 sorgu, 27 ürün"
+    "status": "CACHED",
+    "queries_requested": 0,
+    "queries_done": 0,
+    "offers_found": 0,
+    "duration_sec": 0.0,
+    "note": "28 sorgu önbellekte"
   },
   "filtered": {
-    "boycott_ulker_yildiz": 42,
-    "excluded_brand": 13,
-    "excluded_category": 138,
-    "excluded_draje_variant": 3,
-    "excluded_eti_tablet": 2,
-    "excluded_junk_pl": 22,
-    "excluded_nut_seed": 54,
-    "excluded_plain_biscuit": 18,
-    "excluded_tambol_variant": 3,
-    "excluded_torku": 4,
-    "not_snack": 1483
+    "boycott_ulker_yildiz": 19,
+    "excluded_brand": 10,
+    "excluded_category": 78,
+    "excluded_draje_variant": 1,
+    "excluded_junk_pl": 19,
+    "excluded_nut_seed": 23,
+    "excluded_plain_biscuit": 12,
+    "excluded_tambol_variant": 1,
+    "excluded_torku": 1,
+    "not_snack": 445
   },
   "deals": {
     "ending_today": [],
@@ -416,9 +415,9 @@
       {
         "id": "10:BİM:wafer_master_kakaolu_findik_kremali_rulo__648:CASH_SINGLE",
         "market": "BİM",
-        "source": "indirimcipanda.com",
+        "source": "bim.com.tr",
         "product_name": "Wafer Master Kakaolu Fındık Kremalı Rulo Gofret 108x6 g",
-        "brand": "Wafer",
+        "brand": "Wafer Master",
         "effective_unit_price": 275.0,
         "checkout_price": 275.0,
         "regular_price": null,
@@ -431,8 +430,8 @@
         "condition_text": "",
         "status": "ACTIVE",
         "valid_from": "2026-12-15",
-        "valid_to": "2026-12-21",
-        "url": "https://indirimcipanda.com/brosur/bim-indirim-brosuru-15-21-aralik-2026",
+        "valid_to": null,
+        "url": "https://www.bim.com.tr/aktuel-urunler/kakaolu-findik-kremali-rulo-gofret-7-12/aktuel.aspx",
         "cheapest_rival_market": "Akakçe (Web)",
         "cheapest_rival_unit_price": 277.0,
         "cheapest_rival_tl_per_kg": 692.5,
@@ -1598,9 +1597,9 @@
       {
         "id": "13:BİM:bebeto_ice_cream_yumusak_seker__120:CASH_SINGLE",
         "market": "BİM",
-        "source": "indirimcipanda.com",
+        "source": "bim.com.tr",
         "product_name": "Bebeto İce Cream Yumuşak Şeker 120 g",
-        "brand": "Bebeto",
+        "brand": "Bebeto İce Cream",
         "effective_unit_price": 49.0,
         "checkout_price": 49.0,
         "regular_price": null,
@@ -1613,8 +1612,8 @@
         "condition_text": "",
         "status": "ACTIVE",
         "valid_from": "2026-12-15",
-        "valid_to": "2026-12-21",
-        "url": "https://indirimcipanda.com/brosur/bim-indirim-brosuru-15-21-aralik-2026",
+        "valid_to": null,
+        "url": "https://www.bim.com.tr/aktuel-urunler/yumusak-seker-7-12/aktuel.aspx",
         "cheapest_rival_market": null,
         "cheapest_rival_unit_price": null,
         "cheapest_rival_tl_per_kg": null,
@@ -1626,7 +1625,7 @@
       {
         "id": "14:BİM:kent_tofita__47:CASH_SINGLE",
         "market": "BİM",
-        "source": "indirimcipanda.com",
+        "source": "bim.com.tr",
         "product_name": "Kent Tofita 47 g",
         "brand": "Kent",
         "effective_unit_price": 19.75,
@@ -1641,8 +1640,8 @@
         "condition_text": "",
         "status": "ACTIVE",
         "valid_from": "2026-12-15",
-        "valid_to": "2026-12-21",
-        "url": "https://indirimcipanda.com/brosur/bim-indirim-brosuru-15-21-aralik-2026",
+        "valid_to": null,
+        "url": "https://www.bim.com.tr/aktuel-urunler/tofita-7-12/aktuel.aspx",
         "cheapest_rival_market": null,
         "cheapest_rival_unit_price": null,
         "cheapest_rival_tl_per_kg": null,
@@ -1654,7 +1653,7 @@
       {
         "id": "15:BİM:milka_kakaolu_findik_kremasi__350:CASH_SINGLE",
         "market": "BİM",
-        "source": "indirimcipanda.com",
+        "source": "bim.com.tr",
         "product_name": "Milka Kakaolu Fındık Kreması 350 g",
         "brand": "Milka",
         "effective_unit_price": 159.0,
@@ -1669,8 +1668,8 @@
         "condition_text": "",
         "status": "ACTIVE",
         "valid_from": "2026-12-15",
-        "valid_to": "2026-12-21",
-        "url": "https://indirimcipanda.com/brosur/bim-indirim-brosuru-15-21-aralik-2026",
+        "valid_to": null,
+        "url": "https://www.bim.com.tr/aktuel-urunler/kakaolu-findik-kremasi-7-12/aktuel.aspx",
         "cheapest_rival_market": null,
         "cheapest_rival_unit_price": null,
         "cheapest_rival_tl_per_kg": null,
@@ -2662,35 +2661,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "14:ŞOK:cipso_tube_sade_patates_cerezi__160:CASH_SINGLE",
-        "market": "ŞOK",
-        "source": "indirimcipanda.com (Vision)",
-        "product_name": "Cipso Tube Sade Patates Çerezi",
-        "brand": "Cipso",
-        "effective_unit_price": 79.9,
-        "checkout_price": 79.9,
-        "regular_price": null,
-        "gram_or_ml": 160.0,
-        "unit_kind": "g",
-        "tl_per_kg_or_l": 499.38,
-        "discount_pct_own": null,
-        "condition_type": "CASH_SINGLE",
-        "condition_label_tr": "Tekli Peşin",
-        "condition_text": "",
-        "status": "ACTIVE",
-        "valid_from": "2026-12-01",
-        "valid_to": "2026-12-31",
-        "url": "https://indirimcipanda.com/brosur/sok-indirim-brosuru-01-31-aralik-2026",
-        "cheapest_rival_market": "A101",
-        "cheapest_rival_unit_price": 55.0,
-        "cheapest_rival_tl_per_kg": 440.0,
-        "diff_pct": 13.5,
-        "note": "Geçmiş ort. farkı: +0.0%",
-        "upcoming_verdict": "",
-        "tier": "ZAYIF"
-      },
-      {
-        "id": "15:MarketFiyatı:tadelle_dokun_findik_dolgulu_sutlu_cikolata__30:CASH_SINGLE",
+        "id": "14:MarketFiyatı:tadelle_dokun_findik_dolgulu_sutlu_cikolata__30:CASH_SINGLE",
         "market": "MarketFiyatı",
         "source": "marketfiyati.org.tr (Çankırı)",
         "product_name": "Tadelle Dokun Fındık Dolgulu Sütlü Çikolata 30 Gr",
@@ -2718,7 +2689,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "16:Migros:ferrero_raffaello_15_li__150:CARD_REQUIRED",
+        "id": "15:Migros:ferrero_raffaello_15_li__150:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Ferrero Raffaello 15'li 150 G",
@@ -2746,7 +2717,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "17:MarketFiyatı:lindt_lindor_salted_caramel_cikolata__200:CASH_SINGLE",
+        "id": "16:MarketFiyatı:lindt_lindor_salted_caramel_cikolata__200:CASH_SINGLE",
         "market": "MarketFiyatı",
         "source": "marketfiyati.org.tr (Çankırı)",
         "product_name": "Lindt Lindor Salted Caramel Çikolata 200 Gr",
@@ -2774,7 +2745,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "18:ŞOK:cerezos_aci_baharat_cesnili_kulah_misir__90:CASH_SINGLE",
+        "id": "17:ŞOK:cerezos_aci_baharat_cesnili_kulah_misir__90:CASH_SINGLE",
         "market": "ŞOK",
         "source": "sokmarket.com.tr",
         "product_name": "Çerezos Acı Baharat Çeşnili Külah Mısır Çerez 90 g",
@@ -2802,7 +2773,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "19:Migros:kinder_bueno_cikolata__43:CARD_REQUIRED",
+        "id": "18:Migros:kinder_bueno_cikolata__43:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Kinder Bueno Çikolata 43 gr",
@@ -2830,7 +2801,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "20:BİM:patos_magnus_aci_biber_misir_cipsi__185:CASH_SINGLE",
+        "id": "19:BİM:patos_magnus_aci_biber_misir_cipsi__185:CASH_SINGLE",
         "market": "BİM",
         "source": "indirimcipanda.com",
         "product_name": "Patos Magnus Acı Biber Aromalı Mısır Cipsi 185 g",
@@ -2858,7 +2829,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "21:ŞOK:ruffles_originals_boy__193:CASH_SINGLE",
+        "id": "20:ŞOK:ruffles_originals_boy__193:CASH_SINGLE",
         "market": "ŞOK",
         "source": "sokmarket.com.tr",
         "product_name": "Ruffles Originals Mega Boy 193 g",
@@ -2886,7 +2857,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "22:ŞOK:doritos_taco_boy__218:CASH_SINGLE",
+        "id": "21:ŞOK:doritos_taco_boy__218:CASH_SINGLE",
         "market": "ŞOK",
         "source": "sokmarket.com.tr",
         "product_name": "Doritos Taco Mega Boy 218 g",
@@ -2914,7 +2885,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "23:Migros:cipso_tube_orijinal_sade_cips__160:CARD_REQUIRED",
+        "id": "22:Migros:cipso_tube_orijinal_sade_cips__160:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Cipso Tube Orijinal Sade Cips 160 G",
@@ -2942,7 +2913,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "24:MarketFiyatı:miskets_meyve_sekilli_kremali_cikolata__100:CASH_SINGLE",
+        "id": "23:MarketFiyatı:miskets_meyve_sekilli_kremali_cikolata__100:CASH_SINGLE",
         "market": "MarketFiyatı",
         "source": "marketfiyati.org.tr (Çankırı)",
         "product_name": "Miskets Meyve Şekilli Kremalı Çikolata 100 Gr",
@@ -2970,7 +2941,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "25:MarketFiyatı:bebeto_happy_squad_yumusak_sekerleme__80:CASH_SINGLE",
+        "id": "24:MarketFiyatı:bebeto_happy_squad_yumusak_sekerleme__80:CASH_SINGLE",
         "market": "MarketFiyatı",
         "source": "marketfiyati.org.tr (Çankırı)",
         "product_name": "Bebeto Happy Squad Yumuşak Şekerleme 80 Gr",
@@ -2998,7 +2969,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "26:MarketFiyatı:lindt_excellence_crispy_wafer_dark_cikolata__100:CASH_SINGLE",
+        "id": "25:MarketFiyatı:lindt_excellence_crispy_wafer_dark_cikolata__100:CASH_SINGLE",
         "market": "MarketFiyatı",
         "source": "marketfiyati.org.tr (Çankırı)",
         "product_name": "Lindt Excellence Crispy Wafer Dark Çikolata 100 Gr",
@@ -3026,7 +2997,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "27:MarketFiyatı:lindt_excellence_crispy_wafer_caramel_cikolata__100:CASH_SINGLE",
+        "id": "26:MarketFiyatı:lindt_excellence_crispy_wafer_caramel_cikolata__100:CASH_SINGLE",
         "market": "MarketFiyatı",
         "source": "marketfiyati.org.tr (Çankırı)",
         "product_name": "Lindt Excellence Crispy Wafer Caramel Çikolata 100 Gr",
@@ -3054,7 +3025,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "28:MarketFiyatı:miskets_capy_bara_cilek_krema_dolgulu__60:CASH_SINGLE",
+        "id": "27:MarketFiyatı:miskets_capy_bara_cilek_krema_dolgulu__60:CASH_SINGLE",
         "market": "MarketFiyatı",
         "source": "marketfiyati.org.tr (Çankırı)",
         "product_name": "Miskets Capy Bara Çilek Krema Dolgulu Çikolata 60 Gr",
@@ -3082,7 +3053,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "29:MarketFiyatı:miskets_capy_bara_muz_krema_dolgulu__60:CASH_SINGLE",
+        "id": "28:MarketFiyatı:miskets_capy_bara_muz_krema_dolgulu__60:CASH_SINGLE",
         "market": "MarketFiyatı",
         "source": "marketfiyati.org.tr (Çankırı)",
         "product_name": "Miskets Capy Bara Muz Krema Dolgulu Çikolata 60 Gr",
@@ -3110,7 +3081,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "30:ŞOK:ozmo_fun_figurlu_cikolata__23:CASH_SINGLE",
+        "id": "29:ŞOK:ozmo_fun_figurlu_cikolata__23:CASH_SINGLE",
         "market": "ŞOK",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Ozmo Fun Figürlü Çikolata",
@@ -3138,7 +3109,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "31:ŞOK:doritos_nacho_misir_cipsi__218:CASH_SINGLE",
+        "id": "30:ŞOK:doritos_nacho_misir_cipsi__218:CASH_SINGLE",
         "market": "ŞOK",
         "source": "sokmarket.com.tr",
         "product_name": "Doritos Nacho Mısır Cipsi 218 g",
@@ -3166,9 +3137,9 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "32:BİM:patos_misir_cipsi__185:CASH_SINGLE",
+        "id": "31:BİM:patos_misir_cipsi__185:CASH_SINGLE",
         "market": "BİM",
-        "source": "indirimcipanda.com",
+        "source": "bim.com.tr",
         "product_name": "Patos Mısır Cipsi 185 g",
         "brand": "Patos",
         "effective_unit_price": 55.0,
@@ -3183,8 +3154,8 @@
         "condition_text": "",
         "status": "ACTIVE",
         "valid_from": "2026-12-15",
-        "valid_to": "2026-12-21",
-        "url": "https://indirimcipanda.com/brosur/bim-indirim-brosuru-15-21-aralik-2026",
+        "valid_to": null,
+        "url": "https://www.bim.com.tr/aktuel-urunler/misir-cipsi-7-12/aktuel.aspx",
         "cheapest_rival_market": "A101",
         "cheapest_rival_unit_price": 69.5,
         "cheapest_rival_tl_per_kg": 315.91,
