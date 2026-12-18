@@ -1028,6 +1028,22 @@ class TestMatcherAndVision(unittest.TestCase):
         cfg_text = (Path(self.cfg["_project_root"]) / "config.yaml").read_text(encoding="utf-8")
         self.assertEqual(_parse_simple_yaml(cfg_text), yaml.safe_load(cfg_text))
 
+    def test_ssl_fallback_bundle_and_deploy_inclusion(self) -> None:
+        import ssl
+        from market_takip.connectors.base import _build_fallback_ssl_context
+        from scripts.deploy_github import collect_project_files
+
+        proj_root = Path(self.cfg["_project_root"])
+        cert_path = proj_root / "market_takip" / "certs" / "sectigo_r36.pem"
+        self.assertTrue(cert_path.exists())
+        collected_paths = {p for p, _ in collect_project_files(proj_root)}
+        self.assertIn("market_takip/certs/sectigo_r36.pem", collected_paths)
+
+        ctx = _build_fallback_ssl_context()
+        self.assertIsInstance(ctx, ssl.SSLContext)
+        self.assertEqual(ctx.verify_mode, ssl.CERT_REQUIRED)
+        self.assertTrue(ctx.check_hostname)
+
 
 if __name__ == "__main__":
     unittest.main()

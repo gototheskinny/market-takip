@@ -4,6 +4,7 @@ import random
 import ssl
 import threading
 import time
+from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
@@ -20,13 +21,29 @@ BOT_BLOCK_MARKERS = (
 )
 
 
+def _build_fallback_ssl_context() -> ssl.SSLContext:
+    try:
+        import certifi
+
+        ctx = ssl.create_default_context(cafile=certifi.where())
+    except Exception:
+        ctx = ssl.create_default_context()
+    inter_pem = Path(__file__).resolve().parent.parent / "certs" / "sectigo_r36.pem"
+    if inter_pem.exists():
+        try:
+            ctx.load_verify_locations(cafile=str(inter_pem))
+        except Exception:
+            pass
+    return ctx
+
+
 def _build_ssl_verify() -> ssl.SSLContext | bool:
     try:
         import truststore
 
         return truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
     except Exception:
-        return True
+        return _build_fallback_ssl_context()
 
 
 class BlockedError(RuntimeError):
