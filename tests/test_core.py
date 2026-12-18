@@ -13,7 +13,7 @@ from unittest.mock import patch
 import httpx
 
 from market_takip.config import _parse_simple_yaml, load_config
-from market_takip.connectors.akakce import search_akakce_for_queries
+from market_takip.connectors.akakce import _is_wholesale_box, search_akakce_for_queries
 from market_takip.connectors.indirimcipanda import PANDA_BRANDS, _brochure_priority, _date_text_from_slug, _extract_brochure_posters
 from market_takip.connectors.marketfiyati import _canon_market
 from market_takip.connectors.yunus import (
@@ -621,6 +621,8 @@ class TestMatcherAndVision(unittest.TestCase):
         self.assertEqual(ev.cheapest_rival_market, "Akakçe (Web)")
         self.assertLess(ev.diff_pct, -60.0)
         self.assertFalse(any(e.offer.market == "Akakçe (Web)" for e in res["extreme"] + res["normal"]))
+        self.assertFalse(_is_wholesale_box("snickers 3x50 g", ""))
+        self.assertTrue(_is_wholesale_box("snickers 50 g x24", ""))
 
     def test_web_exporter_notifier_and_deploy_collector(self) -> None:
         from scripts.deploy_github import collect_project_files
@@ -907,11 +909,11 @@ class TestMatcherAndVision(unittest.TestCase):
         self.assertEqual(_canon_market("tarim_kredi"), "Tarım Kredi Koop")
         self.assertEqual(_canon_market("tarım_kredi"), "Tarım Kredi Koop")
 
-    def test_getir_yunus_panda_brands_and_yunus_snapshot_sync(self) -> None:
+    def test_yunus_panda_brand_and_yunus_snapshot_sync(self) -> None:
         from scripts.sync_yunus import extract_queries_from_web_data, push_snapshot_to_github
 
-        self.assertIn(("Getir / GetirBüyük", "getir"), PANDA_BRANDS)
         self.assertIn(("Yunus Online", "yunus-market"), PANDA_BRANDS)
+        self.assertFalse(any("getir" in slug for _, slug in PANDA_BRANDS))
 
         today = date(2026, 12, 18)
         o_active = finalize_offer(

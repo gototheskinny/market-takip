@@ -116,7 +116,6 @@ MINIMAL_THINKING_MODELS = frozenset(
 
 MARKET_VISION_PRIORITY = (
     "Tarım Kredi Koop",
-    "Getir / GetirBüyük",
     "Yunus Online",
     "ŞOK",
     "A101",

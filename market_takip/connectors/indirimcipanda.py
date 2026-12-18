@@ -18,7 +18,6 @@ PANDA_BRANDS = [
     ("ŞOK", "sok"),
     ("Tarım Kredi Koop", "tarim-kredi-kooperatif"),
     ("Migros", "migros"),
-    ("Getir / GetirBüyük", "getir"),
     ("Yunus Online", "yunus-market"),
 ]
 
@@ -26,7 +25,6 @@ VISION_ALWAYS_MARKETS = {
     "Tarım Kredi Koop",
     "A101",
     "ŞOK",
-    "Getir / GetirBüyük",
     "Yunus Online",
 }
 

@@ -12,7 +12,9 @@ from ..models import Offer
 from ..normalizer import ascii_fold, finalize_offer, parse_price, parse_weight
 from .base import BlockedError, PoliteHttpClient
 
-WHOLESALE_PACK_RE = re.compile(r"(?:x\s*(\d+)|(\d+)\s*['’]?(?:lü|lu|li|lı|adet|kutu))\b")
+WHOLESALE_PACK_RE = re.compile(
+    r"(?:(?:\b|\d)x\s*(\d+)(?!\s*(?:g|gr|kg|ml|lt|l)\b)|(\d+)\s*['’]?(?:lü|lu|li|lı|adet|kutu))\b"
+)
 
 
 def _is_wholesale_box(title_fold: str, query_fold: str) -> bool:
