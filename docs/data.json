@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-18T20:21:37",
-  "generated_label": "18.12.2026 20:21",
+  "generated_at": "2026-12-18T22:10:57",
+  "generated_label": "18.12.2026 22:10",
   "location": "Çankırı Merkez",
   "counts": {
     "ending_today": 0,
@@ -17,7 +17,7 @@
       "status": "OK",
       "raw_count": 571,
       "kept_count": 12,
-      "duration_sec": 11.4,
+      "duration_sec": 14.6,
       "note": "10 aktif/gelecek sekme tarandı"
     },
     {
@@ -26,7 +26,7 @@
       "status": "OK",
       "raw_count": 0,
       "kept_count": 0,
-      "duration_sec": 0.9,
+      "duration_sec": 1.3,
       "note": "6 broşür tarandı (6 önbellekten), 0 afiş görseli tespit edildi"
     },
     {
@@ -35,7 +35,7 @@
       "status": "OK",
       "raw_count": 19,
       "kept_count": 19,
-      "duration_sec": 0.4,
+      "duration_sec": 1.1,
       "note": "6 broşür tarandı (6 önbellekten), 34 afiş görseli tespit edildi, Vision: 19 ürün (0 yeni / 34 önbellek afiş)"
     },
     {
@@ -44,7 +44,7 @@
       "status": "OK",
       "raw_count": 9,
       "kept_count": 9,
-      "duration_sec": 0.8,
+      "duration_sec": 1.1,
       "note": "6 broşür tarandı (6 önbellekten), 14 afiş görseli tespit edildi, Vision: 9 ürün (0 yeni / 14 önbellek afiş)"
     },
     {
@@ -53,7 +53,7 @@
       "status": "OK",
       "raw_count": 12,
       "kept_count": 12,
-      "duration_sec": 0.8,
+      "duration_sec": 1.3,
       "note": "6 broşür tarandı (6 önbellekten), 17 afiş görseli tespit edildi, Vision: 12 ürün (0 yeni / 17 önbellek afiş)"
     },
     {
@@ -62,7 +62,7 @@
       "status": "OK",
       "raw_count": 0,
       "kept_count": 0,
-      "duration_sec": 0.7,
+      "duration_sec": 1.1,
       "note": "4 broşür tarandı (4 önbellekten), 0 afiş görseli tespit edildi"
     },
     {
@@ -71,7 +71,7 @@
       "status": "OK",
       "raw_count": 0,
       "kept_count": 0,
-      "duration_sec": 0.6,
+      "duration_sec": 0.9,
       "note": "2 broşür tarandı (2 önbellekten), 9 afiş görseli tespit edildi, Vision: 0 ürün (0 yeni / 9 önbellek afiş)"
     },
     {
@@ -81,7 +81,7 @@
       "raw_count": 232,
       "kept_count": 159,
       "duration_sec": 0.0,
-      "note": "TR cihaz snapshot (0.5s önce) — 8 kategori + 1 kampanya tarandı (baz + indirim karşılaştırma)"
+      "note": "TR cihaz snapshot (2.3s önce) — 8 kategori + 1 kampanya tarandı (baz + indirim karşılaştırma)"
     },
     {
       "market": "marketfiyati (Çankırı)",
@@ -89,7 +89,7 @@
       "status": "OK",
       "raw_count": 36,
       "kept_count": 20,
-      "duration_sec": 9.8,
+      "duration_sec": 9.7,
       "note": "Çankırı zincir filtresi aktif (CarrefourSA/Hakmar hariç); 20 ürün (0 API hatası)"
     },
     {
@@ -98,7 +98,7 @@
       "status": "OK",
       "raw_count": 79,
       "kept_count": 17,
-      "duration_sec": 13.0,
+      "duration_sec": 13.7,
       "note": "3 indirim görünümü tarandı"
     },
     {
@@ -107,7 +107,7 @@
       "status": "OK",
       "raw_count": 120,
       "kept_count": 47,
-      "duration_sec": 11.7,
+      "duration_sec": 13.6,
       "note": "Cepte ŞOK indirim taraması tamamlandı"
     }
   ],
@@ -119,21 +119,21 @@
     "last_error": ""
   },
   "a101_app": {
-    "status": "OK",
-    "queries_requested": 7,
-    "queries_done": 7,
-    "offers_found": 11,
-    "duration_sec": 31.8,
-    "note": "7/7 sorgu, 11 ürün"
+    "status": "CACHED",
+    "queries_requested": 0,
+    "queries_done": 0,
+    "offers_found": 0,
+    "duration_sec": 0.0,
+    "note": "54 sorgu önbellekte"
   },
   "filtered": {
     "boycott_ulker_yildiz": 28,
-    "excluded_brand": 7,
+    "excluded_brand": 8,
     "excluded_category": 47,
     "excluded_draje_variant": 2,
     "excluded_junk_pl": 19,
     "excluded_nut_seed": 19,
-    "excluded_plain_biscuit": 11,
+    "excluded_plain_biscuit": 10,
     "excluded_tambol_variant": 2,
     "excluded_torku": 1,
     "not_snack": 522
