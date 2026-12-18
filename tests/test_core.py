@@ -12,7 +12,7 @@ from unittest.mock import patch
 
 import httpx
 
-from market_takip.config import load_config
+from market_takip.config import _parse_simple_yaml, load_config
 from market_takip.connectors.akakce import search_akakce_for_queries
 from market_takip.connectors.indirimcipanda import PANDA_BRANDS, _brochure_priority, _date_text_from_slug, _extract_brochure_posters
 from market_takip.connectors.marketfiyati import _canon_market
@@ -1021,6 +1021,12 @@ class TestMatcherAndVision(unittest.TestCase):
         self.assertEqual(gh_dummy.last_put_json["sha"], "sha-new")
         self.assertEqual(push_res["commit_sha"], "abc12345")
         self.assertTrue(push_res["scan_triggered"])
+
+    def test_pure_python_yaml_fallback_matches_pyyaml_exactly(self) -> None:
+        import yaml
+
+        cfg_text = (Path(self.cfg["_project_root"]) / "config.yaml").read_text(encoding="utf-8")
+        self.assertEqual(_parse_simple_yaml(cfg_text), yaml.safe_load(cfg_text))
 
 
 if __name__ == "__main__":
