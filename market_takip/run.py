@@ -23,7 +23,13 @@ from .connectors.indirimcipanda import run_indirimcipanda
 from .connectors.marketfiyati import run_marketfiyati, search_marketfiyati_for_queries
 from .connectors.migros import run_migros
 from .connectors.sok import run_sok
-from .connectors.yunus import build_yunus_query, run_yunus, search_yunus_for_queries
+from .connectors.yunus import (
+    build_yunus_query,
+    load_yunus_snapshot,
+    run_yunus,
+    save_yunus_snapshot,
+    search_yunus_for_queries,
+)
 from .db import MarketDB
 from .filters import SnackFilter
 from .matcher import evaluate_offers
@@ -77,6 +83,11 @@ def main(argv: list[str] | None = None) -> int:
         "note": "",
     }
     yunus_ok = True
+    yunus_snapshot_path = root / "data" / "yunus_snapshot.json"
+    yunus_live_res: MarketRunResult | None = None
+    yn_extra_offers: list[Any] = []
+    yn_checked: list[tuple[str, int]] = []
+    precomputed_blocks: list[tuple[int, list[MarketRunResult]]] = []
 
     try:
         db.clear_stale_offers(today)
@@ -113,7 +124,22 @@ def main(argv: list[str] | None = None) -> int:
                     )
                 )
             if run_all or "yunus" in selected:
-                tasks.append((3, "yunus", "Yunus Online (yunusonline.com)", lambda: run_yunus(cfg, http_client, snack_filter, today=today)))
+                snap_loaded = (
+                    load_yunus_snapshot(yunus_snapshot_path, max_age_hours=30, today=today)
+                    if os.environ.get("GITHUB_ACTIONS") == "true"
+                    else None
+                )
+                if snap_loaded is not None:
+                    snap_res, snap_qs = snap_loaded
+                    yunus_ok = False
+                    db.upsert_offers(snap_res.offers, obs_date=today)
+                    db.log_market_run(snap_res)
+                    if snap_qs:
+                        db.save_searched_queries("Yunus Online", snap_qs)
+                    precomputed_blocks.append((3, [snap_res]))
+                    print(f"  [Tamamlandı] Yunus Online ({snap_res.note})", flush=True)
+                else:
+                    tasks.append((3, "yunus", "Yunus Online (yunusonline.com)", lambda: run_yunus(cfg, http_client, snack_filter, today=today)))
 
             if not args.no_browser:
                 if run_all or "marketfiyati" in selected:
@@ -125,12 +151,12 @@ def main(argv: list[str] | None = None) -> int:
                 if "a101" in selected:
                     tasks.append((7, "a101", "A101 (a101.com.tr)", lambda: run_a101(cfg, snack_filter, today=today)))
 
+            ordered_blocks: list[tuple[int, list[MarketRunResult]]] = list(precomputed_blocks)
             if tasks:
                 print(
                     "Paralel tarama başlatılıyor: " + ", ".join(label for _, _, label, _ in tasks),
                     flush=True,
                 )
-                ordered_blocks: list[tuple[int, list[MarketRunResult]]] = []
                 with ThreadPoolExecutor(max_workers=min(7, len(tasks))) as pool:
                     fut_map = {
                         pool.submit(fn): (order, key, label)
@@ -176,11 +202,14 @@ def main(argv: list[str] | None = None) -> int:
                             res = out
                             if key == "yunus":
                                 yunus_ok = res.status == "OK"
+                                if res.status == "OK" and res.offers:
+                                    yunus_live_res = res
                             db.upsert_offers(res.offers, obs_date=today)
                             db.log_market_run(res)
                             ordered_blocks.append((order, [res]))
                             print(f"  [Tamamlandı] {label} ({res.duration_sec:.1f}s)", flush=True)
 
+            if ordered_blocks:
                 for _, block in sorted(ordered_blocks, key=lambda x: x[0]):
                     run_results.extend(block)
 
@@ -324,6 +353,11 @@ def main(argv: list[str] | None = None) -> int:
                         mkey = vfuts[vfut]
                         v_offers, checked = vfut.result()
                         db.save_searched_queries(mkey, checked)
+                        if mkey == "Yunus Online":
+                            if v_offers:
+                                yn_extra_offers.extend(v_offers)
+                            if checked:
+                                yn_checked.extend(checked)
                         if v_offers:
                             extra_all.extend(v_offers)
 
@@ -343,6 +377,14 @@ def main(argv: list[str] | None = None) -> int:
                     if changed:
                         all_offers = list(by_id.values())
                         evaluated = evaluate_offers(all_offers, cfg, db=db, today=today)
+
+        if yunus_live_res is not None and os.environ.get("GITHUB_ACTIONS") != "true":
+            save_yunus_snapshot(
+                yunus_snapshot_path,
+                yunus_live_res,
+                extra_offers=yn_extra_offers,
+                verified_queries=yn_checked,
+            )
 
         report_path = root / "reports" / f"rapor_{today.isoformat()}.md"
         generate_markdown_report(run_results, evaluated, vision_stats, cfg, report_path, extra_filtered=refilter_counts)

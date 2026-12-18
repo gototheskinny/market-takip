@@ -1,17 +1,21 @@
 from __future__ import annotations
 
+import json
 import os
 import re
 import time
-from datetime import date, datetime
+from datetime import date, datetime, timezone
+from pathlib import Path
 from typing import Any, Optional
 
 from bs4 import BeautifulSoup
 
 from ..filters import SnackFilter
-from ..models import MarketRunResult, Offer
+from ..models import ConditionType, MarketRunResult, Offer, OfferStatus
 from ..normalizer import ascii_fold, finalize_offer, parse_price, parse_weight
 from .base import BlockedError, PoliteHttpClient
+
+DEFAULT_SNAPSHOT_MAX_AGE_HOURS = 30
 
 YUNUS_CATEGORIES = [
     ("Çikolata", "https://www.yunusonline.com/cikolata-t-324"),
@@ -342,3 +346,186 @@ def search_yunus_for_queries(
         checked.append((q, len(q_offers)))
 
     return found_offers, checked
+
+
+def serialize_offer_snapshot(o: Offer) -> dict[str, Any]:
+    return {
+        "market": o.market,
+        "source": o.source,
+        "product_name": o.product_name,
+        "brand": o.brand,
+        "gram_or_ml": o.gram_or_ml,
+        "unit_kind": o.unit_kind,
+        "regular_price": o.regular_price,
+        "checkout_price": o.checkout_price,
+        "effective_unit_price": o.effective_unit_price,
+        "tl_per_kg_or_l": o.tl_per_kg_or_l,
+        "discount_pct_own": o.discount_pct_own,
+        "condition_type": o.condition_type.value,
+        "condition_text": o.condition_text,
+        "min_qty": o.min_qty,
+        "status": o.status.value,
+        "valid_from": o.valid_from.isoformat() if o.valid_from else None,
+        "valid_to": o.valid_to.isoformat() if o.valid_to else None,
+        "url": o.url,
+        "poster_url": o.poster_url,
+        "normalized_key": o.normalized_key,
+        "is_snack_baseline": o.is_snack_baseline,
+        "extreme_only": o.extreme_only,
+    }
+
+
+def deserialize_offer_snapshot(d: dict[str, Any], ref_today: Optional[date] = None) -> Optional[Offer]:
+    if not isinstance(d, dict):
+        return None
+    name = str(d.get("product_name") or "").strip()
+    checkout_raw = d.get("checkout_price")
+    if not name or checkout_raw is None:
+        return None
+    try:
+        checkout_price = float(checkout_raw)
+    except (TypeError, ValueError):
+        return None
+
+    today_val = ref_today or datetime.now().date()
+    vf: Optional[date] = None
+    vt: Optional[date] = None
+    try:
+        if d.get("valid_from"):
+            vf = date.fromisoformat(str(d["valid_from"]))
+        if d.get("valid_to"):
+            vt = date.fromisoformat(str(d["valid_to"]))
+    except ValueError:
+        vf, vt = None, None
+    if vt is not None and vt < today_val:
+        return None
+
+    try:
+        cond_type = ConditionType(str(d.get("condition_type") or ConditionType.CASH_SINGLE.value))
+    except ValueError:
+        cond_type = ConditionType.CASH_SINGLE
+    try:
+        status = OfferStatus(str(d.get("status") or OfferStatus.ACTIVE.value))
+    except ValueError:
+        status = OfferStatus.ACTIVE
+
+    if vt is not None and vt == today_val and status == OfferStatus.ACTIVE:
+        status = OfferStatus.ENDING_TODAY
+    elif vf is not None and vf > today_val:
+        status = OfferStatus.UPCOMING
+
+    eff_raw = d.get("effective_unit_price")
+    eff_price = float(eff_raw) if eff_raw is not None else checkout_price
+    gram_raw = d.get("gram_or_ml")
+    reg_raw = d.get("regular_price")
+    tl_kg_raw = d.get("tl_per_kg_or_l")
+    disc_raw = d.get("discount_pct_own")
+
+    return Offer(
+        market=str(d.get("market") or "Yunus Online"),
+        source=str(d.get("source") or "yunusonline.com"),
+        product_name=name,
+        brand=str(d.get("brand") or ""),
+        gram_or_ml=float(gram_raw) if gram_raw is not None else None,
+        unit_kind=str(d.get("unit_kind") or "g"),
+        regular_price=float(reg_raw) if reg_raw is not None else None,
+        checkout_price=checkout_price,
+        effective_unit_price=eff_price,
+        tl_per_kg_or_l=float(tl_kg_raw) if tl_kg_raw is not None else None,
+        discount_pct_own=float(disc_raw) if disc_raw is not None else None,
+        condition_type=cond_type,
+        condition_text=str(d.get("condition_text") or ""),
+        min_qty=int(d.get("min_qty") or 1),
+        status=status,
+        valid_from=vf,
+        valid_to=vt,
+        url=str(d.get("url") or ""),
+        poster_url=str(d.get("poster_url") or ""),
+        normalized_key=str(d.get("normalized_key") or ""),
+        is_snack_baseline=bool(d.get("is_snack_baseline", False)),
+        extreme_only=bool(d.get("extreme_only", False)),
+    )
+
+
+def save_yunus_snapshot(
+    path: Path,
+    run_result: MarketRunResult,
+    extra_offers: Optional[list[Offer]] = None,
+    verified_queries: Optional[list[tuple[str, int]]] = None,
+) -> dict[str, Any]:
+    dedup: dict[tuple[str, str, str, str], Offer] = {}
+    for o in list(run_result.offers) + list(extra_offers or []):
+        k = (o.market, o.normalized_key, o.status.value, o.condition_type.value)
+        prev = dedup.get(k)
+        if prev is None or o.effective_unit_price < prev.effective_unit_price:
+            dedup[k] = o
+
+    payload = {
+        "version": 1,
+        "market": "Yunus Online",
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "raw_count": int(run_result.raw_count),
+        "note": run_result.note,
+        "verified_queries": [[str(q), int(cnt)] for q, cnt in (verified_queries or [])],
+        "offers": [serialize_offer_snapshot(o) for o in dedup.values()],
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    return payload
+
+
+def load_yunus_snapshot(
+    path: Path,
+    max_age_hours: int = DEFAULT_SNAPSHOT_MAX_AGE_HOURS,
+    today: Optional[date] = None,
+) -> Optional[tuple[MarketRunResult, list[tuple[str, int]]]]:
+    if not path.exists():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    if not isinstance(data, dict):
+        return None
+
+    gen_raw = str(data.get("generated_at_utc") or "").strip()
+    if not gen_raw:
+        return None
+    try:
+        gen_dt = datetime.fromisoformat(gen_raw.replace("Z", "+00:00"))
+        if gen_dt.tzinfo is None:
+            gen_dt = gen_dt.replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+
+    age_hours = (datetime.now(timezone.utc) - gen_dt).total_seconds() / 3600.0
+    if age_hours < -2.0 or age_hours > max_age_hours:
+        return None
+
+    ref_today = today or datetime.now().date()
+    offers: list[Offer] = []
+    for raw_item in data.get("offers") or []:
+        o = deserialize_offer_snapshot(raw_item, ref_today=ref_today)
+        if o is not None:
+            offers.append(o)
+    if not offers:
+        return None
+
+    verified_queries: list[tuple[str, int]] = []
+    for x in data.get("verified_queries") or []:
+        if isinstance(x, (list, tuple)) and len(x) == 2:
+            verified_queries.append((str(x[0]), int(x[1])))
+
+    orig_note = str(data.get("note") or "").strip()
+    note = f"TR cihaz snapshot ({age_hours:.1f}s önce)" + (f" — {orig_note}" if orig_note else "")
+    res = MarketRunResult(
+        market="Yunus Online",
+        source="yunusonline.com (TR snapshot)",
+        status="OK",
+        offers=offers,
+        raw_count=max(len(offers), int(data.get("raw_count") or 0)),
+        kept_count=len(offers),
+        duration_sec=0.0,
+        note=note,
+    )
+    return res, verified_queries

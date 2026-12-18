@@ -5,7 +5,7 @@ import os
 import tempfile
 import time
 import unittest
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -14,9 +14,16 @@ import httpx
 
 from market_takip.config import load_config
 from market_takip.connectors.akakce import search_akakce_for_queries
-from market_takip.connectors.indirimcipanda import _brochure_priority, _date_text_from_slug, _extract_brochure_posters
+from market_takip.connectors.indirimcipanda import PANDA_BRANDS, _brochure_priority, _date_text_from_slug, _extract_brochure_posters
 from market_takip.connectors.marketfiyati import _canon_market
-from market_takip.connectors.yunus import _condition_from_campaign_slug, build_yunus_query, run_yunus, search_yunus_for_queries
+from market_takip.connectors.yunus import (
+    _condition_from_campaign_slug,
+    build_yunus_query,
+    load_yunus_snapshot,
+    run_yunus,
+    save_yunus_snapshot,
+    search_yunus_for_queries,
+)
 from market_takip.db import MarketDB
 from market_takip.filters import SnackFilter
 from market_takip.matcher import evaluate_offers
@@ -899,6 +906,121 @@ class TestMatcherAndVision(unittest.TestCase):
         )
         self.assertEqual(_canon_market("tarim_kredi"), "Tarım Kredi Koop")
         self.assertEqual(_canon_market("tarım_kredi"), "Tarım Kredi Koop")
+
+    def test_getir_yunus_panda_brands_and_yunus_snapshot_sync(self) -> None:
+        from scripts.sync_yunus import extract_queries_from_web_data, push_snapshot_to_github
+
+        self.assertIn(("Getir / GetirBüyük", "getir"), PANDA_BRANDS)
+        self.assertIn(("Yunus Online", "yunus-market"), PANDA_BRANDS)
+
+        today = date(2026, 12, 18)
+        o_active = finalize_offer(
+            market="Yunus Online",
+            source="yunusonline.com",
+            product_name="Haribo Altın Ayıcık 130 g",
+            brand="Haribo",
+            checkout_price=49.90,
+            today=today,
+            is_snack_baseline=True,
+        )
+        o_cheaper_dup = finalize_offer(
+            market="Yunus Online",
+            source="yunusonline.com (arama)",
+            product_name="Haribo Altın Ayıcık 130 g",
+            brand="Haribo",
+            checkout_price=39.90,
+            today=today,
+        )
+        o_expired = finalize_offer(
+            market="Yunus Online",
+            source="yunusonline.com (kampanya)",
+            product_name="Snickers 50 g",
+            brand="Snickers",
+            checkout_price=19.90,
+            date_text="10-15 Aralık 2026",
+            today=today,
+        )
+        run_res = MarketRunResult(
+            market="Yunus Online",
+            source="yunusonline.com",
+            status="OK",
+            offers=[o_active, o_expired],
+            raw_count=10,
+            kept_count=2,
+            note="8 kategori tarandı",
+        )
+        snap_path = Path(self.tmp.name) / "yunus_snapshot.json"
+        save_yunus_snapshot(
+            snap_path,
+            run_res,
+            extra_offers=[o_cheaper_dup],
+            verified_queries=[("haribo", 1)],
+        )
+        loaded = load_yunus_snapshot(snap_path, max_age_hours=30, today=today)
+        self.assertIsNotNone(loaded)
+        loaded_res, loaded_qs = loaded  # type: ignore[misc]
+        self.assertEqual(loaded_res.source, "yunusonline.com (TR snapshot)")
+        self.assertEqual(len(loaded_res.offers), 1)
+        self.assertAlmostEqual(loaded_res.offers[0].checkout_price, 39.90, places=2)
+        self.assertEqual(loaded_qs, [("haribo", 1)])
+
+        # Stale snapshot (> 30h) is rejected
+        stale_payload = json.loads(snap_path.read_text(encoding="utf-8"))
+        stale_payload["generated_at_utc"] = (datetime.now(timezone.utc) - timedelta(hours=35)).isoformat(timespec="seconds")
+        snap_path.write_text(json.dumps(stale_payload), encoding="utf-8")
+        self.assertIsNone(load_yunus_snapshot(snap_path, max_age_hours=30, today=today))
+
+        # extract_queries_from_web_data skips Yunus Online and deduplicates
+        web_data = {
+            "deals": {
+                "extreme": [
+                    {"market": "Yunus Online", "brand": "Snickers", "product_name": "Snickers 50 g"},
+                    {"market": "Migros", "brand": "Haribo", "product_name": "Haribo Altın Ayıcık 130 g"},
+                    {"market": "BİM", "brand": "Haribo", "product_name": "Haribo Altın Ayıcık 160 g"},
+                ],
+                "normal": [
+                    {"market": "ŞOK", "brand": "Milka", "product_name": "Milka Çilekli 300 g"},
+                ],
+                "upcoming": [],
+            }
+        }
+        self.assertEqual(extract_queries_from_web_data(web_data, max_queries=10), ["haribo altin", "milka cilekli"])
+
+        # push_snapshot_to_github handles 409 Conflict retry once
+        class DummyGitHubClient:
+            def __init__(self) -> None:
+                self.shas = ["sha-old", "sha-new"]
+                self.put_calls = 0
+                self.post_calls = 0
+
+            def get(self, url: str):
+                sha_val = self.shas[min(self.put_calls, len(self.shas) - 1)]
+                return SimpleNamespace(status_code=200, json=lambda s=sha_val: {"sha": s})
+
+            def put(self, url: str, json: dict):
+                self.put_calls += 1
+                if self.put_calls == 1:
+                    return SimpleNamespace(status_code=409, json=lambda: {})
+                self.last_put_json = json
+                return SimpleNamespace(status_code=200, json=lambda: {"commit": {"sha": "abc12345"}})
+
+            def post(self, url: str, json: dict):
+                self.post_calls += 1
+                return SimpleNamespace(status_code=204)
+
+        gh_dummy = DummyGitHubClient()
+        push_res = push_snapshot_to_github(
+            repo="gototheskinny/market-takip",
+            branch="main",
+            token="dummy",
+            snapshot_bytes=b'{"version":1}',
+            trigger_scan=True,
+            http_client_override=gh_dummy,
+        )
+        self.assertEqual(gh_dummy.put_calls, 2)
+        self.assertEqual(gh_dummy.last_put_json["sha"], "sha-new")
+        self.assertEqual(push_res["commit_sha"], "abc12345")
+        self.assertTrue(push_res["scan_triggered"])
 
 
 if __name__ == "__main__":

@@ -8,7 +8,6 @@ from typing import Any
 from urllib.parse import urlparse
 
 import httpx
-import truststore
 
 BOT_BLOCK_MARKERS = (
     "cf-turnstile",
@@ -19,6 +18,15 @@ BOT_BLOCK_MARKERS = (
     "attention required! | cloudflare",
     "access denied",
 )
+
+
+def _build_ssl_verify() -> ssl.SSLContext | bool:
+    try:
+        import truststore
+
+        return truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+    except Exception:
+        return True
 
 
 class BlockedError(RuntimeError):
@@ -57,11 +65,10 @@ class PoliteHttpClient:
         self._last_req: dict[str, float] = {}
         self._locks_guard = threading.Lock()
         self._host_locks: dict[str, threading.Lock] = {}
-        ssl_ctx = truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
         self._client = httpx.Client(
             timeout=self.timeout,
             follow_redirects=True,
-            verify=ssl_ctx,
+            verify=_build_ssl_verify(),
             limits=httpx.Limits(max_connections=20, max_keepalive_connections=10),
             headers={
                 "User-Agent": self.user_agent,

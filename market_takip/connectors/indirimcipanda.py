@@ -18,7 +18,17 @@ PANDA_BRANDS = [
     ("ŞOK", "sok"),
     ("Tarım Kredi Koop", "tarim-kredi-kooperatif"),
     ("Migros", "migros"),
+    ("Getir / GetirBüyük", "getir"),
+    ("Yunus Online", "yunus-market"),
 ]
+
+VISION_ALWAYS_MARKETS = {
+    "Tarım Kredi Koop",
+    "A101",
+    "ŞOK",
+    "Getir / GetirBüyük",
+    "Yunus Online",
+}
 
 # Skip non-food / pet / electronics / extra brochure slugs immediately
 SKIP_SLUGS = (
@@ -169,7 +179,7 @@ def run_indirimcipanda(
                     c_status = status
                     if c_vf or c_vt:
                         _, _, c_status = parse_turkish_date_range(c_date, today=ref_today)
-                    if c_status == OfferStatus.UPCOMING or market_name in ("Tarım Kredi Koop", "A101", "ŞOK"):
+                    if c_status == OfferStatus.UPCOMING or market_name in VISION_ALWAYS_MARKETS:
                         for purl in cached_entry.get("poster_urls", []):
                             if purl in seen_poster_urls:
                                 continue
@@ -237,7 +247,7 @@ def run_indirimcipanda(
 
                 # 2. Collect full-page brochure poster URLs for Gemini Vision (prioritize UPCOMING & Tarım Kredi / ŞOK / A101)
                 poster_urls: list[str] = []
-                if status == OfferStatus.UPCOMING or market_name in ("Tarım Kredi Koop", "A101", "ŞOK"):
+                if status == OfferStatus.UPCOMING or market_name in VISION_ALWAYS_MARKETS:
                     poster_urls = _extract_brochure_posters(bhtml, slug, max_pages=16)
                     for purl in poster_urls:
                         if purl in seen_poster_urls:

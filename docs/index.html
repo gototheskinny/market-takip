@@ -197,6 +197,7 @@
     .m-a101 { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
     .m-yunus { background: rgba(168, 85, 247, 0.18); color: #d8b4fe; }
     .m-tarim { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+    .m-getir { background: rgba(93, 62, 188, 0.28); color: #c4b5fd; }
     .m-other { background: var(--surface-2); color: var(--muted); }
     .b-urgent { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.45); }
     .b-cond { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
@@ -377,7 +378,7 @@
       const HIDDEN_KEY = "mkt_hidden_ids_v1";
       const REPO_KEY = "mkt_gh_repo_v1";
       const PAT_KEY = "mkt_gh_pat_v1";
-      const MARKETS = ["Tümü", "BİM", "ŞOK", "Migros", "A101", "Yunus Online", "Tarım Kredi Koop"];
+      const MARKETS = ["Tümü", "BİM", "ŞOK", "Migros", "A101", "Yunus Online", "Getir / GetirBüyük", "Tarım Kredi Koop"];
 
       let appData = null;
       let activeTab = "extreme";
@@ -431,6 +432,7 @@
         if (low.includes("a101")) return "m-a101";
         if (low.includes("yunus")) return "m-yunus";
         if (low.includes("tarım") || low.includes("tarim")) return "m-tarim";
+        if (low.includes("getir")) return "m-getir";
         return "m-other";
       }
 

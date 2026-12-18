@@ -114,7 +114,15 @@ MINIMAL_THINKING_MODELS = frozenset(
 )
 
 
-MARKET_VISION_PRIORITY = ("Tarım Kredi Koop", "ŞOK", "A101", "BİM", "Migros")
+MARKET_VISION_PRIORITY = (
+    "Tarım Kredi Koop",
+    "Getir / GetirBüyük",
+    "Yunus Online",
+    "ŞOK",
+    "A101",
+    "BİM",
+    "Migros",
+)
 
 
 def _interleave_by_market(posters: list[dict[str, Any]]) -> list[dict[str, Any]]:

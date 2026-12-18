@@ -98,6 +98,37 @@ def deploy(repo_name: str, token: str, root: Path, private: bool = False) -> int
         parent_sha = ref_resp.json()["object"]["sha"] if ref_resp.status_code == 200 else None
 
         files = collect_project_files(root)
+        preserve_remote_snapshot: dict[str, str] | None = None
+        if parent_sha:
+            snap_resp = client.get(f"{repo_url}/contents/data/yunus_snapshot.json?ref={default_branch}")
+            if snap_resp.status_code == 200:
+                try:
+                    snap_json = snap_resp.json()
+                    remote_sha = str(snap_json.get("sha") or "")
+                    remote_raw = base64.b64decode((snap_json.get("content") or "").encode("ascii"))
+                    import json as _json
+                    from datetime import datetime as _dt
+
+                    remote_meta = _json.loads(remote_raw.decode("utf-8"))
+                    remote_ts = _dt.fromisoformat(str(remote_meta.get("generated_at_utc") or "").replace("Z", "+00:00"))
+                    local_match = [b for p, b in files if p == "data/yunus_snapshot.json"]
+                    keep_remote = not local_match
+                    if local_match:
+                        local_meta = _json.loads(local_match[0].decode("utf-8"))
+                        local_ts = _dt.fromisoformat(str(local_meta.get("generated_at_utc") or "").replace("Z", "+00:00"))
+                        keep_remote = remote_ts > local_ts
+                    if keep_remote and remote_sha:
+                        files = [(p, b) for p, b in files if p != "data/yunus_snapshot.json"]
+                        preserve_remote_snapshot = {
+                            "path": "data/yunus_snapshot.json",
+                            "mode": "100644",
+                            "type": "blob",
+                            "sha": remote_sha,
+                        }
+                        print("[3/6] Uzak repodaki daha güncel data/yunus_snapshot.json korunuyor.")
+                except Exception:
+                    pass
+
         print(f"[3/6] {len(files)} dosya yükleniyor...")
 
         def _upload_blob(item: tuple[str, bytes]) -> dict[str, str]:
@@ -117,6 +148,8 @@ def deploy(repo_name: str, token: str, root: Path, private: bool = False) -> int
             }
 
         tree_entries: list[dict[str, str]] = []
+        if preserve_remote_snapshot is not None:
+            tree_entries.append(preserve_remote_snapshot)
         with ThreadPoolExecutor(max_workers=8) as pool:
             futs = [pool.submit(_upload_blob, it) for it in files]
             for fut in as_completed(futs):
