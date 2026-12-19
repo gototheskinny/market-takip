@@ -1,16 +1,16 @@
 {
   "version": 1,
   "market": "Yunus Online",
-  "generated_at_utc": "2026-12-19T05:15:39+00:00",
+  "generated_at_utc": "2026-12-19T14:15:39+00:00",
   "raw_count": 231,
   "note": "8 kategori + 1 kampanya tarandı (baz + indirim karşılaştırma)",
   "verified_queries": [
     [
-      "migros portakal",
+      "elit yilbasi",
       0
     ],
     [
-      "migros elma",
+      "migros marshmallowlu",
       0
     ],
     [
@@ -22,11 +22,7 @@
       1
     ],
     [
-      "miskets capybara",
-      0
-    ],
-    [
-      "cizmeci wafer",
+      "polo naneli",
       0
     ],
     [
@@ -38,10 +34,6 @@
       0
     ],
     [
-      "haribo friends",
-      0
-    ],
-    [
       "wafer master",
       0
     ],
@@ -50,7 +42,7 @@
       1
     ],
     [
-      "elit yilbasi",
+      "haribo friends",
       0
     ],
     [
@@ -66,6 +58,14 @@
       12
     ],
     [
+      "migros tahinli",
+      0
+    ],
+    [
+      "migros bogurtlen",
+      0
+    ],
+    [
       "dr oetker",
       3
     ],
@@ -74,8 +74,12 @@
       3
     ],
     [
-      "ruffles originals",
+      "ruffless ketcap",
       0
+    ],
+    [
+      "lays baharatli",
+      1
     ],
     [
       "lays truf",
@@ -86,20 +90,8 @@
       0
     ],
     [
-      "days kakaolu",
-      0
-    ],
-    [
       "eti topkek",
       5
-    ],
-    [
-      "cipso",
-      15
-    ],
-    [
-      "polo naneli",
-      0
     ],
     [
       "amigo ketcap",
@@ -110,20 +102,28 @@
       2
     ],
     [
+      "sambella dondurulmus",
+      0
+    ],
+    [
+      "cizmeci wafer",
+      0
+    ],
+    [
+      "lays firindan",
+      0
+    ],
+    [
+      "eti browni",
+      15
+    ],
+    [
       "7days kakaolu",
       0
     ],
     [
       "karisik",
       10
-    ],
-    [
-      "haribo altin",
-      1
-    ],
-    [
-      "lays firinlanmis",
-      0
     ]
   ],
   "offers": [
@@ -3994,14 +3994,14 @@
     {
       "market": "Yunus Online",
       "source": "yunusonline.com (arama)",
-      "product_name": "CIPSO PARTI TIRTIKLI ORG 160 GR",
-      "brand": "Cipso",
+      "product_name": "ETI BROWNI KARAMELLI INTENSE 160 GR",
+      "brand": "Eti",
       "gram_or_ml": 160.0,
       "unit_kind": "g",
       "regular_price": null,
-      "checkout_price": 90.0,
-      "effective_unit_price": 90.0,
-      "tl_per_kg_or_l": 562.5,
+      "checkout_price": 95.0,
+      "effective_unit_price": 95.0,
+      "tl_per_kg_or_l": 593.75,
       "discount_pct_own": null,
       "condition_type": "CASH_SINGLE",
       "condition_text": "",
@@ -4009,23 +4009,23 @@
       "status": "ACTIVE",
       "valid_from": null,
       "valid_to": null,
-      "url": "https://www.yunusonline.com/cipso-parti-tirtikli-org-160-gr-p-24764",
+      "url": "https://www.yunusonline.com/eti-browni-karamelli-intense-160-gr-p-22188",
       "poster_url": "",
-      "normalized_key": "cipso_parti_tirtikli_org__160",
+      "normalized_key": "eti_browni_karamelli_intense__160",
       "is_snack_baseline": true,
       "extreme_only": false
     },
     {
       "market": "Yunus Online",
       "source": "yunusonline.com (arama)",
-      "product_name": "CIPSO PARTI KETCAP 160 GR",
-      "brand": "Cipso",
+      "product_name": "ETI BROWNI INTENSE MINI CIK.160 GR",
+      "brand": "Eti",
       "gram_or_ml": 160.0,
       "unit_kind": "g",
       "regular_price": null,
-      "checkout_price": 90.0,
-      "effective_unit_price": 90.0,
-      "tl_per_kg_or_l": 562.5,
+      "checkout_price": 95.0,
+      "effective_unit_price": 95.0,
+      "tl_per_kg_or_l": 593.75,
       "discount_pct_own": null,
       "condition_type": "CASH_SINGLE",
       "condition_text": "",
@@ -4033,23 +4033,47 @@
       "status": "ACTIVE",
       "valid_from": null,
       "valid_to": null,
-      "url": "https://www.yunusonline.com/cipso-parti-ketcap-160-gr-p-24765",
+      "url": "https://www.yunusonline.com/eti-browni-intense-mini-cik-160-gr-p-22189",
       "poster_url": "",
-      "normalized_key": "cipso_parti_ketcap__160",
+      "normalized_key": "eti_browni_intense_mini_cik__160",
       "is_snack_baseline": true,
       "extreme_only": false
     },
     {
       "market": "Yunus Online",
       "source": "yunusonline.com (arama)",
-      "product_name": "CIPSO PARTI INCE KLASIK TARLADAN 160 GR",
-      "brand": "Tanımsız",
+      "product_name": "ETI BROWNI INTENSE 50 GR",
+      "brand": "Eti",
+      "gram_or_ml": 50.0,
+      "unit_kind": "g",
+      "regular_price": null,
+      "checkout_price": 25.0,
+      "effective_unit_price": 25.0,
+      "tl_per_kg_or_l": 500.0,
+      "discount_pct_own": null,
+      "condition_type": "CASH_SINGLE",
+      "condition_text": "",
+      "min_qty": 1,
+      "status": "ACTIVE",
+      "valid_from": null,
+      "valid_to": null,
+      "url": "https://www.yunusonline.com/eti-browni-intense-50-gr-p-22520",
+      "poster_url": "",
+      "normalized_key": "eti_browni_intense__50",
+      "is_snack_baseline": true,
+      "extreme_only": false
+    },
+    {
+      "market": "Yunus Online",
+      "source": "yunusonline.com (arama)",
+      "product_name": "ETI BROWNI INTENSE MINI KAHVELI 160 GR",
+      "brand": "Eti",
       "gram_or_ml": 160.0,
       "unit_kind": "g",
       "regular_price": null,
-      "checkout_price": 90.0,
-      "effective_unit_price": 90.0,
-      "tl_per_kg_or_l": 562.5,
+      "checkout_price": 95.0,
+      "effective_unit_price": 95.0,
+      "tl_per_kg_or_l": 593.75,
       "discount_pct_own": null,
       "condition_type": "CASH_SINGLE",
       "condition_text": "",
@@ -4057,23 +4081,23 @@
       "status": "ACTIVE",
       "valid_from": null,
       "valid_to": null,
-      "url": "https://www.yunusonline.com/cipso-parti-ince-klasik-tarladan-160-gr-p-33852",
+      "url": "https://www.yunusonline.com/eti-browni-intense-mini-kahveli-160-gr-p-23519",
       "poster_url": "",
-      "normalized_key": "tanimsiz_cipso_parti_ince_klasik_tarladan__160",
+      "normalized_key": "eti_browni_intense_mini_kahveli__160",
       "is_snack_baseline": true,
       "extreme_only": false
     },
     {
       "market": "Yunus Online",
       "source": "yunusonline.com (arama)",
-      "product_name": "CIPSO PARTI INCE YOG.TARLADAN 160 GR",
-      "brand": "Tanımsız",
-      "gram_or_ml": 160.0,
+      "product_name": "ETI BROWNI PATISSERIE 165 GR",
+      "brand": "Eti",
+      "gram_or_ml": 165.0,
       "unit_kind": "g",
       "regular_price": null,
-      "checkout_price": 90.0,
-      "effective_unit_price": 90.0,
-      "tl_per_kg_or_l": 562.5,
+      "checkout_price": 110.0,
+      "effective_unit_price": 110.0,
+      "tl_per_kg_or_l": 666.67,
       "discount_pct_own": null,
       "condition_type": "CASH_SINGLE",
       "condition_text": "",
@@ -4081,23 +4105,23 @@
       "status": "ACTIVE",
       "valid_from": null,
       "valid_to": null,
-      "url": "https://www.yunusonline.com/cipso-parti-ince-yog-tarladan-160-gr-p-33853",
+      "url": "https://www.yunusonline.com/eti-browni-patisserie-165-gr-p-28012",
       "poster_url": "",
-      "normalized_key": "tanimsiz_cipso_parti_ince_yog_tarladan__160",
+      "normalized_key": "eti_browni_patisserie__165",
       "is_snack_baseline": true,
       "extreme_only": false
     },
     {
       "market": "Yunus Online",
       "source": "yunusonline.com (arama)",
-      "product_name": "CIPSO TUBE KETCAP PATATES CEREZI 160 GR",
-      "brand": "Tanımsız",
-      "gram_or_ml": 160.0,
+      "product_name": "ETI BROWNI INTENSE FINDIKLI 48 GR",
+      "brand": "Eti",
+      "gram_or_ml": 48.0,
       "unit_kind": "g",
       "regular_price": null,
-      "checkout_price": 104.9,
-      "effective_unit_price": 104.9,
-      "tl_per_kg_or_l": 655.62,
+      "checkout_price": 25.0,
+      "effective_unit_price": 25.0,
+      "tl_per_kg_or_l": 520.83,
       "discount_pct_own": null,
       "condition_type": "CASH_SINGLE",
       "condition_text": "",
@@ -4105,23 +4129,23 @@
       "status": "ACTIVE",
       "valid_from": null,
       "valid_to": null,
-      "url": "https://www.yunusonline.com/cipso-tube-ketcap-patates-cerezi-160-gr-p-173980",
+      "url": "https://www.yunusonline.com/eti-browni-intense-findikli-48-gr-p-32298",
       "poster_url": "",
-      "normalized_key": "tanimsiz_cipso_tube_ketcap_patates_cerezi__160",
+      "normalized_key": "eti_browni_intense_findikli__48",
       "is_snack_baseline": true,
       "extreme_only": false
     },
     {
       "market": "Yunus Online",
       "source": "yunusonline.com (arama)",
-      "product_name": "CIPSO TUBE PAPRIKA PATATES CEREZI 160 GR",
-      "brand": "Tanımsız",
-      "gram_or_ml": 160.0,
+      "product_name": "ETI BROWNI INTENSE GOLD  48 GR",
+      "brand": "Eti",
+      "gram_or_ml": 48.0,
       "unit_kind": "g",
       "regular_price": null,
-      "checkout_price": 104.9,
-      "effective_unit_price": 104.9,
-      "tl_per_kg_or_l": 655.62,
+      "checkout_price": 25.0,
+      "effective_unit_price": 25.0,
+      "tl_per_kg_or_l": 520.83,
       "discount_pct_own": null,
       "condition_type": "CASH_SINGLE",
       "condition_text": "",
@@ -4129,23 +4153,23 @@
       "status": "ACTIVE",
       "valid_from": null,
       "valid_to": null,
-      "url": "https://www.yunusonline.com/cipso-tube-paprika-patates-cerezi-160-gr-p-173981",
+      "url": "https://www.yunusonline.com/eti-browni-intense-gold-48-gr-p-32813",
       "poster_url": "",
-      "normalized_key": "tanimsiz_cipso_tube_paprika_patates_cerezi__160",
+      "normalized_key": "eti_browni_intense_gold__48",
       "is_snack_baseline": true,
       "extreme_only": false
     },
     {
       "market": "Yunus Online",
       "source": "yunusonline.com (arama)",
-      "product_name": "CIPSO TUBE SADE PATATES CEREZI 160 GR",
+      "product_name": "ETI BROWNI H.CEV.MINI 180 GR",
       "brand": "Tanımsız",
-      "gram_or_ml": 160.0,
+      "gram_or_ml": 180.0,
       "unit_kind": "g",
       "regular_price": null,
-      "checkout_price": 104.9,
-      "effective_unit_price": 104.9,
-      "tl_per_kg_or_l": 655.62,
+      "checkout_price": 75.0,
+      "effective_unit_price": 75.0,
+      "tl_per_kg_or_l": 416.67,
       "discount_pct_own": null,
       "condition_type": "CASH_SINGLE",
       "condition_text": "",
@@ -4153,23 +4177,23 @@
       "status": "ACTIVE",
       "valid_from": null,
       "valid_to": null,
-      "url": "https://www.yunusonline.com/cipso-tube-sade-patates-cerezi-160-gr-p-173982",
+      "url": "https://www.yunusonline.com/eti-browni-h-cev-mini-180-gr-p-179548",
       "poster_url": "",
-      "normalized_key": "tanimsiz_cipso_tube_sade_patates_cerezi__160",
+      "normalized_key": "tanimsiz_eti_browni_cev_mini__180",
       "is_snack_baseline": true,
       "extreme_only": false
     },
     {
       "market": "Yunus Online",
       "source": "yunusonline.com (arama)",
-      "product_name": "CIPSO TUBE EKSI KR.& SOG. PATATES CEREZI 160GR",
+      "product_name": "ETI BROWNIE SELECTION 285  GR",
       "brand": "Tanımsız",
-      "gram_or_ml": 160.0,
+      "gram_or_ml": 285.0,
       "unit_kind": "g",
       "regular_price": null,
-      "checkout_price": 104.9,
-      "effective_unit_price": 104.9,
-      "tl_per_kg_or_l": 655.62,
+      "checkout_price": 135.0,
+      "effective_unit_price": 135.0,
+      "tl_per_kg_or_l": 473.68,
       "discount_pct_own": null,
       "condition_type": "CASH_SINGLE",
       "condition_text": "",
@@ -4177,23 +4201,23 @@
       "status": "ACTIVE",
       "valid_from": null,
       "valid_to": null,
-      "url": "https://www.yunusonline.com/cipso-tube-eksi-kr-sog-patates-cerezi-160gr-p-173983",
+      "url": "https://www.yunusonline.com/eti-brownie-selection-285-gr-p-173824",
       "poster_url": "",
-      "normalized_key": "tanimsiz_cipso_tube_eksi_kr_sog__160",
+      "normalized_key": "tanimsiz_eti_brownie_selection__285",
       "is_snack_baseline": true,
       "extreme_only": false
     },
     {
       "market": "Yunus Online",
       "source": "yunusonline.com (arama)",
-      "product_name": "CIPSO TUBE ACI BAHAR.PATATES CEREZI 160 GR",
+      "product_name": "ETI BROWNI INTENSE ANTEP FISTIKLI 35 GR",
       "brand": "Tanımsız",
-      "gram_or_ml": 160.0,
+      "gram_or_ml": 35.0,
       "unit_kind": "g",
       "regular_price": null,
-      "checkout_price": 104.9,
-      "effective_unit_price": 104.9,
-      "tl_per_kg_or_l": 655.62,
+      "checkout_price": 25.0,
+      "effective_unit_price": 25.0,
+      "tl_per_kg_or_l": 714.29,
       "discount_pct_own": null,
       "condition_type": "CASH_SINGLE",
       "condition_text": "",
@@ -4201,23 +4225,23 @@
       "status": "ACTIVE",
       "valid_from": null,
       "valid_to": null,
-      "url": "https://www.yunusonline.com/cipso-tube-aci-bahar-patates-cerezi-160-gr-p-173984",
+      "url": "https://www.yunusonline.com/eti-browni-intense-antep-fistikli-35-gr-p-171997",
       "poster_url": "",
-      "normalized_key": "tanimsiz_cipso_tube_aci_bahar_patates__160",
+      "normalized_key": "tanimsiz_eti_browni_intense_antep_fistikli__35",
       "is_snack_baseline": true,
       "extreme_only": false
     },
     {
       "market": "Yunus Online",
       "source": "yunusonline.com (arama)",
-      "product_name": "CIPSO TIRTIKLI ORJ. MEGA 195 GR",
+      "product_name": "ETI BROWNI GOLD H.CEVIZLI & CIKOLATALI 45 GR",
       "brand": "Tanımsız",
-      "gram_or_ml": 195.0,
+      "gram_or_ml": 45.0,
       "unit_kind": "g",
       "regular_price": null,
-      "checkout_price": 100.0,
-      "effective_unit_price": 100.0,
-      "tl_per_kg_or_l": 512.82,
+      "checkout_price": 18.0,
+      "effective_unit_price": 18.0,
+      "tl_per_kg_or_l": 400.0,
       "discount_pct_own": null,
       "condition_type": "CASH_SINGLE",
       "condition_text": "",
@@ -4225,57 +4249,9 @@
       "status": "ACTIVE",
       "valid_from": null,
       "valid_to": null,
-      "url": "https://www.yunusonline.com/cipso-tirtikli-orj-mega-195-gr-p-175807",
+      "url": "https://www.yunusonline.com/eti-browni-gold-h-cevizli-cikolatali-45-gr-p-177027",
       "poster_url": "",
-      "normalized_key": "tanimsiz_cipso_tirtikli_orj__195",
-      "is_snack_baseline": true,
-      "extreme_only": false
-    },
-    {
-      "market": "Yunus Online",
-      "source": "yunusonline.com (arama)",
-      "product_name": "CIPSO & PATOS 2 LI PARTY 345 GR",
-      "brand": "Tanımsız",
-      "gram_or_ml": 345.0,
-      "unit_kind": "g",
-      "regular_price": null,
-      "checkout_price": 99.9,
-      "effective_unit_price": 99.9,
-      "tl_per_kg_or_l": 289.57,
-      "discount_pct_own": null,
-      "condition_type": "CASH_SINGLE",
-      "condition_text": "",
-      "min_qty": 1,
-      "status": "ACTIVE",
-      "valid_from": null,
-      "valid_to": null,
-      "url": "https://www.yunusonline.com/cipso-patos-2-li-party-345-gr-p-171026",
-      "poster_url": "",
-      "normalized_key": "tanimsiz_cipso_patos_party__345",
-      "is_snack_baseline": true,
-      "extreme_only": false
-    },
-    {
-      "market": "Yunus Online",
-      "source": "yunusonline.com (arama)",
-      "product_name": "CIPSO INCE KLASIK MEGA 195 GR",
-      "brand": "Tanımsız",
-      "gram_or_ml": 195.0,
-      "unit_kind": "g",
-      "regular_price": null,
-      "checkout_price": 100.0,
-      "effective_unit_price": 100.0,
-      "tl_per_kg_or_l": 512.82,
-      "discount_pct_own": null,
-      "condition_type": "CASH_SINGLE",
-      "condition_text": "",
-      "min_qty": 1,
-      "status": "ACTIVE",
-      "valid_from": null,
-      "valid_to": null,
-      "url": "https://www.yunusonline.com/cipso-ince-klasik-mega-195-gr-p-175809",
-      "poster_url": "",
-      "normalized_key": "tanimsiz_cipso_ince_klasik__195",
+      "normalized_key": "tanimsiz_eti_browni_gold_cevizli_cikolatali__45",
       "is_snack_baseline": true,
       "extreme_only": false
     },
@@ -4516,30 +4492,6 @@
       "url": "https://www.yunusonline.com/dimes-m-suyu-724-tahilli-karisik-200-ml-p-22359",
       "poster_url": "",
       "normalized_key": "dimes_suyu_724_tahilli_karisik__200",
-      "is_snack_baseline": true,
-      "extreme_only": false
-    },
-    {
-      "market": "Yunus Online",
-      "source": "yunusonline.com (arama)",
-      "product_name": "HARIBO ALTIN AYICIK 80 GR",
-      "brand": "Haribo",
-      "gram_or_ml": 80.0,
-      "unit_kind": "g",
-      "regular_price": null,
-      "checkout_price": 49.0,
-      "effective_unit_price": 49.0,
-      "tl_per_kg_or_l": 612.5,
-      "discount_pct_own": null,
-      "condition_type": "CASH_SINGLE",
-      "condition_text": "",
-      "min_qty": 1,
-      "status": "ACTIVE",
-      "valid_from": null,
-      "valid_to": null,
-      "url": "https://www.yunusonline.com/haribo-altin-ayicik-80-gr-p-19081",
-      "poster_url": "",
-      "normalized_key": "haribo_altin_ayicik__80",
       "is_snack_baseline": true,
       "extreme_only": false
     }
