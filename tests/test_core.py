@@ -1520,6 +1520,366 @@ class TestSanitizationAndPipeline(unittest.TestCase):
         self.assertEqual(d3["getir_app"]["services"]["getirbuyuk"]["status"], "OK")
         self.assertEqual(d3["getir_app"]["address"], "Çankırı Merkez")
 
+    def test_stage3_post_phone_web_verify_no_duplicates_and_updates_rivals(self) -> None:
+        from market_takip import run as run_mod
+
+        today = datetime.now().date()
+        # Stage 1 seed offer
+        deal_s1 = finalize_offer(
+            market="BİM",
+            source="bim.com.tr",
+            product_name="Haribo Altın Ayıcık Yumuşak Şeker 130 g",
+            brand="Haribo",
+            checkout_price=50.0,
+            regular_price=100.0,
+            today=today,
+        )
+        self.db.upsert_offers([deal_s1], obs_date=today)
+        self.db.close()
+
+        events: list[str] = []
+        mf_calls: list[list[str]] = []
+        ak_calls: list[list[str]] = []
+        yn_calls: list[list[str]] = []
+
+        def fake_mf(qs, *a, **kw):
+            mf_calls.append(list(qs))
+            stage_tag = "stage1_mf" if len(mf_calls) == 1 else "stage3_mf"
+            events.append(stage_tag)
+            if len(mf_calls) == 2:
+                rival = finalize_offer(
+                    market="Tarım Kredi Koop",
+                    source="marketfiyati.org.tr",
+                    product_name="Milka Çilekli Çikolata 300 g",
+                    brand="Milka",
+                    checkout_price=55.0,
+                    today=today,
+                    is_snack_baseline=True,
+                )
+                return [rival], [(q, 1 if "milka" in q else 0) for q in qs]
+            return [], [(q, 0) for q in qs]
+
+        def fake_ak(qs, *a, **kw):
+            ak_calls.append(list(qs))
+            stage_tag = "stage1_ak" if len(ak_calls) == 1 else "stage3_ak"
+            events.append(stage_tag)
+            if len(ak_calls) == 2:
+                rival = finalize_offer(
+                    market="Akakçe (Web)",
+                    source="akakce.com",
+                    product_name="Snickers Bar Çikolata 50 g",
+                    brand="Snickers",
+                    checkout_price=100.0,
+                    today=today,
+                    is_snack_baseline=True,
+                )
+                return [rival], [(q, 1 if "snickers" in q else 0) for q in qs]
+            return [], [(q, 0) for q in qs]
+
+        def fake_yn(qs, *a, **kw):
+            yn_calls.append(list(qs))
+            stage_tag = "stage1_yn" if len(yn_calls) == 1 else "stage3_yn"
+            events.append(stage_tag)
+            if len(yn_calls) == 2:
+                rival = finalize_offer(
+                    market="Yunus Online",
+                    source="yunusonline.com (arama)",
+                    product_name="Milka Çilekli Çikolata 300 g",
+                    brand="Milka",
+                    checkout_price=110.0,
+                    today=today,
+                    is_snack_baseline=True,
+                )
+                return [rival], [(q, 1 if "milka" in q else 0) for q in qs]
+            return [], [(q, 0) for q in qs]
+
+        def fake_a1(qs, *a, **kw):
+            events.append("stage2_a101")
+            phone_milka = finalize_offer(
+                market="A101",
+                source="A101 Uygulama (Android)",
+                product_name="Milka Çilekli Çikolata 300 g",
+                brand="Milka",
+                checkout_price=60.0,
+                regular_price=120.0,
+                today=today,
+            )
+            return [phone_milka], [(q, 1) for q in qs]
+
+        def fake_gt(qs, *a, service="getir", **kw):
+            events.append(f"stage2_{service}")
+            offers = []
+            if service == "getir":
+                offers.append(
+                    finalize_offer(
+                        market="Getir",
+                        source="Getir Uygulama (Android)",
+                        product_name="Snickers Bar Çikolata 50 g",
+                        brand="Snickers",
+                        checkout_price=30.0,
+                        today=today,
+                    )
+                )
+            return {
+                "service": service,
+                "offers": offers,
+                "checked": [(q, 1) for q in qs],
+                "oos_items": [],
+                "campaigns": [],
+                "campaign_offers": [],
+                "banners": [],
+                "address": "Çankırı Merkez",
+                "delivery_eta": "",
+                "unavailable_reason": "",
+            }
+
+        test_cfg = {
+            **self.cfg,
+            "_project_root": str(self.proj_dir),
+            "a101_app": {**self.cfg.get("a101_app", {}), "enabled": True, "max_queries": 10, "cache_hours": 12},
+            "getir_app": {
+                **self.cfg.get("getir_app", {}),
+                "enabled": True,
+                "max_queries": 10,
+                "cache_hours": 12,
+                "services": ["getir", "getirbuyuk"],
+            },
+        }
+        with (
+            patch.object(run_mod, "load_config", return_value=test_cfg),
+            patch.object(run_mod, "search_marketfiyati_for_queries", side_effect=fake_mf),
+            patch.object(run_mod, "search_akakce_for_queries", side_effect=fake_ak),
+            patch.object(run_mod, "search_yunus_for_queries", side_effect=fake_yn),
+            patch.object(run_mod, "search_a101_app_for_queries", side_effect=fake_a1),
+            patch.object(run_mod, "search_getir_app_bundle", side_effect=fake_gt),
+        ):
+            rc = run_mod.main(["--markets", "none", "--no-vision", "--no-browser"])
+        self.assertEqual(rc, 0)
+
+        # Stage 1 -> Stage 2 -> Stage 3 strict ordering
+        self.assertEqual(len(mf_calls), 2)
+        self.assertEqual(len(ak_calls), 2)
+        self.assertEqual(len(yn_calls), 2)
+        s1_end = max(i for i, ev in enumerate(events) if ev.startswith("stage1_"))
+        s2_start = min(i for i, ev in enumerate(events) if ev.startswith("stage2_"))
+        s2_end = max(i for i, ev in enumerate(events) if ev.startswith("stage2_"))
+        s3_start = min(i for i, ev in enumerate(events) if ev.startswith("stage3_"))
+        self.assertLess(s1_end, s2_start)
+        self.assertLess(s2_end, s3_start)
+
+        # ZERO duplicate Stage 1 queries sent in Stage 3; ONLY newly surfaced phone deals queried
+        self.assertEqual(mf_calls[0], ["haribo altin"])
+        self.assertEqual(ak_calls[0], ["haribo altin"])
+        self.assertEqual(yn_calls[0], ["haribo altin"])
+        self.assertEqual(set(mf_calls[1]), {"milka cilekli", "snickers"})
+        self.assertEqual(set(ak_calls[1]), {"milka cilekli", "snickers"})
+        self.assertEqual(set(yn_calls[1]), {"milka cilekli", "snickers"})
+
+        # Post-Stage-3 rivals merged into evaluated & exported data.json
+        data_json = json.loads((self.proj_dir / "docs" / "data.json").read_text(encoding="utf-8"))
+        extreme_items = data_json["deals"]["extreme"]
+        zayif_items = data_json["deals"]["zayif"]
+        snickers_ext = [d for d in extreme_items if d["market"] == "Getir" and "Snickers" in d["product_name"]]
+        self.assertEqual(len(snickers_ext), 1)
+        self.assertEqual(snickers_ext[0]["cheapest_rival_market"], "Akakçe (Web)")
+        milka_ext = [d for d in extreme_items if d["market"] == "A101" and "Milka" in d["product_name"]]
+        self.assertEqual(milka_ext, [])
+        milka_zayif = [d for d in zayif_items if d["market"] == "A101" and "Milka" in d["product_name"]]
+        self.assertEqual(len(milka_zayif), 1)
+        self.assertEqual(milka_zayif[0]["cheapest_rival_market"], "Tarım Kredi Koop")
+
+        # Searched queries persisted for both Stage 1 and Stage 3
+        self.db = MarketDB(self.proj_dir / "data" / "market_takip.db")
+        self.assertEqual(self.db.load_searched_queries("marketfiyati.org.tr"), {"haribo altin", "milka cilekli", "snickers"})
+        self.assertEqual(self.db.load_searched_queries("Akakçe (Web)"), {"haribo altin", "milka cilekli", "snickers"})
+        self.assertEqual(self.db.load_searched_queries("Yunus Online"), {"haribo altin", "milka cilekli", "snickers"})
+
+    def test_stage3_attempts_yunus_even_when_yunus_ok_false_from_ci_snapshot(self) -> None:
+        from market_takip import run as run_mod
+
+        today = datetime.now().date()
+        snap_offer = finalize_offer(
+            market="Yunus Online",
+            source="yunusonline.com",
+            product_name="Haribo Altın Ayıcık Yumuşak Şeker 130 g",
+            brand="Haribo",
+            checkout_price=79.90,
+            today=today,
+            is_snack_baseline=True,
+        )
+        # Seed a deal so Stage 2 runs and returns a brand-new phone offer
+        self.db.upsert_offers(
+            [
+                finalize_offer(
+                    market="BİM",
+                    source="bim.com.tr",
+                    product_name="Haribo Altın Ayıcık Yumuşak Şeker 130 g",
+                    brand="Haribo",
+                    checkout_price=50.0,
+                    regular_price=100.0,
+                    today=today,
+                )
+            ],
+            obs_date=today,
+        )
+        snap_res = MarketRunResult(
+            market="Yunus Online",
+            source="yunusonline.com",
+            status="OK",
+            offers=[snap_offer],
+            raw_count=1,
+            kept_count=1,
+            note="snapshot",
+        )
+        snap_path = self.proj_dir / "data" / "yunus_snapshot.json"
+        save_yunus_snapshot(snap_path, snap_res, verified_queries=[("haribo altin", 1)])
+        self.db.close()
+
+        yn_calls: list[list[str]] = []
+
+        def fake_yn(qs, *a, **kw):
+            yn_calls.append(list(qs))
+            return [], [(q, 0) for q in qs]
+
+        def fake_a1(qs, *a, **kw):
+            return [
+                finalize_offer(
+                    market="A101",
+                    source="A101 Uygulama (Android)",
+                    product_name="Cipso Patates Cipsi 125 g",
+                    brand="Cipso",
+                    checkout_price=35.0,
+                    regular_price=70.0,
+                    today=today,
+                )
+            ], [(q, 1) for q in qs]
+
+        test_cfg = {
+            **self.cfg,
+            "_project_root": str(self.proj_dir),
+            "a101_app": {**self.cfg.get("a101_app", {}), "enabled": True, "max_queries": 10, "cache_hours": 12},
+            "getir_app": {**self.cfg.get("getir_app", {}), "enabled": False},
+        }
+        with (
+            patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}, clear=False),
+            patch.object(run_mod, "load_config", return_value=test_cfg),
+            patch.object(run_mod, "search_marketfiyati_for_queries", return_value=([], [])),
+            patch.object(run_mod, "search_akakce_for_queries", return_value=([], [])),
+            patch.object(run_mod, "search_yunus_for_queries", side_effect=fake_yn),
+            patch.object(run_mod, "search_a101_app_for_queries", side_effect=fake_a1),
+            patch.object(run_mod, "send_extreme_notifications", return_value={"sent": 0}),
+        ):
+            rc = run_mod.main(["--markets", "yunus", "--no-vision", "--no-browser"])
+        self.assertEqual(rc, 0)
+        # Stage 1 skipped Yunus because yunus_ok=False from CI snapshot,
+        # Stage 3 still attempts Yunus ONLY for the new post-Stage-2 deal (NOT snapshot query)
+        self.assertEqual(yn_calls, [["cipso"]])
+        self.db = MarketDB(self.proj_dir / "data" / "market_takip.db")
+
+    def test_stage2_getir_smart_campaign_cache_skip(self) -> None:
+        from market_takip import run as run_mod
+
+        today = datetime.now().date()
+        self.db.upsert_offers(
+            [
+                finalize_offer(
+                    market="BİM",
+                    source="bim.com.tr",
+                    product_name="Haribo Altın Ayıcık Yumuşak Şeker 130 g",
+                    brand="Haribo",
+                    checkout_price=50.0,
+                    regular_price=100.0,
+                    today=today,
+                )
+            ],
+            obs_date=today,
+        )
+        # Fresh cached campaign ONLY for 'getir', NONE for 'getirbuyuk'
+        self.db.save_getir_campaigns(
+            [
+                GetirCampaign(
+                    title="Ücretsiz Teslimat!",
+                    kind="delivery",
+                    free_delivery=True,
+                    address="Çankırı Merkez",
+                    delivery_eta="10-20 dk",
+                    service="getir",
+                )
+            ],
+            service="getir",
+        )
+        self.db.close()
+
+        captured_include: dict[str, bool] = {}
+
+        def fake_gt(qs, *a, include_campaigns=True, service="getir", **kw):
+            captured_include[service] = include_campaigns
+            return {
+                "service": service,
+                "offers": [],
+                "checked": [(q, 1) for q in qs],
+                "oos_items": [],
+                "campaigns": (
+                    [
+                        GetirCampaign(
+                            title=f"{service} yeni kampanya",
+                            kind="delivery",
+                            free_delivery=True,
+                            address="Çankırı Merkez",
+                            delivery_eta="45-60 dk",
+                            service=service,
+                        )
+                    ]
+                    if include_campaigns
+                    else []
+                ),
+                "campaign_offers": [],
+                "banners": [],
+                "address": "Çankırı Merkez",
+                "delivery_eta": "45-60 dk",
+                "unavailable_reason": "",
+            }
+
+        test_cfg = {
+            **self.cfg,
+            "_project_root": str(self.proj_dir),
+            "getir_app": {
+                **self.cfg.get("getir_app", {}),
+                "enabled": True,
+                "scan_campaigns": True,
+                "max_queries": 10,
+                "cache_hours": 6,
+                "services": ["getir", "getirbuyuk"],
+            },
+        }
+        # Subcase A: Normal run skips campaigns for 'getir' (cached), scans 'getirbuyuk' (no cache)
+        with (
+            patch.object(run_mod, "load_config", return_value=test_cfg),
+            patch.object(run_mod, "search_marketfiyati_for_queries", return_value=([], [])),
+            patch.object(run_mod, "search_akakce_for_queries", return_value=([], [])),
+            patch.object(run_mod, "search_yunus_for_queries", return_value=([], [])),
+            patch.object(run_mod, "search_getir_app_bundle", side_effect=fake_gt),
+        ):
+            rc1 = run_mod.main(["--markets", "none", "--no-a101-app", "--no-vision", "--no-browser"])
+        self.assertEqual(rc1, 0)
+        self.assertFalse(captured_include["getir"])
+        self.assertTrue(captured_include["getirbuyuk"])
+        d1 = json.loads((self.proj_dir / "docs" / "data.json").read_text(encoding="utf-8"))
+        self.assertEqual(d1["getir_app"]["services"]["getir"]["campaigns_count"], 1)
+        self.assertEqual(d1["getir_app"]["services"]["getirbuyuk"]["campaigns_count"], 1)
+
+        # Subcase B: --getir-only ALWAYS passes include_campaigns=True even when fresh cache exists
+        captured_include.clear()
+        with (
+            patch.object(run_mod, "load_config", return_value=test_cfg),
+            patch.object(run_mod, "search_getir_app_bundle", side_effect=fake_gt),
+        ):
+            rc2 = run_mod.main(["--getir-only", "--no-vision"])
+        self.assertEqual(rc2, 0)
+        self.assertTrue(captured_include["getir"])
+        self.assertTrue(captured_include["getirbuyuk"])
+        self.db = MarketDB(self.proj_dir / "data" / "market_takip.db")
+
 
 if __name__ == "__main__":
     unittest.main()

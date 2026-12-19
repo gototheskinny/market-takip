@@ -61,7 +61,18 @@ Tüm telefon otomasyonu **tek bir repo (`market-takip/phone_worker/`)** ve telef
 
 ## Güvenli GitHub Dağıtımı
 
-Yükleme öncesi dosya listesini ve gizlilik/gizli anahtar kontrolünü GitHub'a dokunmadan doğrulamak için:
+Token repo dışına (`~/.market-takip-github.dpapi`) **Windows DPAPI** ile şifrelenerek kaydedilebilir. Öncelik sırası: `GITHUB_TOKEN` ortam değişkeni → `.env` → şifreli DPAPI kaydı.
+
 ```powershell
+# Tek seferlik şifreli token kaydı (token ekranda gösterilmez)
+.\.venv\Scripts\python.exe scripts\deploy_github.py --save-token
+
+# Sonraki tek komutluk dağıtım
+.\.venv\Scripts\python.exe scripts\deploy_github.py
+
+# Kayıtlı token'ı sil
+.\.venv\Scripts\python.exe scripts\deploy_github.py --clear-token
+
+# Yükleme öncesi dosya listesi ve gizlilik/gizli anahtar kontrolü
 .\.venv\Scripts\python.exe scripts\deploy_github.py --dry-run
 ```

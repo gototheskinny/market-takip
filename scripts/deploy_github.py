@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import ctypes
 import getpass
 import os
 import re
@@ -13,6 +14,9 @@ from typing import Any
 
 import httpx
 import truststore
+
+DEFAULT_TOKEN_FILE = Path.home() / ".market-takip-github.dpapi"
+CRYPTPROTECT_UI_FORBIDDEN = 0x01
 
 SKIP_DIR_NAMES = {
     ".venv",
@@ -81,6 +85,192 @@ def collect_project_files(root: Path) -> list[tuple[str, bytes]]:
             continue
         items.append((rel, p.read_bytes()))
     return items
+
+
+def _format_token_path(path: Path) -> str:
+    try:
+        rel = path.resolve().relative_to(Path.home().resolve()).as_posix()
+        return f"~/{rel}"
+    except Exception:
+        return path.name
+
+
+def _dpapi_protect(data: bytes, description: str = "market-takip GitHub token") -> bytes:
+    if os.name != "nt":
+        raise RuntimeError(
+            "Windows DPAPI yalnızca Windows üzerinde desteklenir; "
+            "GITHUB_TOKEN ortam değişkenini veya .env dosyasını kullanın."
+        )
+    from ctypes import wintypes
+
+    class _DATA_BLOB(ctypes.Structure):
+        _fields_ = [
+            ("cbData", wintypes.DWORD),
+            ("pbData", ctypes.POINTER(ctypes.c_char)),
+        ]
+
+    crypt32 = ctypes.WinDLL("crypt32", use_last_error=True)
+    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+
+    crypt32.CryptProtectData.argtypes = [
+        ctypes.POINTER(_DATA_BLOB),
+        wintypes.LPCWSTR,
+        ctypes.POINTER(_DATA_BLOB),
+        ctypes.c_void_p,
+        ctypes.c_void_p,
+        wintypes.DWORD,
+        ctypes.POINTER(_DATA_BLOB),
+    ]
+    crypt32.CryptProtectData.restype = wintypes.BOOL
+    kernel32.LocalFree.argtypes = [ctypes.c_void_p]
+    kernel32.LocalFree.restype = ctypes.c_void_p
+
+    in_buf = ctypes.create_string_buffer(data, len(data))
+    in_blob = _DATA_BLOB(len(data), ctypes.cast(in_buf, ctypes.POINTER(ctypes.c_char)))
+    out_blob = _DATA_BLOB()
+
+    ok = crypt32.CryptProtectData(
+        ctypes.byref(in_blob),
+        description,
+        None,
+        None,
+        None,
+        CRYPTPROTECT_UI_FORBIDDEN,
+        ctypes.byref(out_blob),
+    )
+    if not ok:
+        raise ctypes.WinError(ctypes.get_last_error())
+    try:
+        return ctypes.string_at(out_blob.pbData, out_blob.cbData)
+    finally:
+        if out_blob.pbData:
+            kernel32.LocalFree(out_blob.pbData)
+
+
+def _dpapi_unprotect(encrypted: bytes) -> bytes:
+    if os.name != "nt":
+        raise RuntimeError("Windows DPAPI yalnızca Windows üzerinde desteklenir.")
+    from ctypes import wintypes
+
+    class _DATA_BLOB(ctypes.Structure):
+        _fields_ = [
+            ("cbData", wintypes.DWORD),
+            ("pbData", ctypes.POINTER(ctypes.c_char)),
+        ]
+
+    crypt32 = ctypes.WinDLL("crypt32", use_last_error=True)
+    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+
+    crypt32.CryptUnprotectData.argtypes = [
+        ctypes.POINTER(_DATA_BLOB),
+        ctypes.POINTER(wintypes.LPWSTR),
+        ctypes.POINTER(_DATA_BLOB),
+        ctypes.c_void_p,
+        ctypes.c_void_p,
+        wintypes.DWORD,
+        ctypes.POINTER(_DATA_BLOB),
+    ]
+    crypt32.CryptUnprotectData.restype = wintypes.BOOL
+    kernel32.LocalFree.argtypes = [ctypes.c_void_p]
+    kernel32.LocalFree.restype = ctypes.c_void_p
+
+    in_buf = ctypes.create_string_buffer(encrypted, len(encrypted))
+    in_blob = _DATA_BLOB(len(encrypted), ctypes.cast(in_buf, ctypes.POINTER(ctypes.c_char)))
+    out_blob = _DATA_BLOB()
+
+    ok = crypt32.CryptUnprotectData(
+        ctypes.byref(in_blob),
+        None,
+        None,
+        None,
+        None,
+        CRYPTPROTECT_UI_FORBIDDEN,
+        ctypes.byref(out_blob),
+    )
+    if not ok:
+        raise ctypes.WinError(ctypes.get_last_error())
+    try:
+        return ctypes.string_at(out_blob.pbData, out_blob.cbData)
+    finally:
+        if out_blob.pbData:
+            kernel32.LocalFree(out_blob.pbData)
+
+
+def save_dpapi_token(token: str, path: Path = DEFAULT_TOKEN_FILE) -> Path:
+    """Encrypt and persist a GitHub token outside the repo using Windows DPAPI."""
+    cleaned = token.strip()
+    if not cleaned:
+        raise ValueError("Token boş olamaz.")
+    encrypted = _dpapi_protect(cleaned.encode("utf-8"))
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = path.with_suffix(path.suffix + ".tmp")
+    tmp_path.write_bytes(encrypted)
+    os.replace(tmp_path, path)
+    return path
+
+
+def load_dpapi_token(path: Path = DEFAULT_TOKEN_FILE) -> str:
+    """Load and decrypt a DPAPI-protected GitHub token. Returns '' if missing/unsupported."""
+    if os.name != "nt":
+        return ""
+    path = Path(path)
+    if not path.is_file():
+        return ""
+    raw = path.read_bytes()
+    if not raw:
+        return ""
+    try:
+        return _dpapi_unprotect(raw).decode("utf-8").strip()
+    except (OSError, UnicodeDecodeError):
+        print(
+            f"[auth] Uyarı: Şifreli DPAPI token okunamadı ({_format_token_path(path)}).",
+            file=sys.stderr,
+        )
+        return ""
+
+
+def load_dotenv_token(root: Path, key: str = "GITHUB_TOKEN") -> str:
+    """Read a token value for `key` from `root / '.env'`, supporting optional quotes."""
+    env_path = Path(root) / ".env"
+    if not env_path.is_file():
+        return ""
+    try:
+        text = env_path.read_text(encoding="utf-8-sig")
+    except OSError:
+        return ""
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("export "):
+            line = line[7:].strip()
+        if "=" not in line:
+            continue
+        k, val = line.split("=", 1)
+        if k.strip() != key:
+            continue
+        val = val.strip()
+        if len(val) >= 2 and val[0] == val[-1] and val[0] in ('"', "'"):
+            val = val[1:-1]
+        else:
+            val = re.split(r"\s+#", val, maxsplit=1)[0].strip()
+        return val.strip()
+    return ""
+
+
+def resolve_github_token(root: Path, token_path: Path = DEFAULT_TOKEN_FILE) -> tuple[str, str]:
+    """Resolve GitHub token with precedence: env > .env > dpapi."""
+    env_token = (os.environ.get("GITHUB_TOKEN") or "").strip()
+    if env_token:
+        return env_token, "env"
+    dotenv_token = load_dotenv_token(root, "GITHUB_TOKEN")
+    if dotenv_token:
+        return dotenv_token, ".env"
+    dpapi_token = load_dpapi_token(token_path)
+    if dpapi_token:
+        return dpapi_token, "dpapi"
+    return "", ""
 
 
 def _gh_headers(token: str) -> dict[str, str]:
@@ -256,14 +446,40 @@ def deploy(repo_name: str, token: str, root: Path, private: bool = False) -> int
     return 0
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description="Git.exe olmadan MarketTakip'i GitHub'a yükle")
     parser.add_argument("--repo", default="market-takip", help="GitHub repo adı (varsayılan: market-takip)")
     parser.add_argument("--private", action="store_true", help="Repoyu gizli oluştur (Pages ücretsiz planda public gerekir)")
     parser.add_argument("--dry-run", action="store_true", help="GitHub'a bağlanmadan yüklenecek dosya listesini ve gizlilik kontrolünü çalıştır")
-    args = parser.parse_args()
+    parser.add_argument("--save-token", action="store_true", help="GitHub tokenı Windows DPAPI ile şifreleyerek repo dışına kaydet")
+    parser.add_argument("--clear-token", action="store_true", help="Kayıtlı şifreli DPAPI GitHub token dosyasını sil")
+    args = parser.parse_args(argv)
+
+    token_path = DEFAULT_TOKEN_FILE
+    if args.save_token:
+        token = (os.environ.get("GITHUB_TOKEN") or "").strip()
+        if not token:
+            token = getpass.getpass("GitHub Personal Access Token (repo + workflow): ").strip()
+        if not token:
+            print("HATA: Token boş olamaz.")
+            return 1
+        try:
+            saved = save_dpapi_token(token, token_path)
+        except RuntimeError as exc:
+            print(f"HATA: {exc}")
+            return 1
+        print(f"[auth] Token Windows DPAPI ile şifrelenerek kaydedildi ({_format_token_path(saved)}).")
+        return 0
+
+    if args.clear_token:
+        if token_path.exists():
+            token_path.unlink()
+            print(f"[auth] Kayıtlı şifreli DPAPI token silindi ({_format_token_path(token_path)}).")
+        else:
+            print(f"[auth] Silinecek DPAPI token kaydı bulunamadı ({_format_token_path(token_path)}).")
+        return 0
 
     root = Path(__file__).resolve().parent.parent
     if args.dry_run:
@@ -280,8 +496,15 @@ def main() -> int:
         print("\n[dry-run] OK: Gizlilik ve gizli anahtar kontrolü temiz.")
         return 0
 
-    token = (os.environ.get("GITHUB_TOKEN") or "").strip()
-    if not token:
+    token, source = resolve_github_token(root, token_path)
+    if token:
+        if source == "env":
+            print("[auth] Token ortam değişkeninden okundu (GITHUB_TOKEN).")
+        elif source == ".env":
+            print("[auth] Token .env dosyasından okundu.")
+        elif source == "dpapi":
+            print(f"[auth] Token şifreli DPAPI kaydından okundu ({_format_token_path(token_path)}).")
+    else:
         token = getpass.getpass("GitHub Personal Access Token (repo + workflow): ").strip()
     if not token:
         print("HATA: Token boş olamaz.")

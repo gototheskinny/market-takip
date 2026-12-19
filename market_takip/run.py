@@ -470,8 +470,13 @@ def main(argv: list[str] | None = None) -> int:
         evaluated = evaluate_offers(all_offers, cfg, db=db, today=today)
         gt_services = configured_getir_services(cfg)
 
-        # Two-stage verification: Stage 1 (Web parallel) -> re-evaluate -> Stage 2 (Phone sequential: A101 -> Getir -> GetirBüyük)
+        # Three-stage verification:
+        # Stage 1 (Web parallel) -> re-evaluate -> Stage 2 (Phone sequential: A101 -> Getir -> GetirBüyük) -> Stage 3 (Post-phone web parallel)
         if not args.report_only and (not args.no_verify or args.a101_only or args.getir_only):
+            seen_mf: set[str] = set()
+            seen_ak: set[str] = set()
+            seen_yn: set[str] = set()
+
             # --- Stage 1: Web verification in parallel ---
             if not args.no_verify and not args.a101_only and not args.getir_only:
                 seen_mf = db.load_searched_queries("marketfiyati.org.tr", max_age_hours=24)
@@ -538,7 +543,13 @@ def main(argv: list[str] | None = None) -> int:
                             mkey = vfuts[vfut]
                             v_offers, checked = vfut.result()
                             db.save_searched_queries(mkey, checked)
-                            if mkey == "Yunus Online":
+                            checked_qs = {q for q, _ in checked}
+                            if mkey == "marketfiyati.org.tr":
+                                seen_mf.update(checked_qs)
+                            elif mkey == "Akakçe (Web)":
+                                seen_ak.update(checked_qs)
+                            elif mkey == "Yunus Online":
+                                seen_yn.update(checked_qs)
                                 if v_offers:
                                     yn_extra_offers.extend(v_offers)
                                 if checked:
@@ -708,6 +719,13 @@ def main(argv: list[str] | None = None) -> int:
                             continue
                         meta = getir_service_meta(svc)
                         svc_queries = gt_queries_by_svc.get(svc, [])
+                        want_campaigns = bool(gtcfg.get("scan_campaigns", True))
+                        fresh_svc_camps: list[Any] = []
+                        if want_campaigns and not args.getir_only and svc_queries:
+                            camp_cache_hours = int(gtcfg.get("cache_hours", 6))
+                            fresh_svc_camps = db.load_getir_campaigns(max_age_hours=camp_cache_hours, service=svc)
+                            if fresh_svc_camps:
+                                want_campaigns = False
                         t0 = time.monotonic()
                         if svc_queries:
                             bundle = search_getir_app_bundle(
@@ -715,7 +733,7 @@ def main(argv: list[str] | None = None) -> int:
                                 snack_filter,
                                 cfg,
                                 today=today,
-                                include_campaigns=bool(gtcfg.get("scan_campaigns", True)),
+                                include_campaigns=want_campaigns,
                                 db=None,
                                 enable_vision=False,
                                 tap_banners=tap_b,
@@ -763,7 +781,11 @@ def main(argv: list[str] | None = None) -> int:
                             "duration_sec": dt,
                             "address": clean_addr,
                             "delivery_eta": str(bundle.get("delivery_eta") or ""),
-                            "campaigns_count": len(g_camps),
+                            "campaigns_count": (
+                                len(filter_getir_campaigns(fresh_svc_camps, snack_filter))
+                                if (not want_campaigns and fresh_svc_camps)
+                                else len(g_camps)
+                            ),
                             "unavailable_reason": unavail,
                             "note": "",
                         }
@@ -872,6 +894,87 @@ def main(argv: list[str] | None = None) -> int:
                 all_offers, evaluated, _ = _merge_extra_offers(
                     all_offers, stage2_offers, db, cfg, today, evaluated
                 )
+
+            # --- Stage 3: Post-phone web verification (Market Fiyatı + Akakçe + Yunus) ---
+            if not args.no_verify and not args.a101_only and not args.getir_only:
+                stage3_deals = _build_priority_deals(evaluated)
+                mf3_queries: list[str] = []
+                ak3_queries: list[str] = []
+                yn3_queries: list[str] = []
+                for e in stage3_deals:
+                    q = build_yunus_query(e.offer.brand, e.offer.product_name)
+                    if not q:
+                        continue
+                    if q not in seen_mf and q not in mf3_queries and len(mf3_queries) < 30:
+                        mf3_queries.append(q)
+                    if q not in seen_ak and q not in ak3_queries and len(ak3_queries) < 30:
+                        ak3_queries.append(q)
+                    if (
+                        not args.no_yunus_verify
+                        and e.offer.market != "Yunus Online"
+                        and q not in seen_yn
+                        and q not in yn3_queries
+                        and len(yn3_queries) < 25
+                    ):
+                        yn3_queries.append(q)
+
+                stage3_jobs: list[tuple[str, str, Callable[[], tuple[list[Any], list[tuple[str, int]]]]]] = []
+                if mf3_queries:
+                    stage3_jobs.append(
+                        (
+                            "marketfiyati.org.tr",
+                            f"Market Fiyatı ({len(mf3_queries)})",
+                            lambda qs=mf3_queries: search_marketfiyati_for_queries(qs, http_client, snack_filter, cfg, today=today),
+                        )
+                    )
+                if ak3_queries:
+                    stage3_jobs.append(
+                        (
+                            "Akakçe (Web)",
+                            f"Akakçe ({len(ak3_queries)})",
+                            lambda qs=ak3_queries: search_akakce_for_queries(qs, http_client, snack_filter, today=today),
+                        )
+                    )
+                if yn3_queries:
+                    stage3_jobs.append(
+                        (
+                            "Yunus Online",
+                            f"Yunus ({len(yn3_queries)})",
+                            lambda qs=yn3_queries: search_yunus_for_queries(qs, http_client, snack_filter, today=today),
+                        )
+                    )
+
+                if stage3_jobs:
+                    print(
+                        "  [Aşama 3 · Telefon-sonrası web doğrulama] "
+                        + " + ".join(lbl for _, lbl, _ in stage3_jobs)
+                        + " çalıştırılıyor...",
+                        flush=True,
+                    )
+                    stage3_offers: list[Any] = []
+                    with ThreadPoolExecutor(max_workers=len(stage3_jobs)) as vpool:
+                        vfuts = {vpool.submit(fn): mkey for mkey, _, fn in stage3_jobs}
+                        for vfut in as_completed(vfuts):
+                            mkey = vfuts[vfut]
+                            v_offers, checked = vfut.result()
+                            db.save_searched_queries(mkey, checked)
+                            checked_qs = {q for q, _ in checked}
+                            if mkey == "marketfiyati.org.tr":
+                                seen_mf.update(checked_qs)
+                            elif mkey == "Akakçe (Web)":
+                                seen_ak.update(checked_qs)
+                            elif mkey == "Yunus Online":
+                                seen_yn.update(checked_qs)
+                                if v_offers:
+                                    yn_extra_offers.extend(v_offers)
+                                if checked:
+                                    yn_checked.extend(checked)
+                            if v_offers:
+                                stage3_offers.extend(v_offers)
+
+                    all_offers, evaluated, _ = _merge_extra_offers(
+                        all_offers, stage3_offers, db, cfg, today, evaluated
+                    )
         elif args.report_only:
             saved_a1 = db.load_app_stats("a101_app", max_age_hours=36)
             if saved_a1:

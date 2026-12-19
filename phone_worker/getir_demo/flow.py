@@ -217,6 +217,50 @@ def _png_chunk(chunk_type: bytes, data: bytes) -> bytes:
     return struct.pack(">I", len(data)) + chunk_type + data + struct.pack(">I", crc)
 
 
+def _crop_raw_rgba_to_png(
+    width: int,
+    height: int,
+    bpp: int,
+    pixels: bytes,
+    box: tuple[int, int, int, int],
+) -> tuple[bytes, str]:
+    """Slice a raw RGB/RGBA framebuffer directly into a cropped PNG and SHA-256 pixel hash."""
+    if bpp not in (3, 4):
+        raise ValueError(f"Unsupported bpp: {bpp}")
+    expected_len = width * height * bpp
+    if width <= 0 or height <= 0 or len(pixels) < expected_len:
+        raise ValueError(f"Invalid raw framebuffer ({width}x{height}x{bpp}, got {len(pixels)} bytes)")
+
+    x1 = max(0, min(width, int(box[0])))
+    y1 = max(0, min(height, int(box[1])))
+    x2 = max(0, min(width, int(box[2])))
+    y2 = max(0, min(height, int(box[3])))
+    if x2 <= x1 or y2 <= y1:
+        raise ValueError(f"Empty crop box {(x1, y1, x2, y2)} for {width}x{height}")
+
+    stride = width * bpp
+    slice_start = x1 * bpp
+    slice_end = x2 * bpp
+    cropped_rows = [
+        pixels[y * stride + slice_start : y * stride + slice_end]
+        for y in range(y1, y2)
+    ]
+
+    new_w = x2 - x1
+    new_h = y2 - y1
+    color_type = 6 if bpp == 4 else 2
+    ihdr = struct.pack(">IIBBBBB", new_w, new_h, 8, color_type, 0, 0, 0)
+    idat_raw = b"".join(b"\x00" + r for r in cropped_rows)
+    out_bytes = (
+        _PNG_SIG
+        + _png_chunk(b"IHDR", ihdr)
+        + _png_chunk(b"IDAT", zlib.compress(idat_raw, level=3))
+        + _png_chunk(b"IEND", b"")
+    )
+    pixel_hash = hashlib.sha256(b"".join(cropped_rows)).hexdigest()[:16]
+    return out_bytes, pixel_hash
+
+
 def _crop_png_stdlib(png_bytes: bytes, box: tuple[int, int, int, int]) -> tuple[bytes, str]:
     """Pure-stdlib PNG cropper for 8-bit non-interlaced RGB/RGBA PNGs (filter types 0..4)."""
     if not png_bytes.startswith(_PNG_SIG):
@@ -267,6 +311,8 @@ def _crop_png_stdlib(png_bytes: bytes, box: tuple[int, int, int, int]) -> tuple[
     slice_start = x1 * bpp
     slice_end = x2 * bpp
     for y in range(height):
+        if y >= y2:
+            break
         filt = raw[offset]
         row = bytearray(raw[offset + 1 : offset + 1 + stride])
         offset += 1 + stride
@@ -302,7 +348,7 @@ def _crop_png_stdlib(png_bytes: bytes, box: tuple[int, int, int, int]) -> tuple[
     out_bytes = (
         _PNG_SIG
         + _png_chunk(b"IHDR", ihdr)
-        + _png_chunk(b"IDAT", zlib.compress(idat_raw, level=6))
+        + _png_chunk(b"IDAT", zlib.compress(idat_raw, level=3))
         + _png_chunk(b"IEND", b"")
     )
     pixel_hash = hashlib.sha256(b"".join(cropped_rows)).hexdigest()[:16]
@@ -355,9 +401,9 @@ class GetirSession:
         is_u2 = "u2" in str(getattr(driver, "driver_name", "adb")).lower()
         self._poll_interval = 0.15 if is_u2 else 0.5
         self._popup_interval = 0.35 if is_u2 else 0.8
-        self._type_settle = 0.45 if is_u2 else 0.7
+        self._type_settle = 0.25 if is_u2 else 0.7
         self._swipe_ms = 260 if is_u2 else 420
-        self._swipe_settle = 0.35 if is_u2 else 0.7
+        self._swipe_settle = 0.25 if is_u2 else 0.7
         self._results_timeout = 5.5 if is_u2 else 8.0
 
     def __enter__(self) -> GetirSession:
@@ -600,7 +646,7 @@ class GetirSession:
             raise AdbError("Getir search EditText has no tappable bounds")
         return ed_root, ed
 
-    def _type_and_submit_search(self, query: str) -> None:
+    def _type_and_submit_search(self, query: str) -> ET.Element | None:
         edit_id = self.selectors.get("search_edit_id", "com.getir:id/search_searchEditText")
         placeholders = {t.casefold() for t in self.selectors.get("search_placeholder_texts", ["Ürün Ara"])}
         clear_id = self.selectors.get("search_clear_id", "com.getir:id/search_clearSearchTextImageView")
@@ -627,12 +673,15 @@ class GetirSession:
             self.driver.tap(*center(ime_node))  # type: ignore[misc]
         else:
             self.driver.press_enter()
-        time.sleep(0.8)
+        time.sleep(0.35)
 
         after_ime = self.driver.dump()
+        if self._results_ready(after_ime, query):
+            return after_ime
         pred = find_first(after_ime, resource_id=pred_id)
         if pred is not None and center(pred) is not None:
             self.driver.tap(*center(pred))  # type: ignore[misc]
+        return None
 
     def _results_ready(self, root: ET.Element, query: str) -> bool:
         hdr, hdr_q, _ = parse_results_header(root, self.selectors)
@@ -665,14 +714,17 @@ class GetirSession:
                 shots_dir = PROJECT_ROOT / "output" / "shots"
             shots_dir.mkdir(parents=True, exist_ok=True)
 
-        self._type_and_submit_search(query)
+        ready_root = self._type_and_submit_search(query)
 
-        results_root = wait_for(
-            self.driver,
-            lambda r: self._results_ready(r, query),
-            timeout=self._results_timeout,
-            interval=self._poll_interval,
-        )
+        if ready_root is not None:
+            results_root: ET.Element | None = ready_root
+        else:
+            results_root = wait_for(
+                self.driver,
+                lambda r: self._results_ready(r, query),
+                timeout=self._results_timeout,
+                interval=self._poll_interval,
+            )
         if results_root is None:
             # Getir shows blank list with no header when a query has 0 matches
             self._last_header = None
@@ -838,8 +890,19 @@ class GetirSession:
         swipe_y = (crop_box[1] + crop_box[3]) // 2
         dup_streak = 0
         for idx in range(max_banners):
-            png_bytes = self._capture_png_bytes()
-            cropped_bytes, img_hash = _crop_banner_bytes(png_bytes, crop_box)
+            cropped_bytes = b""
+            img_hash = ""
+            if hasattr(self.driver, "capture_raw_rgba"):
+                try:
+                    raw_frame = self.driver.capture_raw_rgba()
+                    if raw_frame is not None:
+                        rw, rh, rbpp, rpx = raw_frame
+                        cropped_bytes, img_hash = _crop_raw_rgba_to_png(rw, rh, rbpp, rpx, crop_box)
+                except Exception:
+                    img_hash = ""
+            if not img_hash:
+                png_bytes = self._capture_png_bytes()
+                cropped_bytes, img_hash = _crop_banner_bytes(png_bytes, crop_box)
             if img_hash in seen_hashes:
                 dup_streak += 1
                 if dup_streak >= 2 or idx >= 2:
@@ -912,7 +975,7 @@ class GetirSession:
                     )
 
             self.driver.swipe(int(width * 0.85), swipe_y, int(width * 0.14), swipe_y, ms=self._swipe_ms)
-            time.sleep(0.55)
+            time.sleep(0.35)
 
         # 2. Kampanyalar tab: coupons + İndirimler -> Atıştırmalık
         self._go_tab(nav_campaigns_id)

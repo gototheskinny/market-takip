@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import struct
 import subprocess
 import threading
 import time
@@ -222,6 +223,35 @@ class LocalU2Driver:
         else:
             self._wm_size = (1080, 2340)
         return self._wm_size
+
+    def capture_raw_rgba(self) -> tuple[int, int, int, bytes] | None:
+        """Capture uncompressed framebuffer via `screencap` (no `-p`) for fast zero-decode cropping."""
+        try:
+            proc = subprocess.run(
+                ["/system/bin/sh", "-c", "screencap"],
+                capture_output=True,
+                timeout=10.0,
+                env=self._clean_android_env(),
+            )
+        except Exception:
+            return None
+        if proc.returncode != 0:
+            return None
+        raw = proc.stdout or b""
+        if len(raw) < 12:
+            return None
+        w, h, fmt = struct.unpack("<III", raw[:12])
+        if fmt in (1, 2):
+            bpp = 4
+        elif fmt == 3:
+            bpp = 3
+        else:
+            return None
+        expected = w * h * bpp
+        hdr_len = len(raw) - expected
+        if w > 0 and h > 0 and hdr_len in (12, 16):
+            return (w, h, bpp, raw[hdr_len:])
+        return None
 
     def screenshot(self, path: str | Path) -> Path:
         target = Path(path)

@@ -529,7 +529,7 @@ getir_app:
   serial: ""                  # Boş = tek bağlı USB cihazını otomatik seç (veya GETIR_ADB_SERIAL env)
   max_queries: 40             # Tek çalışmada telefonda aranacak maksimum benzersiz sorgu
   max_items_per_query: 12     # Uygulamadan sorgu başına okunacak ham kart sayısı
-  max_scrolls: 1              # Uygulama içi kaydırma sayısı (0 = yalnızca ilk ekran)
+  max_scrolls: 0              # Uygulama içi kaydırma sayısı (0 = en hızlı, yalnızca ilk ekran)
   max_per_query: 6            # Filtre sonrası sorgu başına saklanacak maksimum ürün
   cache_hours: 6              # Aynı sorgunun tekrar aranmaması için önbellek süresi (saat)
   scan_campaigns: true        # Ana sayfa banner'ları + Kampanyalar sekmesi kupon/indirim taraması
