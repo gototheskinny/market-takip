@@ -4,6 +4,7 @@ import argparse
 import base64
 import getpass
 import os
+import re
 import ssl
 import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -18,6 +19,8 @@ SKIP_DIR_NAMES = {
     "__pycache__",
     ".git",
     "reports",
+    "recon",
+    "output",
     ".gradle",
     "build",
 }
@@ -28,8 +31,35 @@ SKIP_REL_PREFIXES = (
     "android-app/app/build/",
 )
 
-SKIP_EXTENSIONS = {".pyc", ".pyo", ".db", ".db-journal", ".zip", ".apk"}
-SKIP_EXACT_NAMES = {".env", "local.properties"}
+SKIP_EXTENSIONS = {".pyc", ".pyo", ".db", ".db-journal", ".db-wal", ".db-shm", ".zip", ".apk", ".log"}
+SKIP_EXACT_NAMES = {".env", "local.properties", "worker.env", "u2.apk"}
+
+BINARY_CHECK_SKIP_EXTS = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".woff", ".woff2", ".ttf", ".otf", ".mp4"}
+
+PRIVACY_SECRET_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    ("Tailscale anahtarı", re.compile(r"tskey" + r"-[0-9A-Za-z_-]+")),
+    ("Google/Gemini API anahtarı", re.compile(r"AIza" + r"[0-9A-Za-z_-]{30,}")),
+    ("GitHub classic token", re.compile(r"ghp" + r"_[0-9A-Za-z]+")),
+    ("GitHub fine-grained token", re.compile(r"github_pat" + r"_[0-9A-Za-z_]{20,}")),
+    ("Yerel Windows kullanıcı yolu (/)", re.compile(r"C:/" + r"Users/", re.IGNORECASE)),
+    ("Yerel Windows kullanıcı yolu (\\)", re.compile(r"C:\\" + r"Users\\", re.IGNORECASE)),
+    ("Kişisel adres bilgisi (bina no)", re.compile(r"Bina" + r" No:", re.IGNORECASE)),
+    ("Kişisel adres bilgisi (daire no)", re.compile(r"Daire" + r" No:", re.IGNORECASE)),
+)
+
+
+def check_privacy_and_secrets(files: list[tuple[str, bytes]]) -> list[str]:
+    """Scan collected repository files for secrets, local Windows paths, and raw address PII."""
+    violations: list[str] = []
+    for rel_path, raw in files:
+        if Path(rel_path).suffix.lower() in BINARY_CHECK_SKIP_EXTS:
+            continue
+        text = raw.decode("utf-8", errors="ignore")
+        for line_no, line in enumerate(text.splitlines(), 1):
+            for label, pat in PRIVACY_SECRET_PATTERNS:
+                if pat.search(line):
+                    violations.append(f"{rel_path}:{line_no}: {label}")
+    return violations
 
 
 def collect_project_files(root: Path) -> list[tuple[str, bytes]]:
@@ -62,6 +92,14 @@ def _gh_headers(token: str) -> dict[str, str]:
 
 
 def deploy(repo_name: str, token: str, root: Path, private: bool = False) -> int:
+    files = collect_project_files(root)
+    violations = check_privacy_and_secrets(files)
+    if violations:
+        print("HATA: Gizlilik / gizli anahtar kontrolü başarısız! Yükleme durduruldu:")
+        for v in violations:
+            print(f"  - {v}")
+        return 1
+
     ssl_ctx = truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
     headers = _gh_headers(token)
 
@@ -97,7 +135,6 @@ def deploy(repo_name: str, token: str, root: Path, private: bool = False) -> int
         ref_resp = client.get(f"{repo_url}/git/ref/heads/{default_branch}")
         parent_sha = ref_resp.json()["object"]["sha"] if ref_resp.status_code == 200 else None
 
-        files = collect_project_files(root)
         preserve_remote_snapshot: dict[str, str] | None = None
         if parent_sha:
             snap_resp = client.get(f"{repo_url}/contents/data/yunus_snapshot.json?ref={default_branch}")
@@ -225,7 +262,23 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Git.exe olmadan MarketTakip'i GitHub'a yükle")
     parser.add_argument("--repo", default="market-takip", help="GitHub repo adı (varsayılan: market-takip)")
     parser.add_argument("--private", action="store_true", help="Repoyu gizli oluştur (Pages ücretsiz planda public gerekir)")
+    parser.add_argument("--dry-run", action="store_true", help="GitHub'a bağlanmadan yüklenecek dosya listesini ve gizlilik kontrolünü çalıştır")
     args = parser.parse_args()
+
+    root = Path(__file__).resolve().parent.parent
+    if args.dry_run:
+        files = collect_project_files(root)
+        print(f"[dry-run] {len(files)} dosya bulundu:")
+        for rel_path, raw in files:
+            print(f"  - {rel_path} ({len(raw)} B)")
+        violations = check_privacy_and_secrets(files)
+        if violations:
+            print(f"\n[dry-run] HATA: {len(violations)} gizlilik/gizli anahtar ihlali bulundu:")
+            for v in violations:
+                print(f"  - {v}")
+            return 1
+        print("\n[dry-run] OK: Gizlilik ve gizli anahtar kontrolü temiz.")
+        return 0
 
     token = (os.environ.get("GITHUB_TOKEN") or "").strip()
     if not token:
@@ -234,7 +287,6 @@ def main() -> int:
         print("HATA: Token boş olamaz.")
         return 1
 
-    root = Path(__file__).resolve().parent.parent
     return deploy(args.repo, token, root, private=args.private)
 
 

@@ -19,23 +19,68 @@ def _extract_prices_from_card(card: Any) -> tuple[Optional[float], Optional[floa
     price_area = card.select_one(".priceArea")
     if not price_area:
         return None, None
-    q_el = price_area.select_one(".quantify")
-    n_el = price_area.select_one(".kusurArea .number")
-    curr = None
-    if q_el:
+
+    def _read_quantify_price(container: Any) -> Optional[float]:
+        q_el = container.select_one(".quantify")
+        if not q_el:
+            return None
         q_txt = q_el.get_text(strip=True).rstrip(",")
+        if q_txt.startswith("%"):
+            return None
+        n_el = container.select_one(".kusurArea .number")
         n_txt = n_el.get_text(strip=True) if n_el else "00"
-        curr = parse_price(f"{q_txt},{n_txt}")
-    # Check old price if shown (e.g. "75,00 ₺ 54, 00 ₺ % 28")
+        return parse_price(q_txt if "," in q_txt else f"{q_txt},{n_txt}")
+
+    curr: Optional[float] = None
+    old_p: Optional[float] = None
+
+    # 1. Prefer the active price button (a.gButton / .gButton) so strikethrough old price is never mistaken for current
+    gbtn = price_area.select_one("a.gButton, .gButton")
+    if gbtn is not None:
+        curr = _read_quantify_price(gbtn)
+
+    # 2. Extract strikethrough old price explicitly when present
+    strike = price_area.select_one(".strikethrough .quantify, .strikethrough")
+    if strike is not None:
+        s_txt = strike.get_text(" ", strip=True)
+        old_candidate = parse_price(re.sub(r"\s*([.,])\s*", r"\1", s_txt))
+        if old_candidate is not None:
+            old_p = old_candidate
+
+    # 3. Non-button fallback: first .quantify outside .strikethrough and .DiscountButton
+    if curr is None:
+        for q_el in price_area.select(".quantify"):
+            if q_el.find_parent(class_="strikethrough") or q_el.find_parent(class_="DiscountButton"):
+                continue
+            classes = q_el.get("class") or []
+            if "strikethrough" in classes or "DiscountButton" in classes:
+                continue
+            q_txt = q_el.get_text(strip=True).rstrip(",")
+            if not q_txt or q_txt.startswith("%"):
+                continue
+            n_el = price_area.select_one(".kusurArea .number")
+            n_txt = n_el.get_text(strip=True) if n_el else "00"
+            curr = parse_price(q_txt if "," in q_txt else f"{q_txt},{n_txt}")
+            if curr is not None:
+                break
+
+    # 4. Raw-text fallback if HTML structure changes
     raw_txt = price_area.get_text(" ", strip=True)
-    # Remove percentage like "% 28"
     cleaned = re.sub(r"%\s*\d+", "", raw_txt)
     all_nums = re.findall(r"\d{1,4}(?:\.\d{3})*,\s*\d{2}", cleaned)
-    old_p = None
-    if len(all_nums) >= 2 and curr is not None:
+    if curr is None and all_nums:
+        parsed_vals = [v for v in (parse_price(n.replace(" ", "")) for n in all_nums) if v is not None]
+        if parsed_vals:
+            curr = min(parsed_vals) if len(parsed_vals) >= 2 else parsed_vals[-1]
+            if len(parsed_vals) >= 2 and max(parsed_vals) > curr:
+                old_p = max(parsed_vals)
+    elif old_p is None and len(all_nums) >= 2 and curr is not None:
         first_val = parse_price(all_nums[0].replace(" ", ""))
         if first_val and first_val > curr:
             old_p = first_val
+
+    if old_p is not None and curr is not None and old_p <= curr:
+        old_p = None
     return curr, old_p
 
 

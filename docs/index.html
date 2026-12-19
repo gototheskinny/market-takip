@@ -196,6 +196,8 @@
     .m-sok { background: rgba(234, 179, 8, 0.18); color: #fde047; }
     .m-a101 { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
     .m-yunus { background: rgba(168, 85, 247, 0.18); color: #d8b4fe; }
+    .m-getir { background: rgba(93, 62, 188, 0.28); color: #c4b5fd; }
+    .m-getirbuyuk { background: rgba(45, 212, 191, 0.20); color: #99f6e4; }
     .m-tarim { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
     .m-other { background: var(--surface-2); color: var(--muted); }
     .b-urgent { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.45); }
@@ -377,7 +379,7 @@
       const HIDDEN_KEY = "mkt_hidden_ids_v1";
       const REPO_KEY = "mkt_gh_repo_v1";
       const PAT_KEY = "mkt_gh_pat_v1";
-      const MARKETS = ["Tümü", "BİM", "ŞOK", "Migros", "A101", "Yunus Online", "Tarım Kredi Koop"];
+      const MARKETS = ["Tümü", "BİM", "ŞOK", "Migros", "A101", "Getir", "GetirBüyük", "Yunus Online", "Tarım Kredi Koop"];
 
       let appData = null;
       let activeTab = "extreme";
@@ -430,6 +432,8 @@
         if (low.includes("şok") || low.includes("sok")) return "m-sok";
         if (low.includes("a101")) return "m-a101";
         if (low.includes("yunus")) return "m-yunus";
+        if (low.includes("getirbüyük") || low.includes("getirbuyuk")) return "m-getirbuyuk";
+        if (low.includes("getir")) return "m-getir";
         if (low.includes("tarım") || low.includes("tarim")) return "m-tarim";
         return "m-other";
       }
@@ -516,7 +520,7 @@
         const condBadge = (d.condition_label_tr && d.condition_label_tr !== "Tekli Peşin")
           ? `<span class="badge b-cond">${esc(d.condition_label_tr)}</span>`
           : "";
-        const appBadge = d.source === "A101 Uygulama (Android)"
+        const appBadge = (d.source === "A101 Uygulama (Android)" || (d.source || "").startsWith("Getir"))
           ? `<span class="badge b-app">📱 Uygulama</span>`
           : "";
         const noteLine = d.note ? `<div>${esc(d.note)}</div>` : "";
@@ -573,6 +577,32 @@
               </div>
               <small style="color:var(--muted)">Sorgu: ${a1.queries_done || 0}/${a1.queries_requested || 0} · Bulunan: ${a1.offers_found || 0}${a1.note ? " · " + esc(a1.note) : ""}</small>
             </div>`;
+          const gt = appData.getir_app || {};
+          const gtSvcs = gt.services || {};
+          const gtCamps = appData.getir_campaigns || [];
+          const renderGetirCard = (svcKey, label, icon, statObj) => {
+            const st = statObj.status || "SKIPPED";
+            const cls = (st === "OK" || st === "CACHED") ? "st-ok" : (st === "ERROR" ? "st-err" : "st-blk");
+            const dur = Number(statObj.duration_sec || 0);
+            const svcCamps = gtCamps.filter((c) => (c.service || "getir") === svcKey);
+            const campHtml = svcCamps.length
+              ? `<div style="margin-top:6px;font-size:12px;color:var(--muted)">${svcCamps.slice(0, 8).map((c) => `• ${esc(c.title)}${c.min_basket ? " (Min " + c.min_basket + " TL)" : ""}`).join("<br>")}</div>`
+              : "";
+            const locLine = statObj.address ? `<br><small style="color:var(--muted)">📍 ${esc(statObj.address)}${statObj.delivery_eta ? " · " + esc(statObj.delivery_eta) : ""}</small>` : "";
+            return `
+              <div class="status-row">
+                <div class="status-top">
+                  <span>${icon} ${esc(label)} <small style="color:var(--muted);font-weight:400">(Android)</small></span>
+                  <span class="${cls}">${esc(st)}${dur ? " · " + dur + "s" : ""}</span>
+                </div>
+                <small style="color:var(--muted)">Sorgu: ${statObj.queries_done || 0}/${statObj.queries_requested || 0} · Bulunan: ${statObj.offers_found || 0} · Kampanya: ${svcCamps.length}${statObj.note ? " · " + esc(statObj.note) : ""}</small>
+                ${locLine}
+                ${campHtml}
+              </div>`;
+          };
+          const gtHtml = (gtSvcs.getir || gtSvcs.getirbuyuk)
+            ? (renderGetirCard("getir", "Getir", "🛵", gtSvcs.getir || {}) + renderGetirCard("getirbuyuk", "GetirBüyük", "🛒", gtSvcs.getirbuyuk || {}))
+            : renderGetirCard("getir", "Getir Uygulama", "🛵", gt);
           const visHtml = `
             <div class="status-row">
               <div class="status-top"><span>Gemini Vision (${esc(v.model || "-")})</span><span class="st-ok">OK</span></div>
@@ -588,7 +618,7 @@
                 </div>
                 <small style="color:var(--muted)">Ham: ${m.raw_count} · Kalan: ${m.kept_count}${m.note ? " · " + esc(m.note) : ""}</small>
               </div>`;
-          }).join("") + a1Html + visHtml;
+          }).join("") + a1Html + gtHtml + visHtml;
           return;
         }
 

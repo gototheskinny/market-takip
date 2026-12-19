@@ -23,17 +23,26 @@ A101_APP_QUERY_LABEL = "A101 Uygulama"
 _DEFAULT_APP_CFG: dict[str, Any] = {
     "enabled": True,
     "backend": "auto",
-    "demo_path": "C:/Users/reco/.gemini/antigravity/scratch/a101-android-demo",
-    "serial": None,
-    "max_queries": 30,
+    "demo_path": "phone_worker",
+    "serial": "",
+    "max_queries": 40,
     "max_items_per_query": 12,
     "max_scrolls": 1,
     "max_per_query": 6,
     "cache_hours": 12,
     "remote_url": "",
     "remote_token": "",
-    "remote_timeout_sec": 300,
+    "remote_timeout_sec": 480,
 }
+
+
+def _resolve_demo_path(cfg: dict[str, Any], acfg: dict[str, Any]) -> Path:
+    raw = (os.environ.get("A101_DEMO_PATH") or str(acfg.get("demo_path") or "phone_worker")).strip()
+    path = Path(raw)
+    if not path.is_absolute():
+        base = Path(str(cfg.get("_project_root") or "."))
+        path = (base / path).resolve()
+    return path
 
 
 def _app_cfg(cfg: dict[str, Any]) -> dict[str, Any]:
@@ -74,7 +83,7 @@ def make_app_searcher(cfg: dict[str, Any]) -> Optional[Callable[[str], list[dict
         print("[A101 Uygulama] CI ortamında (GITHUB_ACTIONS) atlandı.", flush=True)
         return None
 
-    demo_dir = Path(str(acfg["demo_path"]))
+    demo_dir = _resolve_demo_path(cfg, acfg)
     if not demo_dir.exists():
         print(f"[A101 Uygulama] Demo klasörü bulunamadı: {demo_dir}", flush=True)
         return None
@@ -92,13 +101,15 @@ def make_app_searcher(cfg: dict[str, Any]) -> Optional[Callable[[str], list[dict
         print(f"[A101 Uygulama] Demo modülü içe aktarılamadı: {exc}", flush=True)
         return None
 
-    selectors_path = demo_dir / "selectors.json"
+    selectors_path = demo_dir / "a101_selectors.json"
+    if not selectors_path.exists():
+        selectors_path = demo_dir / "selectors.json"
     if not selectors_path.exists():
         print(f"[A101 Uygulama] selectors.json bulunamadı: {selectors_path}", flush=True)
         return None
     selectors = json.loads(selectors_path.read_text(encoding="utf-8"))
 
-    serial = acfg.get("serial") or None
+    serial = (os.environ.get("A101_ADB_SERIAL") or str(acfg.get("serial") or "")).strip() or None
     adb_probe = Adb(adb_path=DEFAULT_ADB_PATH, serial=None)
     try:
         proc = adb_probe.run("devices", check=False, timeout=10.0)
@@ -285,7 +296,7 @@ def search_a101_app_for_queries(
     """Run targeted searches in the Android A101 app (remote HTTP or local ADB)."""
     acfg = _app_cfg(cfg)
     ref_today = today or datetime.now().date()
-    max_queries = int(acfg.get("max_queries", 30))
+    max_queries = int(acfg.get("max_queries", 40))
     max_per_query = int(acfg.get("max_per_query", 6))
 
     deduped: list[str] = []

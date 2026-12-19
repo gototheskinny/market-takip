@@ -76,6 +76,23 @@ class MarketRunResult:
 
 
 @dataclass
+class GetirCampaign:
+    title: str
+    kind: str  # BASKET_DISCOUNT | FREE_DELIVERY | PRODUCT | OTHER
+    free_delivery: bool = False
+    min_basket: Optional[float] = None
+    discount_tl: Optional[float] = None
+    discount_pct: Optional[int] = None
+    condition: str = ""
+    valid_text: str = ""
+    raw_text: str = ""
+    address: str = ""
+    delivery_eta: str = ""
+    source: str = ""
+    service: str = "getir"
+
+
+@dataclass
 class EvaluatedOffer:
     offer: Offer
     tier: str  # EXTREME | NORMAL | ZAYIF | KARSILASTIRILAMADI

@@ -1,0 +1,93 @@
+{
+  "package": "com.getir",
+  "market_activity": ".market.feature.main.MarketMainActivity",
+  "landing_service_descs": ["getirmarket", "getir"],
+  "services": {
+    "getir": {
+      "label": "Getir",
+      "landing_service_descs": ["getirmarket", "getir"],
+      "picker_option_id": "com.getir:id/getir",
+      "nav_home_id": "com.getir:id/ga_navbutton_first",
+      "nav_search_id": "com.getir:id/ga_navbutton_second",
+      "nav_profile_id": "com.getir:id/ga_navbutton_third",
+      "nav_campaigns_id": "com.getir:id/ga_navbutton_last"
+    },
+    "getirbuyuk": {
+      "label": "GetirBüyük",
+      "landing_service_descs": ["getirbüyük", "getirbuyuk", "getir büyük", "getir buyuk"],
+      "picker_option_id": "com.getir:id/getir_more",
+      "nav_home_id": "com.getir:id/ga_navbutton_first",
+      "nav_search_id": "com.getir:id/ga_navbutton_second",
+      "nav_profile_id": "com.getir:id/ga_navbutton_third",
+      "nav_campaigns_id": "com.getir:id/ga_navbutton_last"
+    }
+  },
+  "landing_picker_trigger_descs": ["getirmarket", "getir"],
+  "picker_sheet_id": "com.getir:id/design_bottom_sheet",
+  "compose_banner_id": "dashboard_banner_view",
+  "unavailable_phrases": [
+    "hizmet vermiyoruz",
+    "hizmet vermiyor",
+    "hizmet dışındasınız",
+    "henüz bölgenizde",
+    "bu adreste hizmet",
+    "şu an hizmet veremiyoruz",
+    "bölgenizde değil",
+    "kullanılamıyor",
+    "bu hizmet şu an",
+    "adresinizde hizmet"
+  ],
+  "popup_dismiss_ids": [
+    "com.getir:id/com_braze_inappmessage_full_button_dual_one",
+    "com.getir:id/com_braze_inappmessage_full_close_button",
+    "com.getir:id/button_close_image_view",
+    "com.getir:id/gaDialog_negativeButton",
+    "com.getir:id/gaDialog_positiveButton",
+    "android:id/button2",
+    "com.getir:id/continue_as_guest"
+  ],
+  "popup_dismiss_texts": [
+    "Kapat",
+    "Misafir olarak devam et",
+    "Hayır, teşekkürler",
+    "Hayır",
+    "Tamam"
+  ],
+  "popup_dismiss_descs": [
+    "Kapat",
+    "Close"
+  ],
+  "tooltip_id": "com.getir:id/tooltipTextView",
+  "nav_home_id": "com.getir:id/ga_navbutton_first",
+  "nav_search_id": "com.getir:id/ga_navbutton_second",
+  "nav_profile_id": "com.getir:id/ga_navbutton_third",
+  "nav_campaigns_id": "com.getir:id/ga_navbutton_last",
+  "address_title_id": "com.getir:id/layoutaddress_destinationTitleTextView",
+  "address_text_id": "com.getir:id/layoutaddress_destinationAddressTextView",
+  "eta_title_id": "com.getir:id/titleTextView",
+  "eta_subtitle_id": "com.getir:id/subTitleTextView",
+  "banner_pager_id": "com.getir:id/home_GAViewPager",
+  "banner_image_id": "com.getir:id/roundedBanner_imageView",
+  "dynamic_card_text_id": "com.getir:id/dynamicCardItem_TextView",
+  "toolbar_title_id": "com.getir:id/ga_toolbar_titleTextView",
+  "search_edit_id": "com.getir:id/search_searchEditText",
+  "search_placeholder_texts": ["Ürün Ara"],
+  "search_clear_id": "com.getir:id/search_clearSearchTextImageView",
+  "search_clear_desc": "Yazılan kelimeyi sil",
+  "search_prediction_id": "com.getir:id/market_prediction_tv",
+  "ime_action_id": "com.google.android.inputmethod.latin:id/key_pos_ime_action",
+  "results_header_id": "com.getir:id/rowsectiontitle_textView",
+  "product_card_id": "com.getir:id/gridproduct_rootConstraintLayout",
+  "product_name_id": "com.getir:id/gridproduct_nameTextView",
+  "product_price_id": "com.getir:id/gridproduct_priceTextView",
+  "product_old_price_id": "com.getir:id/gridproduct_oldPriceTextView",
+  "product_unit_price_id": "com.getir:id/gridproduct_unitPriceTextView",
+  "product_info_id": "com.getir:id/gridproduct_infoTextView",
+  "product_badge_id": "com.getir:id/gridproduct_discount_badge_info",
+  "product_add_id": "com.getir:id/gaproductbutton_increaseButton",
+  "compose_badge_id": "product_card_discount_badge_label",
+  "compose_price_id": "product_card_price_label",
+  "compose_struck_price_id": "product_card_struck_price_label",
+  "compose_name_id": "product_card_name_label",
+  "compose_desc_id": "product_card_short_description_label"
+}

@@ -27,9 +27,16 @@ from market_takip.connectors.yunus import (
 from market_takip.db import MarketDB
 from market_takip.filters import SnackFilter
 from market_takip.matcher import evaluate_offers
-from market_takip.models import ConditionType, MarketRunResult, OfferStatus
-from market_takip.normalizer import finalize_offer, parse_condition, parse_turkish_date_range, parse_weight
+from market_takip.models import ConditionType, GetirCampaign, MarketRunResult, OfferStatus
+from market_takip.normalizer import (
+    finalize_offer,
+    parse_condition,
+    parse_turkish_date_range,
+    parse_weight,
+    sanitize_public_address,
+)
 from market_takip.notifier import send_extreme_notifications
+from market_takip.reporter import generate_markdown_report
 from market_takip.vision import PosterVisionExtractor
 from market_takip.web_exporter import export_web_data
 
@@ -1045,6 +1052,473 @@ class TestMatcherAndVision(unittest.TestCase):
         self.assertIsInstance(ctx, ssl.SSLContext)
         self.assertEqual(ctx.verify_mode, ssl.CERT_REQUIRED)
         self.assertTrue(ctx.check_hostname)
+
+
+class TestSanitizationAndPipeline(unittest.TestCase):
+    def setUp(self) -> None:
+        self.cfg = load_config()
+        self.tmp = tempfile.TemporaryDirectory()
+        self.proj_dir = Path(self.tmp.name)
+        (self.proj_dir / "data").mkdir(parents=True, exist_ok=True)
+        self.cfg["_project_root"] = str(self.proj_dir)
+        self.db = MarketDB(self.proj_dir / "data" / "market_takip.db")
+
+    def tearDown(self) -> None:
+        self.db.close()
+        self.tmp.cleanup()
+
+    def test_sanitize_public_address(self) -> None:
+        bina_tok = "Bina " + "No: 12"
+        daire_tok = "Daire " + "No: 4"
+        synth_full = f"Ev, Örnek Mah., Örnek Bulvarı, {bina_tok}, Kat: 3, {daire_tok}, Çankırı Merkez, Çankırı, Türkiye  No: 12/4"
+        forbidden = ("bulvar", "cadde", "sokak", "mahalle", "ornek", "bina", "kat", "daire", "no:", "ev,")
+        cases = [
+            ("", ""),
+            ("   \t\n ", ""),
+            (synth_full, "Çankırı Merkez"),
+            (
+                "Ev, Merkez Mah., Örnek Cad., No: 1, Çankırı Merkez, Çankırı, Türkiye",
+                "Çankırı Merkez",
+            ),
+            (
+                f"Ev, Örnek Mah., Örnek Sokak, {'Bina ' + 'No: 5'}, Kat: 2, {'Daire ' + 'No: 4'}, Çankaya, Ankara, Türkiye",
+                "Çankaya, Ankara",
+            ),
+            ("Merkez, Çankırı, Türkiye", "Çankırı Merkez"),
+            ("İş: Örnek Bulvarı, Çankırı Merkez", "Çankırı Merkez"),
+            (f"Örnek Bulvarı, {bina_tok}, Kat: 3, {daire_tok}", "Çankırı Merkez"),
+            ("Ev, Örnek Mah., Örnek Bulvarı", "Çankırı Merkez"),
+            ("Kadıköy, İstanbul, Türkiye", "Kadıköy, İstanbul"),
+            ("Çankırı Merkez", "Çankırı Merkez"),
+        ]
+        for raw, expected in cases:
+            out = sanitize_public_address(raw)
+            self.assertEqual(out, expected, f"Failed for raw={raw!r}")
+            low = out.lower().replace("ü", "u").replace("ı", "i").replace("ç", "c").replace("ğ", "g").replace("ş", "s").replace("ö", "o")
+            for tok in forbidden:
+                self.assertNotIn(tok, low, f"Forbidden token {tok!r} leaked in {out!r} (from {raw!r})")
+
+    def test_reporter_and_web_exporter_sanitize_addresses(self) -> None:
+        bina_tok = "Bina " + "No: 12"
+        daire_tok = "Daire " + "No: 4"
+        raw_addr = f"Ev, Örnek Mah., Örnek Bulvarı, {bina_tok}, Kat: 3, {daire_tok}, Çankırı Merkez, Çankırı, Türkiye  No: 12/4"
+        camps = [
+            GetirCampaign(
+                title="Ücretsiz Teslimat!",
+                kind="delivery",
+                free_delivery=True,
+                address=raw_addr,
+                delivery_eta="TVS: 45-60 dk",
+                service="getirbuyuk",
+            ),
+            GetirCampaign(
+                title="300 TL indirim!",
+                kind="basket",
+                discount_tl=300.0,
+                address=raw_addr,
+                delivery_eta="Sabah Getir: 09:00 - 10:00",
+                service="getir",
+            ),
+        ]
+        gt_stats = {
+            "status": "OK",
+            "queries_requested": 10,
+            "queries_done": 10,
+            "offers_found": 25,
+            "duration_sec": 30.0,
+            "address": raw_addr,
+            "delivery_eta": "Sabah Getir: 09:00 - 10:00",
+            "campaigns_count": 2,
+            "note": "ok",
+            "services": {
+                "getir": {
+                    "service": "getir",
+                    "market": "Getir",
+                    "status": "OK",
+                    "queries_requested": 5,
+                    "queries_done": 5,
+                    "offers_found": 10,
+                    "duration_sec": 15.0,
+                    "address": raw_addr,
+                    "delivery_eta": "Sabah Getir: 09:00 - 10:00",
+                    "campaigns_count": 1,
+                    "unavailable_reason": "",
+                    "note": "ok",
+                },
+                "getirbuyuk": {
+                    "service": "getirbuyuk",
+                    "market": "GetirBüyük",
+                    "status": "OK",
+                    "queries_requested": 5,
+                    "queries_done": 5,
+                    "offers_found": 15,
+                    "duration_sec": 15.0,
+                    "address": raw_addr,
+                    "delivery_eta": "TVS: 45-60 dk",
+                    "campaigns_count": 1,
+                    "unavailable_reason": "",
+                    "note": "ok",
+                },
+            },
+        }
+        empty_eval = {k: [] for k in ("ending_today", "extreme", "normal", "upcoming", "karsilastirilamadi", "zayif")}
+
+        md_path = self.proj_dir / "reports" / "r.md"
+        md_text = generate_markdown_report(
+            [], empty_eval, {}, self.cfg, md_path, getir_campaigns=camps, getir_app_stats=gt_stats
+        )
+        self.assertIn("Çankırı Merkez", md_text)
+        for leak in ("Örnek", "Bulvarı", "Bina " + "No:", "Daire " + "No:", "Kat: 3", "No: 12/4"):
+            self.assertNotIn(leak, md_text)
+
+        out_json = self.proj_dir / "docs" / "data.json"
+        payload = export_web_data(
+            [], empty_eval, {}, self.cfg, out_json, getir_app_stats=gt_stats, getir_campaigns=camps
+        )
+        raw_json = out_json.read_text(encoding="utf-8")
+        for leak in ("Örnek", "Bulvarı", "Bina " + "No:", "Daire " + "No:", "Kat: 3", "No: 12/4"):
+            self.assertNotIn(leak, raw_json)
+        self.assertEqual(payload["getir_app"]["address"], "Çankırı Merkez")
+        self.assertEqual(payload["getir_app"]["services"]["getir"]["address"], "Çankırı Merkez")
+        self.assertEqual(payload["getir_app"]["services"]["getirbuyuk"]["address"], "Çankırı Merkez")
+        self.assertTrue(all(c["address"] == "Çankırı Merkez" for c in payload["getir_campaigns"]))
+        # Must not mutate caller dict
+        self.assertEqual(gt_stats["address"], raw_addr)
+
+    def test_db_app_run_stats_persistence_and_expiry(self) -> None:
+        self.assertIsNone(self.db.load_app_stats("a101_app"))
+        sample_a1 = {
+            "status": "OK",
+            "queries_requested": 30,
+            "queries_done": 30,
+            "offers_found": 44,
+            "duration_sec": 109.4,
+            "note": "30/30 sorgu, 44 ürün",
+        }
+        self.db.save_app_stats("a101_app", sample_a1)
+        loaded = self.db.load_app_stats("a101_app", max_age_hours=36)
+        self.assertEqual(loaded, sample_a1)
+
+        # Overwrite on conflict
+        updated_a1 = {**sample_a1, "offers_found": 50}
+        self.db.save_app_stats("a101_app", updated_a1)
+        self.assertEqual(self.db.load_app_stats("a101_app", max_age_hours=36)["offers_found"], 50)
+
+        # Stale row expires
+        old_ts = (datetime.now() - timedelta(hours=40)).isoformat(timespec="seconds")
+        self.db.conn.execute("UPDATE app_run_stats SET updated_at = ? WHERE app_key = ?", (old_ts, "a101_app"))
+        self.db.conn.commit()
+        self.assertIsNone(self.db.load_app_stats("a101_app", max_age_hours=36))
+
+    def test_run_two_stage_order_and_re_evaluation(self) -> None:
+        from market_takip import run as run_mod
+
+        today = datetime.now().date()
+        # Deal A (BİM): looks EXTREME initially (100 -> 50 TL), Stage 1 Akakçe finds cheaper rival (35 TL) -> demoted to ZAYIF
+        deal_a = finalize_offer(
+            market="BİM",
+            source="bim.com.tr",
+            product_name="Haribo Altın Ayıcık Yumuşak Şeker 130 g",
+            brand="Haribo",
+            checkout_price=50.0,
+            regular_price=100.0,
+            today=today,
+        )
+        # Deal B (Migros): no rival & no regular price initially -> karsilastirilamadi,
+        # Stage 1 Akakçe finds expensive rival (120 TL) -> promoted to EXTREME!
+        deal_b = finalize_offer(
+            market="Migros",
+            source="migros.com.tr",
+            product_name="Snickers Bar Çikolata 50 g",
+            brand="Snickers",
+            checkout_price=30.0,
+            today=today,
+        )
+        self.db.upsert_offers([deal_a, deal_b], obs_date=today)
+        self.db.close()
+
+        events: list[str] = []
+        captured_a1_queries: list[str] = []
+        captured_gt_queries: dict[str, list[str]] = {}
+        raw_addr = f"Ev, Örnek Mah., Örnek Bulvarı, {'Bina ' + 'No: 12'}, Kat: 3, {'Daire ' + 'No: 4'}, Çankırı Merkez, Çankırı, Türkiye  No: 12/4"
+
+        def fake_mf(qs, *a, **kw):
+            events.append("stage1_mf")
+            return [], [(q, 0) for q in qs]
+
+        def fake_ak(qs, *a, **kw):
+            events.append("stage1_ak")
+            ak_a = finalize_offer(
+                market="Akakçe (Web)",
+                source="akakce.com",
+                product_name="Haribo Altın Ayıcık Yumuşak Şeker 130 g",
+                brand="Haribo",
+                checkout_price=35.0,
+                today=today,
+                is_snack_baseline=True,
+            )
+            ak_b = finalize_offer(
+                market="Akakçe (Web)",
+                source="akakce.com",
+                product_name="Snickers Bar Çikolata 50 g",
+                brand="Snickers",
+                checkout_price=120.0,
+                today=today,
+                is_snack_baseline=True,
+            )
+            return [ak_a, ak_b], [(q, 1) for q in qs]
+
+        def fake_yn(qs, *a, **kw):
+            events.append("stage1_yn")
+            return [], [(q, 0) for q in qs]
+
+        def fake_a1(qs, *a, **kw):
+            events.append("stage2_a101")
+            captured_a1_queries.extend(qs)
+            return [], [(q, 1) for q in qs]
+
+        def fake_gt(qs, *a, service="getir", **kw):
+            events.append(f"stage2_{service}")
+            captured_gt_queries[service] = list(qs)
+            return {
+                "service": service,
+                "offers": [],
+                "checked": [(q, 1) for q in qs],
+                "oos_items": [],
+                "campaigns": [
+                    GetirCampaign(
+                        title=f"{service} Kampanya",
+                        kind="delivery",
+                        free_delivery=True,
+                        address=raw_addr,
+                        delivery_eta="TVS: 45-60 dk" if service == "getirbuyuk" else "Sabah Getir: 09:00 - 10:00",
+                        service=service,
+                    )
+                ],
+                "campaign_offers": [],
+                "banners": [],
+                "address": raw_addr,
+                "delivery_eta": "TVS: 45-60 dk" if service == "getirbuyuk" else "Sabah Getir: 09:00 - 10:00",
+                "unavailable_reason": "",
+            }
+
+        test_cfg = {
+            **self.cfg,
+            "_project_root": str(self.proj_dir),
+            "a101_app": {**self.cfg.get("a101_app", {}), "enabled": True, "max_queries": 10, "cache_hours": 12},
+            "getir_app": {
+                **self.cfg.get("getir_app", {}),
+                "enabled": True,
+                "max_queries": 10,
+                "cache_hours": 12,
+                "services": ["getir", "getirbuyuk"],
+            },
+        }
+        with (
+            patch.object(run_mod, "load_config", return_value=test_cfg),
+            patch.object(run_mod, "search_marketfiyati_for_queries", side_effect=fake_mf),
+            patch.object(run_mod, "search_akakce_for_queries", side_effect=fake_ak),
+            patch.object(run_mod, "search_yunus_for_queries", side_effect=fake_yn),
+            patch.object(run_mod, "search_a101_app_for_queries", side_effect=fake_a1),
+            patch.object(run_mod, "search_getir_app_bundle", side_effect=fake_gt),
+        ):
+            rc = run_mod.main(["--markets", "none", "--no-vision", "--no-browser"])
+        self.assertEqual(rc, 0)
+
+        # Stage 1 MUST complete fully before Stage 2 starts; Stage 2 MUST be strictly A101 -> Getir -> GetirBüyük
+        self.assertIn("stage2_a101", events)
+        self.assertIn("stage2_getir", events)
+        self.assertIn("stage2_getirbuyuk", events)
+        s1_end = max(i for i, ev in enumerate(events) if ev.startswith("stage1_"))
+        s2_start = min(i for i, ev in enumerate(events) if ev.startswith("stage2_"))
+        self.assertLess(s1_end, s2_start, f"Expected Stage 1 before Stage 2, got events={events}")
+        self.assertLess(events.index("stage2_a101"), events.index("stage2_getir"))
+        self.assertLess(events.index("stage2_getir"), events.index("stage2_getirbuyuk"))
+
+        # Post-Stage-1 re-evaluation: Snickers (promoted to EXTREME) MUST be queried,
+        # Haribo (demoted to ZAYIF) MUST NOT be queried!
+        self.assertIn("snickers", captured_a1_queries)
+        self.assertNotIn("haribo altin", captured_a1_queries)
+        self.assertIn("snickers", captured_gt_queries["getir"])
+        self.assertNotIn("haribo altin", captured_gt_queries["getir"])
+        self.assertIn("snickers", captured_gt_queries["getirbuyuk"])
+        self.assertNotIn("haribo altin", captured_gt_queries["getirbuyuk"])
+
+        # Persisted app_run_stats & sanitized docs/data.json
+        self.db = MarketDB(self.proj_dir / "data" / "market_takip.db")
+        saved_a1 = self.db.load_app_stats("a101_app")
+        saved_gt = self.db.load_app_stats("getir_app")
+        self.assertEqual(saved_a1["status"], "OK")
+        self.assertEqual(saved_gt["status"], "OK")
+        self.assertEqual(saved_gt["address"], "Çankırı Merkez")
+        self.assertEqual(saved_gt["services"]["getir"]["address"], "Çankırı Merkez")
+        self.assertEqual(saved_gt["services"]["getirbuyuk"]["address"], "Çankırı Merkez")
+
+        data_json = json.loads((self.proj_dir / "docs" / "data.json").read_text(encoding="utf-8"))
+        self.assertEqual(data_json["a101_app"]["status"], "OK")
+        self.assertEqual(data_json["getir_app"]["status"], "OK")
+        self.assertEqual(data_json["getir_app"]["address"], "Çankırı Merkez")
+        raw_text = (self.proj_dir / "docs" / "data.json").read_text(encoding="utf-8")
+        self.assertNotIn("Örnek Bulvarı", raw_text)
+        self.assertNotIn("Daire " + "No:", raw_text)
+
+    def test_report_only_restores_persisted_and_synthesizes_cached_stats(self) -> None:
+        from market_takip import run as run_mod
+
+        today = datetime.now().date()
+        raw_addr = f"Ev, Örnek Mah., Örnek Bulvarı, {'Bina ' + 'No: 12'}, Kat: 3, {'Daire ' + 'No: 4'}, Çankırı Merkez, Çankırı, Türkiye  No: 12/4"
+        self.db.upsert_offers(
+            [
+                finalize_offer(
+                    market="A101",
+                    source="A101 Uygulama (Android)",
+                    product_name="Haribo Altın Ayıcık 130 g",
+                    brand="Haribo",
+                    checkout_price=45.0,
+                    today=today,
+                ),
+                finalize_offer(
+                    market="Getir",
+                    source="Getir Uygulama (Android)",
+                    product_name="Haribo Altın Ayıcık 130 g",
+                    brand="Haribo",
+                    checkout_price=55.0,
+                    today=today,
+                ),
+                finalize_offer(
+                    market="GetirBüyük",
+                    source="GetirBüyük Uygulama (Android)",
+                    product_name="Cipso Patates Cipsi 125 g",
+                    brand="Cipso",
+                    checkout_price=35.0,
+                    today=today,
+                ),
+            ],
+            obs_date=today,
+        )
+        self.db.save_getir_campaigns(
+            [
+                GetirCampaign(
+                    title="Ücretsiz Teslimat!",
+                    kind="delivery",
+                    free_delivery=True,
+                    address=raw_addr,
+                    delivery_eta="Sabah Getir: 09:00 - 10:00",
+                    service="getir",
+                ),
+                GetirCampaign(
+                    title="300 TL indirim!",
+                    kind="basket",
+                    discount_tl=300.0,
+                    address=raw_addr,
+                    delivery_eta="TVS: 45-60 dk",
+                    service="getirbuyuk",
+                ),
+            ]
+        )
+        test_cfg = {
+            **self.cfg,
+            "_project_root": str(self.proj_dir),
+            "getir_app": {**self.cfg.get("getir_app", {}), "services": ["getir", "getirbuyuk"]},
+        }
+
+        # Subcase A: Before app_run_stats is ever populated -> synthesize clean CACHED metadata (NOT SKIPPED!)
+        with patch.object(run_mod, "load_config", return_value=test_cfg):
+            rc1 = run_mod.main(["--report-only"])
+        self.assertEqual(rc1, 0)
+        d1 = json.loads((self.proj_dir / "docs" / "data.json").read_text(encoding="utf-8"))
+        self.assertEqual(d1["a101_app"]["status"], "CACHED")
+        self.assertEqual(d1["a101_app"]["offers_found"], 1)
+        self.assertEqual(d1["getir_app"]["status"], "CACHED")
+        self.assertEqual(d1["getir_app"]["address"], "Çankırı Merkez")
+        self.assertEqual(d1["getir_app"]["services"]["getir"]["campaigns_count"], 1)
+        self.assertEqual(d1["getir_app"]["services"]["getirbuyuk"]["campaigns_count"], 1)
+        self.assertEqual(d1["getir_app"]["services"]["getirbuyuk"]["delivery_eta"], "TVS: 45-60 dk")
+        self.assertNotIn("Örnek Bulvarı", (self.proj_dir / "docs" / "data.json").read_text(encoding="utf-8"))
+
+        # Subcase B: With persisted OK stats (even containing raw address) -> restored directly as OK & sanitized
+        self.db.save_app_stats(
+            "a101_app",
+            {
+                "status": "OK",
+                "queries_requested": 30,
+                "queries_done": 30,
+                "offers_found": 44,
+                "duration_sec": 109.4,
+                "note": "30/30 sorgu, 44 ürün",
+            },
+        )
+        self.db.save_app_stats(
+            "getir_app",
+            {
+                "status": "OK",
+                "queries_requested": 48,
+                "queries_done": 48,
+                "offers_found": 172,
+                "duration_sec": 379.3,
+                "address": raw_addr,
+                "delivery_eta": "Sabah Getir: 09:00 - 10:00",
+                "campaigns_count": 2,
+                "note": "Getir: ok | GetirBüyük: ok",
+                "services": {
+                    "getir": {
+                        "service": "getir",
+                        "market": "Getir",
+                        "status": "OK",
+                        "queries_requested": 18,
+                        "queries_done": 18,
+                        "offers_found": 39,
+                        "duration_sec": 161.6,
+                        "address": raw_addr,
+                        "delivery_eta": "Sabah Getir: 09:00 - 10:00",
+                        "campaigns_count": 1,
+                        "unavailable_reason": "",
+                        "note": "ok",
+                    },
+                    "getirbuyuk": {
+                        "service": "getirbuyuk",
+                        "market": "GetirBüyük",
+                        "status": "OK",
+                        "queries_requested": 30,
+                        "queries_done": 30,
+                        "offers_found": 133,
+                        "duration_sec": 217.7,
+                        "address": raw_addr,
+                        "delivery_eta": "TVS: 45-60 dk",
+                        "campaigns_count": 1,
+                        "unavailable_reason": "",
+                        "note": "ok",
+                    },
+                },
+            },
+        )
+        with patch.object(run_mod, "load_config", return_value=test_cfg):
+            rc2 = run_mod.main(["--report-only"])
+        self.assertEqual(rc2, 0)
+        raw_d2 = (self.proj_dir / "docs" / "data.json").read_text(encoding="utf-8")
+        d2 = json.loads(raw_d2)
+        self.assertEqual(d2["a101_app"]["status"], "OK")
+        self.assertEqual(d2["a101_app"]["offers_found"], 44)
+        self.assertEqual(d2["getir_app"]["status"], "OK")
+        self.assertEqual(d2["getir_app"]["offers_found"], 172)
+        self.assertEqual(d2["getir_app"]["address"], "Çankırı Merkez")
+        self.assertEqual(d2["getir_app"]["services"]["getir"]["address"], "Çankırı Merkez")
+        self.assertEqual(d2["getir_app"]["services"]["getirbuyuk"]["address"], "Çankırı Merkez")
+        self.assertNotIn("Örnek Bulvarı", raw_d2)
+        self.assertNotIn("Daire " + "No:", raw_d2)
+
+        # Subcase C: --a101-only restores persisted getir_app OK badge
+        with (
+            patch.object(run_mod, "load_config", return_value=test_cfg),
+            patch.object(run_mod, "search_a101_app_for_queries", return_value=([], [("haribo altin", 1)])),
+        ):
+            rc3 = run_mod.main(["--a101-only", "--no-vision"])
+        self.assertEqual(rc3, 0)
+        d3 = json.loads((self.proj_dir / "docs" / "data.json").read_text(encoding="utf-8"))
+        self.assertEqual(d3["a101_app"]["status"], "OK")
+        self.assertEqual(d3["getir_app"]["status"], "OK")
+        self.assertEqual(d3["getir_app"]["services"]["getirbuyuk"]["status"], "OK")
+        self.assertEqual(d3["getir_app"]["address"], "Çankırı Merkez")
 
 
 if __name__ == "__main__":

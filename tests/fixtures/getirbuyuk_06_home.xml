@@ -1,0 +1,511 @@
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+
+<hierarchy rotation="0">
+
+  <node index="0" text="" resource-id="com.android.systemui:id/navigation_bar_frame" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[0,2210][1080,2340]" drawing-order="0" hint="" display-id="0">
+
+    <node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[0,2210][1080,2340]" drawing-order="1" hint="" display-id="0">
+
+      <node index="0" text="" resource-id="com.android.systemui:id/navigation_inflater" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[0,2210][1080,2340]" drawing-order="3" hint="" display-id="0">
+
+        <node index="0" text="" resource-id="com.android.systemui:id/horizontal" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[44,2210][1036,2340]" drawing-order="1" hint="" display-id="0">
+
+          <node index="0" text="" resource-id="com.android.systemui:id/nav_buttons" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[44,2210][1036,2340]" drawing-order="1" hint="" display-id="0">
+
+            <node index="0" text="" resource-id="com.android.systemui:id/ends_group" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[44,2210][1036,2340]" drawing-order="1" hint="" display-id="0">
+
+              <node index="0" text="" resource-id="" class="android.widget.RelativeLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[44,2210][168,2340]" drawing-order="1" hint="" display-id="0" />
+
+              <node index="1" text="" resource-id="" class="android.widget.RelativeLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[168,2210][416,2340]" drawing-order="2" hint="" display-id="0">
+
+                <node index="0" text="" resource-id="com.android.systemui:id/recent_apps" class="android.widget.ImageView" package="com.android.systemui" content-desc="Genel Bakış" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="true" password="false" editable="false" selected="false" visible-to-user="true" bounds="[209,2210][374,2340]" drawing-order="1" hint="" display-id="0" />
+
+              </node>
+
+              <node index="2" text="" resource-id="" class="android.widget.RelativeLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[664,2210][912,2340]" drawing-order="4" hint="" display-id="0">
+
+                <node index="0" text="" resource-id="com.android.systemui:id/back" class="android.widget.ImageView" package="com.android.systemui" content-desc="Geri" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="true" password="false" editable="false" selected="false" visible-to-user="true" bounds="[705,2210][870,2340]" drawing-order="1" hint="" display-id="0" />
+
+              </node>
+
+              <node index="3" text="" resource-id="" class="android.widget.RelativeLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[912,2210][1036,2340]" drawing-order="5" hint="" display-id="0" />
+
+            </node>
+
+            <node index="1" text="" resource-id="com.android.systemui:id/center_group" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[457,2210][622,2340]" drawing-order="2" hint="" display-id="0">
+
+              <node index="0" text="" resource-id="com.android.systemui:id/home" class="android.widget.ImageView" package="com.android.systemui" content-desc="Ana sayfa" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="true" password="false" editable="false" selected="false" visible-to-user="true" bounds="[457,2210][622,2340]" drawing-order="1" hint="" display-id="0" />
+
+            </node>
+
+          </node>
+
+        </node>
+
+      </node>
+
+    </node>
+
+  </node>
+
+  <node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[0,0][1080,2340]" drawing-order="0" hint="" display-id="0">
+
+    <node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[0,0][1080,2210]" drawing-order="1" hint="" display-id="0">
+
+      <node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[0,80][1080,2210]" drawing-order="2" hint="" display-id="0">
+
+        <node index="0" text="" resource-id="com.getir:id/action_bar_root" class="android.widget.FrameLayout" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[0,80][1080,2210]" drawing-order="1" hint="" display-id="0">
+
+          <node index="0" text="" resource-id="android:id/content" class="android.widget.FrameLayout" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[0,80][1080,2210]" drawing-order="1" hint="" display-id="0">
+
+            <node index="0" text="" resource-id="com.getir:id/main_constraintLayout" class="android.view.ViewGroup" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[0,80][1080,2210]" drawing-order="1" hint="" display-id="0">
+
+              <node index="0" text="" resource-id="com.getir:id/toolbar" class="android.widget.FrameLayout" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[0,80][1080,234]" drawing-order="1" hint="" display-id="0">
+
+                <node index="0" text="" resource-id="com.getir:id/ga_constraintLayout" class="android.view.ViewGroup" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[0,80][1080,234]" drawing-order="1" hint="" display-id="0">
+
+                  <node index="0" text="" resource-id="com.getir:id/ga_toolbar" class="android.view.ViewGroup" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[0,80][1080,234]" drawing-order="1" hint="" display-id="0" />
+
+                  <node index="1" text="" resource-id="com.getir:id/ga_toolbar_getirLogoImageView" class="android.widget.ImageView" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[378,129][514,192]" drawing-order="3" hint="" display-id="0" />
+
+                  <node index="2" text="" resource-id="com.getir:id/ga_toolbar_brandLogoImageView" class="android.widget.ImageView" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[514,129][703,192]" drawing-order="4" hint="" display-id="0" />
+
+                </node>
+
+              </node>
+
+              <node index="1" text="" resource-id="com.getir:id/main_GAViewPager" class="androidx.viewpager.widget.ViewPager" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="true" focused="false" scrollable="true" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[0,234][1080,2059]" drawing-order="2" hint="" display-id="0">
+
+                <node index="0" text="" resource-id="" class="androidx.compose.ui.platform.ComposeView" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[0,234][1080,2059]" drawing-order="2" hint="" display-id="0">
+
+                  <node index="0" text="" resource-id="" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[0,234][1080,2059]" drawing-order="0" hint="" display-id="0">
+
+                    <node index="0" text="" resource-id="" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[0,234][1080,2059]" drawing-order="0" hint="" display-id="0">
+
+                      <node index="0" text="" resource-id="" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[0,234][1080,2059]" drawing-order="0" hint="" display-id="0">
+
+                        <node index="0" text="" resource-id="dashboard_content_vertical_scroll_view" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="true" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[0,366][1080,2059]" drawing-order="0" hint="" display-id="0">
+
+                          <node index="0" text="" resource-id="dashboard_banner_view" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="true" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[0,366][1080,896]" drawing-order="0" hint="" display-id="0">
+
+                            <node NAF="true" index="0" text="" resource-id="" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[0,434][22,861]" drawing-order="0" hint="" display-id="0">
+
+                              <node index="0" text="" resource-id="" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[0,434][22,861]" drawing-order="0" hint="" display-id="0" />
+
+                            </node>
+
+                            <node index="1" text="" resource-id="" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[44,399][1036,896]" drawing-order="1" hint="" display-id="0">
+
+                              <node index="0" text="" resource-id="" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[44,399][1036,896]" drawing-order="0" hint="" display-id="0" />
+
+                              <node index="1" text="" resource-id="" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[170,764][911,896]" drawing-order="1" hint="" display-id="0">
+
+                                <node index="0" text="Min." resource-id="" class="android.widget.TextView" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[170,807][237,852]" drawing-order="0" hint="" display-id="0" />
+
+                                <node index="1" text="300,00 TL" resource-id="" class="android.widget.TextView" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[243,807][394,852]" drawing-order="1" hint="" display-id="0" />
+
+                                <node index="2" text="" resource-id="" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[347,764][479,896]" drawing-order="2" hint="" display-id="0" />
+
+                                <node index="3" text="Getirmesi" resource-id="" class="android.widget.TextView" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[431,807][581,852]" drawing-order="3" hint="" display-id="0" />
+
+                                <node index="4" text="0,00 TL - 49,99 TL" resource-id="" class="android.widget.TextView" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[587,807][829,852]" drawing-order="4" hint="" display-id="0" />
+
+                                <node NAF="true" index="5" text="" resource-id="" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[829,764][961,896]" drawing-order="5" hint="" display-id="0" />
+
+                              </node>
+
+                            </node>
+
+                            <node NAF="true" index="2" text="" resource-id="" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[1058,434][1080,861]" drawing-order="2" hint="" display-id="0">
+
+                              <node index="0" text="" resource-id="" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[1058,434][1080,861]" drawing-order="0" hint="" display-id="0" />
+
+                            </node>
+
+                          </node>
+
+                          <node index="1" text="" resource-id="dashboard_dynamic_content_view" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="true" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[0,940][1080,1234]" drawing-order="1" hint="" display-id="0">
+
+                            <node index="0" text="" resource-id="" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[44,973][220,1234]" drawing-order="0" hint="" display-id="0">
+
+                              <node index="0" text="" resource-id="" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[44,973][220,1149]" drawing-order="0" hint="" display-id="0" />
+
+                              <node index="1" text="Ücretsiz Teslimat!" resource-id="" class="android.widget.TextView" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[44,1160][220,1234]" drawing-order="1" hint="" display-id="0" />
+
+                            </node>
+
+                            <node index="1" text="" resource-id="" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[253,973][429,1234]" drawing-order="1" hint="" display-id="0">
+
+                              <node index="0" text="" resource-id="" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[253,973][429,1149]" drawing-order="0" hint="" display-id="0" />
+
+                              <node index="1" text="500 TL indirim!" resource-id="" class="android.widget.TextView" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[253,1160][429,1234]" drawing-order="1" hint="" display-id="0" />
+
+                            </node>
+
+                            <node index="2" text="" resource-id="" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[462,973][638,1197]" drawing-order="2" hint="" display-id="0">
+
+                              <node index="0" text="" resource-id="" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[462,973][638,1149]" drawing-order="0" hint="" display-id="0" />
+
+                              <node index="1" text="La Lorraine" resource-id="" class="android.widget.TextView" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[475,1160][625,1197]" drawing-order="1" hint="" display-id="0" />
+
+                            </node>
+
+                            <node index="3" text="" resource-id="" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[671,973][847,1197]" drawing-order="3" hint="" display-id="0">
+
+                              <node index="0" text="" resource-id="" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[671,973][847,1149]" drawing-order="0" hint="" display-id="0" />
+
+                              <node index="1" text="Kuzeyden" resource-id="" class="android.widget.TextView" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[696,1160][823,1197]" drawing-order="1" hint="" display-id="0" />
+
+                            </node>
+
+                            <node index="4" text="" resource-id="" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[880,973][1056,1234]" drawing-order="4" hint="" display-id="0">
+
+                              <node index="0" text="" resource-id="" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[880,973][1056,1149]" drawing-order="0" hint="" display-id="0" />
+
+                              <node index="1" text="Yeni Yıl Yeni Sen" resource-id="" class="android.widget.TextView" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[880,1160][1056,1234]" drawing-order="1" hint="" display-id="0" />
+
+                            </node>
+
+                          </node>
+
+                          <node index="2" text="" resource-id="dashboard_horizontal_slider_header_view" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[44,1249][1036,1369]" drawing-order="2" hint="" display-id="0">
+
+                            <node index="0" text="Beklenen Yıl Sonu Fırsatları!&#127876;" resource-id="" class="android.widget.TextView" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[44,1289][603,1341]" drawing-order="0" hint="" display-id="0" />
+
+                            <node index="1" text="Tümü (141)" resource-id="" class="android.widget.TextView" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[858,1293][1036,1338]" drawing-order="1" hint="" display-id="0" />
+
+                          </node>
+
+                          <node index="3" text="" resource-id="" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[44,1369][1036,1974]" drawing-order="3" hint="" display-id="0">
+
+                            <node index="0" text="" resource-id="dashboard_horizontal_slider_horizontal_scroll_view" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="true" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[44,1369][1036,1974]" drawing-order="0" hint="" display-id="0">
+
+                              <node index="0" text="" resource-id="dashboard_horizontal_slider_item_view" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[88,1391][393,1952]" drawing-order="0" hint="" display-id="0">
+
+                                <node index="0" text="" resource-id="product_card_image_view" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[88,1413][371,1696]" drawing-order="0" hint="" display-id="0" />
+
+                                <node index="1" text="248,50 TL" resource-id="product_card_price_label" class="android.widget.TextView" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[88,1718][262,1770]" drawing-order="1" hint="" display-id="0" />
+
+                                <node index="2" text="269,97 TL" resource-id="product_card_struck_price_label" class="android.widget.TextView" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[88,1770][222,1811]" drawing-order="2" hint="" display-id="0" />
+
+                                <node index="3" text="Magnum Double Çikolata" resource-id="product_card_name_label" class="android.widget.TextView" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[88,1811][393,1901]" drawing-order="3" hint="" display-id="0" />
+
+                                <node index="4" text="3 x 95 ml" resource-id="product_card_short_description_label" class="android.widget.TextView" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[88,1907][230,1952]" drawing-order="4" hint="" display-id="0" />
+
+                                <node index="5" text="" resource-id="" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[283,1369][415,1501]" drawing-order="5" hint="" display-id="0">
+
+                                  <node index="0" text="" resource-id="product_card_add_button" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[283,1369][415,1501]" drawing-order="0" hint="" display-id="0">
+
+                                    <node index="0" text="" resource-id="" class="android.view.View" package="com.getir" content-desc="Sepete Ekle" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[316,1402][382,1468]" drawing-order="0" hint="" display-id="0" />
+
+                                  </node>
+
+                                </node>
+
+                              </node>
+
+                              <node index="1" text="" resource-id="dashboard_horizontal_slider_item_view" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[415,1391][720,1911]" drawing-order="1" hint="" display-id="0">
+
+                                <node index="0" text="" resource-id="product_card_image_view" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[415,1413][698,1696]" drawing-order="0" hint="" display-id="0" />
+
+                                <node index="1" text="97,50 TL" resource-id="product_card_price_label" class="android.widget.TextView" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[415,1718][567,1770]" drawing-order="1" hint="" display-id="0" />
+
+                                <node index="2" text="107,98 TL" resource-id="product_card_struck_price_label" class="android.widget.TextView" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[578,1724][712,1765]" drawing-order="2" hint="" display-id="0" />
+
+                                <node index="3" text="Cheetos Peynir Aromalı Mısır Çerezi " resource-id="product_card_name_label" class="android.widget.TextView" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[415,1770][720,1860]" drawing-order="3" hint="" display-id="0" />
+
+                                <node index="4" text="2 x 75 g" resource-id="product_card_short_description_label" class="android.widget.TextView" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[415,1866][535,1911]" drawing-order="4" hint="" display-id="0" />
+
+                                <node index="5" text="" resource-id="" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[610,1369][742,1501]" drawing-order="5" hint="" display-id="0">
+
+                                  <node index="0" text="" resource-id="product_card_add_button" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[610,1369][742,1501]" drawing-order="0" hint="" display-id="0">
+
+                                    <node index="0" text="" resource-id="" class="android.view.View" package="com.getir" content-desc="Sepete Ekle" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[643,1402][709,1468]" drawing-order="0" hint="" display-id="0" />
+
+                                  </node>
+
+                                </node>
+
+                              </node>
+
+                              <node index="2" text="" resource-id="dashboard_horizontal_slider_item_view" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[742,1391][1036,1907]" drawing-order="2" hint="" display-id="0">
+
+                                <node index="0" text="" resource-id="product_card_image_view" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[742,1413][1025,1696]" drawing-order="0" hint="" display-id="0" />
+
+                                <node index="1" text="136,99 TL" resource-id="product_card_price_label" class="android.widget.TextView" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[742,1718][916,1770]" drawing-order="1" hint="" display-id="0" />
+
+                                <node index="2" text="148,50 TL" resource-id="product_card_struck_price_label" class="android.widget.TextView" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[742,1770][876,1811]" drawing-order="2" hint="" display-id="0" />
+
+                                <node index="3" text="Cornetto Çikolata" resource-id="product_card_name_label" class="android.widget.TextView" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[742,1811][1021,1856]" drawing-order="3" hint="" display-id="0" />
+
+                                <node index="4" text="3 x 125 ml" resource-id="product_card_short_description_label" class="android.widget.TextView" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[742,1862][903,1907]" drawing-order="4" hint="" display-id="0" />
+
+                                <node index="5" text="" resource-id="" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[937,1391][1036,1501]" drawing-order="5" hint="" display-id="0">
+
+                                  <node index="0" text="" resource-id="product_card_add_button" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[937,1391][1036,1501]" drawing-order="0" hint="" display-id="0">
+
+                                    <node index="0" text="" resource-id="" class="android.view.View" package="com.getir" content-desc="Sepete Ekle" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[970,1402][1036,1468]" drawing-order="0" hint="" display-id="0" />
+
+                                  </node>
+
+                                </node>
+
+                              </node>
+
+                            </node>
+
+                          </node>
+
+                          <node index="4" text="" resource-id="dashboard_category_header_label" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[44,2029][1036,2059]" drawing-order="4" hint="" display-id="0">
+
+                            <node index="0" text="Kategoriler" resource-id="" class="android.widget.TextView" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[44,2029][247,2059]" drawing-order="0" hint="" display-id="0" />
+
+                          </node>
+
+                        </node>
+
+                        <node index="1" text="" resource-id="" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[474,366][606,377]" drawing-order="1" hint="" display-id="0">
+
+                          <node index="0" text="" resource-id="" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[474,366][606,377]" drawing-order="0" hint="" display-id="0" />
+
+                        </node>
+
+                        <node index="2" text="" resource-id="" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[0,234][1080,366]" drawing-order="2" hint="" display-id="0">
+
+                          <node index="0" text="" resource-id="" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[0,234][799,366]" drawing-order="0" hint="" display-id="0">
+
+                            <node index="0" text="Ev," resource-id="" class="android.widget.TextView" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[33,276][82,324]" drawing-order="0" hint="" display-id="0" />
+
+                            <node index="1" text="Merkez Mah., Örnek Cad., No: 1, Çankırı Merkez, Çankırı, Türkiye" resource-id="" class="android.widget.TextView" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[93,276][700,324]" drawing-order="1" hint="" display-id="0" />
+
+                            <node index="2" text="" resource-id="" class="android.widget.Button" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[0,234][799,366]" drawing-order="2" hint="" display-id="0" />
+
+                          </node>
+
+                          <node index="1" text="" resource-id="" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[799,235][1080,367]" drawing-order="1" hint="" display-id="0">
+
+                            <node index="0" text="" resource-id="" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[832,235][1058,367]" drawing-order="0" hint="" display-id="0">
+
+                              <node index="0" text="TVS" resource-id="" class="android.widget.TextView" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[883,252][932,289]" drawing-order="0" hint="" display-id="0" />
+
+                              <node index="1" text="" resource-id="" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[832,253][983,385]" drawing-order="1" hint="" display-id="0">
+
+                                <node index="0" text="" resource-id="" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[832,253][983,385]" drawing-order="0" hint="" display-id="0">
+
+                                  <node index="0" text="45-60" resource-id="" class="android.widget.TextView" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[832,289][946,349]" drawing-order="0" hint="" display-id="0" />
+
+                                  <node index="1" text="dk" resource-id="" class="android.widget.TextView" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[949,307][983,344]" drawing-order="1" hint="" display-id="0" />
+
+                                </node>
+
+                              </node>
+
+                              <node index="2" text="" resource-id="" class="android.widget.Button" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[832,252][1058,349]" drawing-order="2" hint="" display-id="0" />
+
+                            </node>
+
+                          </node>
+
+                        </node>
+
+                        <node index="3" text="" resource-id="" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[0,1993][1080,2059]" drawing-order="3" hint="" display-id="0">
+
+                          <node index="0" text="" resource-id="" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[0,1993][1080,2059]" drawing-order="0" hint="" display-id="0">
+
+                            <node index="0" text="" resource-id="" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[0,1993][1080,2059]" drawing-order="0" hint="" display-id="0" />
+
+                          </node>
+
+                        </node>
+
+                      </node>
+
+                    </node>
+
+                  </node>
+
+                </node>
+
+              </node>
+
+              <node index="2" text="" resource-id="com.getir:id/serviceOptions" class="android.view.ViewGroup" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[0,2028][1080,2210]" drawing-order="5" hint="" display-id="0">
+
+                <node index="0" text="" resource-id="com.getir:id/gabottomnavigationview_switchButton" class="android.widget.FrameLayout" package="com.getir" content-desc="Getir yemek moduna geç" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[452,2028][628,2204]" drawing-order="1" hint="" display-id="0">
+
+                  <node index="0" text="" resource-id="" class="android.widget.ImageView" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[504,2074][576,2146]" drawing-order="1" hint="" display-id="0" />
+
+                </node>
+
+              </node>
+
+              <node index="3" text="" resource-id="" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[0,2051][1080,2059]" drawing-order="4" hint="" display-id="0" />
+
+              <node index="4" text="" resource-id="com.getir:id/main_gaBottomNavigationView" class="android.view.ViewGroup" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[0,2059][1080,2210]" drawing-order="3" hint="" display-id="0">
+
+                <node index="0" text="" resource-id="com.getir:id/ga_navbutton_first" class="android.widget.FrameLayout" package="com.getir" content-desc="Anasayfa SekmesiSeçili" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="true" visible-to-user="true" bounds="[0,2070][216,2199]" drawing-order="1" hint="" display-id="0">
+
+                  <node index="0" text="" resource-id="com.getir:id/ganavbutton_icon" class="android.widget.ImageView" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="true" visible-to-user="true" bounds="[43,2070][172,2199]" drawing-order="1" hint="" display-id="0" />
+
+                </node>
+
+                <node index="1" text="" resource-id="com.getir:id/ga_navbutton_second" class="android.widget.FrameLayout" package="com.getir" content-desc="Arama Sekmesi" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[216,2070][432,2199]" drawing-order="2" hint="" display-id="0">
+
+                  <node index="0" text="" resource-id="com.getir:id/ganavbutton_icon" class="android.widget.ImageView" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[259,2070][388,2199]" drawing-order="1" hint="" display-id="0" />
+
+                </node>
+
+                <node index="2" text="" resource-id="com.getir:id/gabottomnavigationview_center" class="android.view.View" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[432,2070][648,2199]" drawing-order="6" hint="" display-id="0" />
+
+                <node index="3" text="" resource-id="com.getir:id/ga_navbutton_third" class="android.widget.FrameLayout" package="com.getir" content-desc="Profil Sekmesi" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[648,2070][864,2199]" drawing-order="3" hint="" display-id="0">
+
+                  <node index="0" text="" resource-id="com.getir:id/ganavbutton_icon" class="android.widget.ImageView" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[691,2070][820,2199]" drawing-order="1" hint="" display-id="0" />
+
+                </node>
+
+                <node index="4" text="" resource-id="com.getir:id/ga_navbutton_last" class="android.widget.FrameLayout" package="com.getir" content-desc="Kampanyalar Sekmesi" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[864,2070][1080,2199]" drawing-order="4" hint="" display-id="0">
+
+                  <node index="0" text="" resource-id="com.getir:id/ganavbutton_icon" class="android.widget.ImageView" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[907,2070][1036,2199]" drawing-order="1" hint="" display-id="0" />
+
+                </node>
+
+                <node index="5" text="" resource-id="com.getir:id/gabottomnavigationview_indicator" class="android.widget.ImageView" package="com.getir" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[26,2199][191,2210]" drawing-order="5" hint="" display-id="0" />
+
+              </node>
+
+            </node>
+
+          </node>
+
+        </node>
+
+      </node>
+
+    </node>
+
+  </node>
+
+  <node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[0,0][1080,80]" drawing-order="0" hint="" display-id="0">
+
+    <node index="0" text="" resource-id="com.android.systemui:id/status_bar_container" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[0,0][1080,80]" drawing-order="1" hint="" display-id="0">
+
+      <node index="0" text="" resource-id="com.android.systemui:id/status_bar" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[0,0][1080,80]" drawing-order="1" hint="" display-id="0">
+
+        <node index="0" text="" resource-id="com.android.systemui:id/status_bar_contents" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[44,0][1036,80]" drawing-order="3" hint="" display-id="0">
+
+          <node index="0" text="" resource-id="com.android.systemui:id/phone_status_bar_left_container" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[47,19][466,80]" drawing-order="1" hint="" display-id="0">
+
+            <node index="0" text="0:08" resource-id="com.android.systemui:id/clock" class="android.widget.TextView" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[47,19][113,80]" drawing-order="4" hint="" display-id="0" />
+
+            <node index="2" text="" resource-id="com.android.systemui:id/drip_left_status_icon_area" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[113,19][223,80]" drawing-order="7" hint="" display-id="0">
+
+              <node index="0" text="" resource-id="com.android.systemui:id/drip_left_statusIcons" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[113,19][223,80]" drawing-order="1" hint="" display-id="0">
+
+                <node index="0" text="" resource-id="" class="android.widget.ImageView" package="com.android.systemui" content-desc="Rahatsız etme" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[113,21][163,77]" drawing-order="1" hint="" display-id="0" />
+
+                <node index="1" text="" resource-id="" class="android.widget.ImageView" package="com.android.systemui" content-desc="Telefon zili titreşim." checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[163,21][223,77]" drawing-order="2" hint="" display-id="0" />
+
+              </node>
+
+            </node>
+
+            <node index="3" text="" resource-id="com.android.systemui:id/drip_notification_icon_area" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[223,19][466,80]" drawing-order="8" hint="" display-id="0">
+
+              <node index="0" text="" resource-id="com.android.systemui:id/notification_icon_area_inner" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[223,19][466,80]" drawing-order="1" hint="" display-id="0">
+
+                <node index="0" text="" resource-id="com.android.systemui:id/notificationIcons" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[223,19][466,80]" drawing-order="1" hint="" display-id="0">
+
+                  <node index="0" text="" resource-id="" class="android.widget.ImageView" package="com.android.systemui" content-desc="Android Sistemi bildirimi: USB hata ayıklaması açık" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[223,31][273,67]" drawing-order="1" hint="" display-id="0" />
+
+                  <node index="1" text="" resource-id="" class="android.widget.ImageView" package="com.android.systemui" content-desc="Uygulama kasası bildirimi: " checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[273,31][323,67]" drawing-order="2" hint="" display-id="0" />
+
+                  <node index="2" text="" resource-id="" class="android.widget.ImageView" package="com.android.systemui" content-desc="Termux bildirimi: 1 session" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[323,31][373,67]" drawing-order="3" hint="" display-id="0" />
+
+                  <node index="3" text="" resource-id="" class="android.widget.ImageView" package="com.android.systemui" content-desc="Temizleyici bildirimi: Termux yüklendikten sonra 35,11MB boşalt" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[373,31][423,67]" drawing-order="4" hint="" display-id="0" />
+
+                  <node index="4" text="" resource-id="" class="android.widget.ImageView" package="com.android.systemui" content-desc="Temizleyici bildirimi: Kaldırılan uygulamalar artık ögeler bırakıyor" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[387,31][437,67]" drawing-order="5" hint="" display-id="0" />
+
+                  <node index="5" text="" resource-id="" class="android.widget.ImageView" package="com.android.systemui" content-desc="TosbiSim Ana Cihaz bildirimi: Çalışıyor. Kurulum ve durum için dokunun." checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[401,31][451,67]" drawing-order="6" hint="" display-id="0" />
+
+                  <node index="6" text="" resource-id="" class="android.widget.ImageView" package="com.android.systemui" content-desc="Xiaomi hizmet çerçevesi bildirimi: ÖNEMLİ: Şartlar ve koşullarımızın kapsamını düzenledik" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[443,31][466,67]" drawing-order="11" hint="" display-id="0" />
+
+                  <node index="7" text="" resource-id="" class="android.widget.ImageView" package="com.android.systemui" content-desc="Cihazı bul bildirimi: Cihazı bul özelliğini aç" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[443,31][466,67]" drawing-order="10" hint="" display-id="0" />
+
+                  <node index="8" text="" resource-id="" class="android.widget.ImageView" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[443,31][466,67]" drawing-order="7" hint="" display-id="0" />
+
+                  <node index="9" text="" resource-id="" class="android.widget.ImageView" package="com.android.systemui" content-desc="Güvenlik Çekirdek Bileşeni bildirimi: Çift uygulamaları deneyin:Çift uygulamalar, aralarında geçiş yapmadan aynı anda iki hesabı kullanmanızı sağlar" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[443,31][466,67]" drawing-order="9" hint="" display-id="0" />
+
+                  <node index="10" text="" resource-id="" class="android.widget.ImageView" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[443,31][466,67]" drawing-order="8" hint="" display-id="0" />
+
+                  <node index="11" text="" resource-id="" class="android.widget.ImageView" package="com.android.systemui" content-desc="Android Sistemi bildirimi: USB bağlantısı açık" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[443,31][466,67]" drawing-order="12" hint="" display-id="0" />
+
+                </node>
+
+              </node>
+
+            </node>
+
+          </node>
+
+          <node index="1" text="" resource-id="com.android.systemui:id/cutout_space_view" class="android.view.View" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[466,10][614,80]" drawing-order="2" hint="" display-id="0" />
+
+          <node index="2" text="" resource-id="com.android.systemui:id/system_icon_area" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[614,19][1033,80]" drawing-order="4" hint="" display-id="0">
+
+            <node index="0" text="" resource-id="com.android.systemui:id/system_icons" class="android.view.ViewGroup" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[724,19][1033,80]" drawing-order="1" hint="" display-id="0">
+
+              <node index="0" text="" resource-id="com.android.systemui:id/statusIcons" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[724,19][930,80]" drawing-order="2" hint="" display-id="0">
+
+                <node index="0" text="" resource-id="" class="android.widget.ImageView" package="com.android.systemui" content-desc="Bluetooth açık." checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[724,21][764,77]" drawing-order="14" hint="" display-id="0" />
+
+                <node index="1" text="" resource-id="com.android.systemui:id/mobile_combo" class="android.widget.LinearLayout" package="com.android.systemui" content-desc=" Telefon sinyali yok." checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[764,21][812,77]" drawing-order="20" hint="" display-id="0">
+
+                  <node index="0" text="" resource-id="com.android.systemui:id/mobile_content" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[764,21][812,77]" drawing-order="1" hint="" display-id="0">
+
+                    <node index="0" text="" resource-id="com.android.systemui:id/mobile_vowifi" class="android.widget.ImageView" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[764,21][812,77]" drawing-order="2" hint="" display-id="0" />
+
+                  </node>
+
+                </node>
+
+                <node index="2" text="" resource-id="" class="android.widget.ImageView" package="com.android.systemui" content-desc="Uçak modu." checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[812,21][870,77]" drawing-order="22" hint="" display-id="0" />
+
+                <node index="3" text="" resource-id="com.android.systemui:id/wifi_combo" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="Wi-Fi sinyali tam." checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[870,21][930,77]" drawing-order="25" hint="" display-id="0">
+
+                  <node index="0" text="" resource-id="com.android.systemui:id/wifi_group" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[870,21][930,77]" drawing-order="1" hint="" display-id="0">
+
+                    <node index="0" text="" resource-id="com.android.systemui:id/wifi_signal" class="android.widget.ImageView" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[870,21][930,77]" drawing-order="1" hint="" display-id="0" />
+
+                    <node index="1" text="" resource-id="com.android.systemui:id/wifi_activity" class="android.widget.ImageView" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[901,21][930,77]" drawing-order="2" hint="" display-id="0" />
+
+                  </node>
+
+                </node>
+
+              </node>
+
+              <node index="1" text="" resource-id="com.android.systemui:id/battery" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[930,19][1033,80]" drawing-order="1" hint="" display-id="0">
+
+                <node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[930,21][1014,77]" drawing-order="1" hint="" display-id="0">
+
+                  <node index="0" text="" resource-id="com.android.systemui:id/battery_image" class="android.widget.ImageView" package="com.android.systemui" content-desc="Pil şarj oluyor, yüzde 59." checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[930,21][1014,77]" drawing-order="1" hint="" display-id="0" />
+
+                  <node index="1" text="59" resource-id="com.android.systemui:id/battery_digit" class="android.widget.TextView" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[956,21][982,77]" drawing-order="3" hint="" display-id="0" />
+
+                </node>
+
+                <node index="1" text="" resource-id="" class="android.widget.ImageView" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" editable="false" selected="false" visible-to-user="true" bounds="[1014,19][1033,80]" drawing-order="2" hint="" display-id="0" />
+
+              </node>
+
+            </node>
+
+          </node>
+
+        </node>
+
+      </node>
+
+    </node>
+
+  </node>
+
+</hierarchy>

@@ -16,6 +16,11 @@ on:
         required: false
         type: boolean
         default: false
+      getir_only:
+        description: 'Yalnızca Android Getir/GetirBüyük telefonunu hızlıca tara (önbelleği yoksay)'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -30,7 +35,7 @@ env:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 35
     env:
       TAILSCALE_ENABLED: ${{ secrets.TS_OAUTH_CLIENT_ID != '' && secrets.TS_OAUTH_SECRET != '' }}
     steps:
@@ -51,11 +56,11 @@ jobs:
       - name: Python bağımlılıkları ve Chromium kur
         run: |
           pip install -r requirements.txt
-          if [ "${{ inputs.a101_only }}" != "true" ]; then
+          if [ "${{ inputs.a101_only }}" != "true" ] && [ "${{ inputs.getir_only }}" != "true" ]; then
             playwright install --with-deps chromium
           fi
 
-      - name: Tailscale özel ağına bağlan (A101 telefonu için)
+      - name: Tailscale özel ağına bağlan (A101 & Getir telefonu için)
         if: env.TAILSCALE_ENABLED == 'true'
         uses: tailscale/github-action@v3
         with:
@@ -71,6 +76,8 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           A101_REMOTE_URL: ${{ secrets.A101_REMOTE_URL }}
           A101_REMOTE_TOKEN: ${{ secrets.A101_REMOTE_TOKEN }}
+          GETIR_REMOTE_URL: ${{ secrets.GETIR_REMOTE_URL }}
+          GETIR_REMOTE_TOKEN: ${{ secrets.GETIR_REMOTE_TOKEN }}
           PUBLIC_APP_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: |
           FLAGS="--notify"
@@ -79,6 +86,9 @@ jobs:
           fi
           if [ "${{ inputs.a101_only }}" = "true" ]; then
             FLAGS="$FLAGS --a101-only"
+          fi
+          if [ "${{ inputs.getir_only }}" = "true" ]; then
+            FLAGS="$FLAGS --getir-only"
           fi
           python -m market_takip.run $FLAGS
 

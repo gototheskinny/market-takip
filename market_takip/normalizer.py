@@ -127,6 +127,41 @@ def parse_weight(text: str | None) -> tuple[Optional[float], str]:
             return round(total, 2), "ml"
         return round(total, 2), "g"
 
+    # 1d. Weight followed by separator + pack/adet count: e.g. "400 G - 4 Adet", "34 G (3 Adet)", "160 Gr 2 Paket"
+    m_mul4 = re.search(
+        r"(\d+(?:[.,]\d+)?)\s*(kg|gr|g|ml|lt|l)\b\s*[-–/(,\s]+\s*(\d+)\s*(?:adet|paket)\b",
+        s,
+    )
+    if m_mul4:
+        each = float(m_mul4.group(1).replace(",", "."))
+        unit = m_mul4.group(2)
+        count = int(m_mul4.group(3))
+        if count >= 2:
+            total = count * each
+            if unit == "kg":
+                return round(total * 1000, 2), "g"
+            if unit in ("lt", "l"):
+                return round(total * 1000, 2), "ml"
+            if unit == "ml":
+                return round(total, 2), "ml"
+            return round(total, 2), "g"
+
+    # 1e. Leading pack count: e.g. "4 Adet La Bottega Della Torta ... 400 G"
+    m_lead = re.match(r"^\s*(\d+)\s*adet\b.*?(\d+(?:[.,]\d+)?)\s*(kg|gr|g|ml|lt|l)\b", s)
+    if m_lead:
+        count = int(m_lead.group(1))
+        each = float(m_lead.group(2).replace(",", "."))
+        unit = m_lead.group(3)
+        if count >= 2 and (unit in ("kg", "lt", "l") or each >= 30):
+            total = count * each
+            if unit == "kg":
+                return round(total * 1000, 2), "g"
+            if unit in ("lt", "l"):
+                return round(total * 1000, 2), "ml"
+            if unit == "ml":
+                return round(total, 2), "ml"
+            return round(total, 2), "g"
+
     # 2. Multipack with total stated: "4'lü Paket 144 G", "8'li 184 g", "4'lü 20 G" (per-bar if <= 35 g)
     m_pack = re.search(r"(\d+)\s*['’]?(?:lü|lu|li|lı)\b.*?(\d+(?:[.,]\d+)?)\s*(kg|gr|g|ml|lt|l)\b", s)
     if m_pack:
@@ -189,6 +224,46 @@ def parse_condition(condition_text: str | None, checkout_price: float) -> tuple[
         pct = int(m_second_pct.group(1))
         eff = checkout_price * (1.0 - pct / 200.0)
         return ConditionType.MULTI_BUY, _round2(eff), 2
+
+    # "2 al 20% az ode" / "2 al %20 az ode"
+    m_al_pct = re.search(r"(\d+)\s*al\s*(?:%\s*(\d+)|(\d+)\s*%)\s*(?:az\s*ode|indirim)", s)
+    if m_al_pct:
+        buy_n = int(m_al_pct.group(1))
+        pct = int(m_al_pct.group(2) or m_al_pct.group(3))
+        if buy_n >= 2 and 0 < pct < 100:
+            eff = checkout_price * (1.0 - pct / 100.0)
+            return ConditionType.MULTI_BUY, _round2(eff), buy_n
+
+    # Bundle total: e.g. "6'li 120 TL" / "6 adet 120 TL" / "x6 120 TL"
+    m_bundle = re.search(r"(?:(\d+)\s*(?:'?l[iu]|adet)|x\s*(\d+))\s*(\d+(?:[.,]\d+)?)\s*tl", s)
+    if m_bundle:
+        qty = int(m_bundle.group(1) or m_bundle.group(2))
+        tot_str = m_bundle.group(3).replace(",", ".")
+        try:
+            tot_val = float(tot_str)
+        except ValueError:
+            tot_val = 0.0
+        if qty >= 2 and tot_val > 0:
+            return ConditionType.MULTI_BUY, _round2(tot_val / qty), qty
+
+    # "Sepette %75" (discount applied directly in cart without basket threshold)
+    m_sepette_pct = re.search(r"sepette\s*(?:%\s*(\d+)|(\d+)\s*%)", s)
+    if m_sepette_pct:
+        pct = int(m_sepette_pct.group(1) or m_sepette_pct.group(2))
+        if 0 < pct < 100:
+            eff = checkout_price * (1.0 - pct / 100.0)
+            return ConditionType.CASH_SINGLE, _round2(eff), 1
+
+    # "Sepette 74,99 TL" (promo badge price applied without basket threshold)
+    m_sepette_tl = re.search(r"sepette\s*(\d+(?:[.,]\d+)?)\s*tl", s)
+    if m_sepette_tl:
+        val_str = m_sepette_tl.group(1).replace(",", ".")
+        try:
+            val = float(val_str)
+        except ValueError:
+            val = 0.0
+        if val > 0:
+            return ConditionType.CASH_SINGLE, _round2(val), 1
 
     # 3. Basket threshold deals: "10 TL ve Uzeri", "50 TL Sepette", "Kasa Arkasi"
     if any(k in s for k in ("tl uzeri", "tl ve uzeri", "sepette", "kasa arkasi", "sepet sarti")):
@@ -293,6 +368,121 @@ def build_normalized_key(brand: str, product_name: str, gram_or_ml: Optional[flo
             dedup.append(t)
     w_tag = f"{int(round(gram_or_ml))}" if gram_or_ml else "unk"
     return f"{'_'.join(dedup[:6])}__{w_tag}"
+
+
+_PUBLIC_ADDR_FORBIDDEN_RE = re.compile(
+    r"\b(?:"
+    r"bulvar\w*|blv\.?|cadde\w*|cad\.?|sokak\w*|sokag\w*|sok\.?|sk\.?|"
+    r"mahalle\w*|mah\.?|mh\.?|apt\.?|apartman\w*|site\w*|blok\w*|bina\w*|"
+    r"kat|daire\w*|kapi\w*|no|ataturk|kume|yolu|pasaj\w*|han"
+    r")\b",
+    flags=re.IGNORECASE,
+)
+_PUBLIC_ADDR_LABELS = {
+    "ev",
+    "is",
+    "isyeri",
+    "ofis",
+    "okul",
+    "adres",
+    "turkiye",
+    "turkey",
+    "tr",
+    "kendi",
+    "diger",
+}
+_PUBLIC_ADDR_COUNTRY = {"turkiye", "turkey", "tr"}
+_PUBLIC_ADDR_LEAD_LABEL_RE = re.compile(
+    r"^(?:ev|is|isyeri|ofis|okul|adres)\s*[:\-]\s*",
+    flags=re.IGNORECASE,
+)
+
+
+def _has_forbidden_address_token(text: str) -> bool:
+    folded = ascii_fold(text)
+    if re.search(r"\bno\s*:", folded) or re.search(r"\d+\s*/\s*\d+", folded):
+        return True
+    if _PUBLIC_ADDR_FORBIDDEN_RE.search(folded):
+        return True
+    return False
+
+
+def _is_personal_or_street_segment(seg: str) -> bool:
+    folded = ascii_fold(seg).strip(" .:-")
+    if not folded:
+        return True
+    if folded in _PUBLIC_ADDR_LABELS:
+        return True
+    if re.search(r"\d", folded):
+        return True
+    if _has_forbidden_address_token(seg):
+        return True
+    return False
+
+
+def sanitize_public_address(raw_address: str, fallback: str = "Çankırı Merkez") -> str:
+    """Strip personal street/building/floor/apartment info, keeping only public district/city."""
+    if raw_address is None:
+        return ""
+    cleaned = re.sub(r"\s+", " ", str(raw_address)).strip()
+    if not cleaned:
+        return ""
+
+    cleaned = _PUBLIC_ADDR_LEAD_LABEL_RE.sub("", cleaned).strip(" ,;-")
+    if not cleaned:
+        return fallback
+
+    raw_parts = [p.strip(" ,;-") for p in re.split(r"[,;\n|]+", cleaned) if p.strip(" ,;-")]
+    if not raw_parts:
+        return fallback
+
+    # Drop trailing country segments (including e.g. "Türkiye  No: 12/4").
+    parts = list(raw_parts)
+    while parts:
+        pf = ascii_fold(parts[-1])
+        pf_stripped = re.sub(r"\bno\s*:.*$", "", pf).strip(" ,;:-")
+        if pf in _PUBLIC_ADDR_COUNTRY or pf_stripped in _PUBLIC_ADDR_COUNTRY:
+            parts.pop()
+        else:
+            break
+
+    if not parts:
+        return fallback
+
+    # Only keep segments AFTER the last personal/label/street/building segment
+    # so leading neighborhood names (e.g. "Ev, Örnek Mah., Örnek Bulvarı, ...") are dropped too.
+    last_personal_idx = -1
+    for idx, seg in enumerate(parts):
+        if _is_personal_or_street_segment(seg):
+            last_personal_idx = idx
+
+    tail = [
+        seg
+        for seg in parts[last_personal_idx + 1 :]
+        if seg and ascii_fold(seg).strip(" .:-") not in _PUBLIC_ADDR_LABELS
+    ]
+
+    # Prefer canonical "Çankırı Merkez" if present cleanly anywhere in tail.
+    for seg in tail:
+        if ascii_fold(seg).strip(" .:-") == "cankiri merkez":
+            return "Çankırı Merkez"
+
+    folded_tail = [ascii_fold(seg).strip(" .:-") for seg in tail]
+    if len(folded_tail) >= 2 and folded_tail[-2:] == ["merkez", "cankiri"]:
+        return "Çankırı Merkez"
+
+    if len(tail) >= 2:
+        candidate = f"{tail[-2]}, {tail[-1]}"
+    elif len(tail) == 1:
+        candidate = tail[0]
+    else:
+        return fallback
+
+    if not candidate or _has_forbidden_address_token(candidate) or re.search(r"\d", candidate):
+        return fallback
+    if ascii_fold(candidate).strip(" .:-") in _PUBLIC_ADDR_LABELS:
+        return fallback
+    return candidate
 
 
 def finalize_offer(

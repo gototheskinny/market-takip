@@ -1,0 +1,36 @@
+{
+  "package": "com.a101kapida.android",
+  "home_search_texts": [
+    "A101 İçerisinde Ara"
+  ],
+  "search_edit_class": "android.widget.EditText",
+  "search_clear_descs": [
+    "Temizle"
+  ],
+  "barcode_desc": "Barkod tara",
+  "search_results_markers": [
+    "sonuç listelendi",
+    "Sonuç bulunamadı",
+    "Kapıda"
+  ],
+  "card_container": {
+    "scrollable_attr": "true",
+    "card_clickable": "true"
+  },
+  "popup_dismiss_texts": [
+    "Kullanmaya devam et",
+    "Kapat",
+    "Şimdi Değil",
+    "İzin Ver",
+    "Uygulamayı kullanırken",
+    "Tamam",
+    "Atla",
+    "Daha Sonra",
+    "Vazgeç"
+  ],
+  "popup_dismiss_descs": [
+    "Kapat",
+    "Close",
+    "Dismiss"
+  ]
+}

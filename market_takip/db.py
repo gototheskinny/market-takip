@@ -4,9 +4,9 @@ import json
 import sqlite3
 from datetime import date, datetime, timedelta
 from pathlib import Path
-from typing import Optional
+from typing import Any, Optional
 
-from .models import ConditionType, MarketRunResult, Offer, OfferStatus
+from .models import ConditionType, GetirCampaign, MarketRunResult, Offer, OfferStatus
 
 
 class MarketDB:
@@ -107,15 +107,103 @@ class MarketDB:
                 price REAL NOT NULL,
                 notified_at TEXT NOT NULL
             );
+
+            CREATE TABLE IF NOT EXISTS getir_campaigns (
+                service TEXT NOT NULL DEFAULT 'getir',
+                title TEXT NOT NULL,
+                kind TEXT NOT NULL,
+                free_delivery INTEGER NOT NULL DEFAULT 0,
+                min_basket REAL,
+                discount_tl REAL,
+                discount_pct INTEGER,
+                condition TEXT NOT NULL DEFAULT '',
+                valid_text TEXT NOT NULL DEFAULT '',
+                raw_text TEXT NOT NULL DEFAULT '',
+                address TEXT NOT NULL DEFAULT '',
+                delivery_eta TEXT NOT NULL DEFAULT '',
+                source TEXT NOT NULL DEFAULT '',
+                updated_at TEXT NOT NULL,
+                PRIMARY KEY (service, title)
+            );
+
+            CREATE TABLE IF NOT EXISTS app_run_stats (
+                app_key TEXT PRIMARY KEY,
+                payload_json TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            );
             """
         )
+        self._migrate_getir_campaigns()
         self.conn.commit()
 
+    def _migrate_getir_campaigns(self) -> None:
+        cols = self.conn.execute("PRAGMA table_info(getir_campaigns)").fetchall()
+        if not cols:
+            return
+        col_names = {r["name"] for r in cols}
+        if "service" not in col_names:
+            self.conn.execute(
+                "ALTER TABLE getir_campaigns ADD COLUMN service TEXT NOT NULL DEFAULT 'getir'"
+            )
+            cols = self.conn.execute("PRAGMA table_info(getir_campaigns)").fetchall()
+        pk_cols = [r["name"] for r in sorted(cols, key=lambda r: r["pk"]) if r["pk"] > 0]
+        if pk_cols != ["service", "title"]:
+            self.conn.executescript(
+                """
+                CREATE TABLE getir_campaigns_new (
+                    service TEXT NOT NULL DEFAULT 'getir',
+                    title TEXT NOT NULL,
+                    kind TEXT NOT NULL,
+                    free_delivery INTEGER NOT NULL DEFAULT 0,
+                    min_basket REAL,
+                    discount_tl REAL,
+                    discount_pct INTEGER,
+                    condition TEXT NOT NULL DEFAULT '',
+                    valid_text TEXT NOT NULL DEFAULT '',
+                    raw_text TEXT NOT NULL DEFAULT '',
+                    address TEXT NOT NULL DEFAULT '',
+                    delivery_eta TEXT NOT NULL DEFAULT '',
+                    source TEXT NOT NULL DEFAULT '',
+                    updated_at TEXT NOT NULL,
+                    PRIMARY KEY (service, title)
+                );
+                INSERT OR REPLACE INTO getir_campaigns_new (
+                    service, title, kind, free_delivery, min_basket, discount_tl, discount_pct,
+                    condition, valid_text, raw_text, address, delivery_eta, source, updated_at
+                )
+                SELECT
+                    COALESCE(NULLIF(service, ''), 'getir'), title, kind, free_delivery, min_basket,
+                    discount_tl, discount_pct, condition, valid_text, raw_text, address,
+                    delivery_eta, source, updated_at
+                FROM getir_campaigns;
+                DROP TABLE getir_campaigns;
+                ALTER TABLE getir_campaigns_new RENAME TO getir_campaigns;
+                """
+            )
+
     def clear_stale_offers(self, today: date) -> None:
-        """Delete expired offers whose valid_to < today."""
+        """Delete expired offers, past-dated UPCOMING offers, and duplicate ACTIVE rows shadowed by ENDING_TODAY."""
+        today_s = today.isoformat()
         self.conn.execute(
             "DELETE FROM offers WHERE valid_to IS NOT NULL AND valid_to < ?",
-            (today.isoformat(),),
+            (today_s,),
+        )
+        self.conn.execute(
+            "DELETE FROM offers WHERE status = 'UPCOMING' AND valid_from IS NOT NULL AND valid_from <= ?",
+            (today_s,),
+        )
+        self.conn.execute(
+            """
+            DELETE FROM offers
+            WHERE status = 'ACTIVE'
+              AND EXISTS (
+                  SELECT 1 FROM offers e
+                  WHERE e.market = offers.market
+                    AND e.normalized_key = offers.normalized_key
+                    AND e.condition_type = offers.condition_type
+                    AND e.status = 'ENDING_TODAY'
+              )
+            """
         )
         self.conn.commit()
 
@@ -455,6 +543,117 @@ class MarketDB:
                 )
             )
         return out
+
+    def save_getir_campaigns(self, campaigns: list[GetirCampaign], service: Optional[str] = None) -> None:
+        now_iso = datetime.now().isoformat(timespec="seconds")
+        cur = self.conn.cursor()
+        if service:
+            cur.execute("DELETE FROM getir_campaigns WHERE service = ?", (service,))
+        elif campaigns:
+            services_in_batch = {c.service or "getir" for c in campaigns}
+            for svc in services_in_batch:
+                cur.execute("DELETE FROM getir_campaigns WHERE service = ?", (svc,))
+        else:
+            cur.execute("DELETE FROM getir_campaigns")
+        for c in campaigns:
+            svc_val = service or c.service or "getir"
+            cur.execute(
+                """
+                INSERT INTO getir_campaigns (
+                    service, title, kind, free_delivery, min_basket, discount_tl, discount_pct,
+                    condition, valid_text, raw_text, address, delivery_eta, source, updated_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(service, title) DO UPDATE SET
+                    kind=excluded.kind,
+                    free_delivery=excluded.free_delivery,
+                    min_basket=excluded.min_basket,
+                    discount_tl=excluded.discount_tl,
+                    discount_pct=excluded.discount_pct,
+                    condition=excluded.condition,
+                    valid_text=excluded.valid_text,
+                    raw_text=excluded.raw_text,
+                    address=excluded.address,
+                    delivery_eta=excluded.delivery_eta,
+                    source=excluded.source,
+                    updated_at=excluded.updated_at
+                """,
+                (
+                    svc_val,
+                    c.title,
+                    c.kind,
+                    1 if c.free_delivery else 0,
+                    c.min_basket,
+                    c.discount_tl,
+                    c.discount_pct,
+                    c.condition,
+                    c.valid_text,
+                    c.raw_text,
+                    c.address,
+                    c.delivery_eta,
+                    c.source,
+                    now_iso,
+                ),
+            )
+        self.conn.commit()
+
+    def load_getir_campaigns(self, max_age_hours: int = 24, service: Optional[str] = None) -> list[GetirCampaign]:
+        cutoff = (datetime.now() - timedelta(hours=max_age_hours)).isoformat(timespec="seconds")
+        if service:
+            rows = self.conn.execute(
+                "SELECT * FROM getir_campaigns WHERE updated_at >= ? AND service = ?",
+                (cutoff, service),
+            ).fetchall()
+        else:
+            rows = self.conn.execute(
+                "SELECT * FROM getir_campaigns WHERE updated_at >= ?",
+                (cutoff,),
+            ).fetchall()
+        return [
+            GetirCampaign(
+                title=r["title"],
+                kind=r["kind"],
+                free_delivery=bool(r["free_delivery"]),
+                min_basket=r["min_basket"],
+                discount_tl=r["discount_tl"],
+                discount_pct=r["discount_pct"],
+                condition=r["condition"] or "",
+                valid_text=r["valid_text"] or "",
+                raw_text=r["raw_text"] or "",
+                address=r["address"] or "",
+                delivery_eta=r["delivery_eta"] or "",
+                source=r["source"] or "",
+                service=r["service"] or "getir",
+            )
+            for r in rows
+        ]
+
+    def save_app_stats(self, app_key: str, stats: dict[str, Any]) -> None:
+        now_iso = datetime.now().isoformat(timespec="seconds")
+        self.conn.execute(
+            """
+            INSERT INTO app_run_stats (app_key, payload_json, updated_at)
+            VALUES (?, ?, ?)
+            ON CONFLICT(app_key) DO UPDATE SET
+                payload_json=excluded.payload_json,
+                updated_at=excluded.updated_at
+            """,
+            (app_key, json.dumps(stats, ensure_ascii=False), now_iso),
+        )
+        self.conn.commit()
+
+    def load_app_stats(self, app_key: str, max_age_hours: int = 36) -> dict[str, Any] | None:
+        cutoff = (datetime.now() - timedelta(hours=max_age_hours)).isoformat(timespec="seconds")
+        row = self.conn.execute(
+            "SELECT payload_json FROM app_run_stats WHERE app_key = ? AND updated_at >= ?",
+            (app_key, cutoff),
+        ).fetchone()
+        if not row:
+            return None
+        try:
+            data = json.loads(row["payload_json"])
+            return data if isinstance(data, dict) else None
+        except (TypeError, ValueError):
+            return None
 
     def close(self) -> None:
         self.conn.close()

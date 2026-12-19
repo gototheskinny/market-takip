@@ -4,7 +4,8 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from .models import EvaluatedOffer, MarketRunResult, OfferStatus
+from .models import EvaluatedOffer, GetirCampaign, MarketRunResult, OfferStatus
+from .normalizer import sanitize_public_address
 
 
 def _fmt_price(e: EvaluatedOffer) -> str:
@@ -52,6 +53,8 @@ def generate_markdown_report(
     cfg: dict[str, Any],
     output_path: Path,
     extra_filtered: dict[str, int] | None = None,
+    getir_campaigns: list[GetirCampaign] | None = None,
+    getir_app_stats: dict[str, Any] | None = None,
 ) -> str:
     now_str = datetime.now().strftime("%d.%m.%Y %H:%M")
     city = cfg.get("location", {}).get("city", "Çankırı")
@@ -160,6 +163,41 @@ def generate_markdown_report(
         lines.append("Zayıf/tuzak ürün yok.")
 
     # Summary & Vision
+    svc_stats_map = (getir_app_stats or {}).get("services") or {}
+    if getir_campaigns or svc_stats_map:
+        lines.extend(["", "## Getir & GetirBüyük Aktif Sepet & Teslimat Kampanyaları"])
+        ordered_services = [("getir", "Getir"), ("getirbuyuk", "GetirBüyük")]
+        for svc_key, svc_label in ordered_services:
+            s_camps = [c for c in (getir_campaigns or []) if (getattr(c, "service", "getir") or "getir") == svc_key]
+            s_stat = svc_stats_map.get(svc_key) or {}
+            if not s_camps and not s_stat:
+                continue
+            lines.append(f"\n### {svc_label}")
+            if s_stat.get("status") == "UNAVAILABLE":
+                lines.append(f"- **Durum:** Bölgede kullanılamıyor ({s_stat.get('unavailable_reason') or s_stat.get('note') or '-'})")
+                continue
+            addr = sanitize_public_address(
+                str(s_stat.get("address") or ((getir_app_stats or {}).get("address") if svc_key == "getir" else "")),
+                fallback=f"{city} {district}",
+            )
+            eta = s_stat.get("delivery_eta") or ((getir_app_stats or {}).get("delivery_eta") if svc_key == "getir" else "")
+            if addr:
+                lines.append(f"- **Konum:** {addr} ({eta or '-'})")
+            for c in s_camps:
+                meta: list[str] = []
+                if c.min_basket:
+                    meta.append(f"Min. sepet: {c.min_basket:.0f} TL")
+                if c.discount_tl:
+                    meta.append(f"İndirim: {c.discount_tl:.0f} TL")
+                if c.discount_pct:
+                    meta.append(f"İndirim: %{c.discount_pct}")
+                if c.free_delivery:
+                    meta.append("Getirme ücreti yok")
+                if c.condition:
+                    meta.append(c.condition)
+                suffix = f" ({' · '.join(meta)})" if meta else ""
+                lines.append(f"- **{c.title}**{suffix}")
+
     lines.extend([
         "",
         "## 8. Filtre ve Vision (Afiş Okuma) Özeti",

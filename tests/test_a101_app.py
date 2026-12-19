@@ -307,6 +307,26 @@ class TestA101AppConnector(unittest.TestCase):
             self.assertEqual(web_data["a101_app"]["queries_done"], 1)
             self.assertEqual(web_data["a101_app"]["offers_found"], 1)
 
+    def test_missing_demo_path_and_empty_remote_graceful(self) -> None:
+        ci_cfg = dict(self.cfg)
+        ci_cfg["_project_root"] = "/nonexistent/project/root"
+        ci_cfg["a101_app"] = dict(
+            self.cfg.get("a101_app", {}),
+            demo_path="../nonexistent-a101-demo",
+            serial="",
+            remote_url="",
+            remote_token="",
+        )
+        with patch.dict(os.environ, {"A101_REMOTE_URL": "", "A101_DEMO_PATH": "", "A101_ADB_SERIAL": ""}):
+            offers, checked = search_a101_app_for_queries(
+                ["snickers"],
+                self.snack_filter,
+                ci_cfg,
+                today=self.today,
+            )
+        self.assertEqual(offers, [])
+        self.assertEqual(checked, [])
+
 
 if __name__ == "__main__":
     unittest.main()

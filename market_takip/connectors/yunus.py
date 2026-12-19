@@ -115,7 +115,18 @@ def build_yunus_query(brand: str, product_name: str) -> str:
         return ""
     if tokens[0] in DISTINCTIVE_SINGLE_BRANDS:
         return tokens[0]
-    limit = 3 if (tokens[0] in ("by", "la", "el", "de") and len(tokens) >= 3) else 2
+    two_word_brands = {
+        ("kahve", "dunyasi"),
+        ("tarim", "kredi"),
+        ("master", "potato"),
+        ("cizmeci", "time"),
+    }
+    if (tokens[0] in ("by", "la", "el", "de") and len(tokens) >= 3) or (
+        len(tokens) >= 3 and (tokens[0], tokens[1]) in two_word_brands
+    ):
+        limit = 3
+    else:
+        limit = 2
     q = " ".join(tokens[:limit])
     return q if len(q) >= 3 else ""
 

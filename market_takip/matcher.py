@@ -8,6 +8,9 @@ from .db import MarketDB
 from .models import ConditionType, EvaluatedOffer, Offer, OfferStatus
 from .normalizer import ascii_fold
 
+AGGREGATOR_MARKETS: frozenset[str] = frozenset({"Akakçe (Web)"})
+AGGREGATOR_OUTLIER_RATIO = 0.70
+
 NOISE_TOKENS = {
     "cikolata",
     "cikolatali",
@@ -52,13 +55,11 @@ DISTINCTIVE_LINE_TOKENS = {
     "toffifee",
     "raffaello",
     "nutella",
-    "tadelle",
     "mars",
     "bounty",
     "canga",
     "luppo",
     "bonte",
-    "cipso",
     "patos",
     "patito",
     "cerezos",
@@ -69,6 +70,232 @@ DISTINCTIVE_LINE_TOKENS = {
     "funchos",
     "schogetten",
 }
+
+# Tokens that represent only a brand name or generic flavor/size adjective (cannot alone prove same SKU)
+BRAND_AND_FLAVOR_TOKENS = {
+    "eti",
+    "kahve",
+    "dunyasi",
+    "tarim",
+    "kredi",
+    "koop",
+    "master",
+    "potato",
+    "cizmeci",
+    "time",
+    "by",
+    "izzet",
+    "ferrero",
+    "haribo",
+    "werther",
+    "werthers",
+    "kent",
+    "doritos",
+    "lay",
+    "lays",
+    "ruffles",
+    "magnum",
+    "algida",
+    "solen",
+    "ozmo",
+    "kinder",
+    "chocolitaly",
+    "zayka",
+    "mey",
+    "store",
+    "sarelle",
+    "7days",
+    "days",
+    "milka",
+    "bebeto",
+    "lorenz",
+    "patiswiss",
+    "maitre",
+    "truffout",
+    "polo",
+    "tadelle",
+    "cipso",
+    "adios",
+    "aypop",
+    "patito",
+    "sayley",
+    "serel",
+    "osmanoglu",
+    "damak",
+    "tadi",
+    "artmac",
+    "storck",
+    "witor",
+    "witors",
+    "ulker",
+    "torku",
+    "nestle",
+    "zuber",
+    "portakalli",
+    "kakaolu",
+    "visneli",
+    "cilekli",
+    "muzlu",
+    "limonlu",
+    "karamelli",
+    "vanilyali",
+    "naneli",
+    "acili",
+    "baharatli",
+    "peynirli",
+    "ketcapli",
+    "ketcap",
+    "soganli",
+    "sogan",
+    "eksi",
+    "deniz",
+    "tuz",
+    "sade",
+    "soslu",
+    "kremali",
+    "kremasi",
+    "dolgulu",
+    "kapli",
+    "patates",
+    "misir",
+    "dev",
+    "super",
+    "parti",
+    "ekonomik",
+    "avantaj",
+    "boy",
+    "kutu",
+    "set",
+    "karma",
+    "karisik",
+    "cesnili",
+    "tadinda",
+    "al",
+    "ve",
+    "de",
+    "di",
+    "en",
+    "ile",
+    "ozel",
+    "lokmalik",
+    "kapsul",
+    "figurlu",
+}
+
+SUBLINE_GROUPS: list[tuple[set[str], dict[str, str]]] = [
+    # Eti sub-lines
+    (
+        {
+            "popkek",
+            "cin",
+            "browni",
+            "luppo",
+            "hosbes",
+            "canga",
+            "karam",
+            "paykek",
+            "nero",
+            "topkek",
+            "tutku",
+            "benimo",
+            "puf",
+            "burcak",
+            "petito",
+            "wanted",
+            "alaska",
+        },
+        {},
+    ),
+    # Kahve Dünyası sub-lines
+    (
+        {"tambol", "gofrik", "bonte", "lavi", "kasik", "cikobon", "popcorn", "patlamis", "salep", "kapsul"},
+        {"popcorn": "patlamis"},
+    ),
+    # Doritos sub-lines
+    (
+        {"taco", "nacho", "turca", "hot", "flamin", "extreme", "storm", "risk"},
+        {},
+    ),
+    # Lay's sub-lines
+    (
+        {"klasik", "baharatli", "yogurt", "mevsim", "truf", "firindan", "sirke", "hasat", "tarcinli"},
+        {"classic": "klasik", "original": "klasik", "orijinal": "klasik"},
+    ),
+    # Magnum sub-lines
+    (
+        {"classic", "double", "badem", "beyaz", "cookie", "karamel", "karadut"},
+        {"cls": "classic", "klasik": "classic", "almond": "badem", "white": "beyaz", "caramel": "karamel"},
+    ),
+    # Tadelle sub-lines
+    (
+        {"gofret", "king", "maxinut", "mini", "kup"},
+        {},
+    ),
+    # Haribo sub-lines
+    (
+        {"chamallows", "friends", "goldbears", "altin", "starmix", "anaconda", "worms", "kola", "lakritz", "minis"},
+        {},
+    ),
+    # Ozmo sub-lines
+    (
+        {"fun", "egg", "eggs", "cornet", "popsy", "ogopogo", "farm", "dino", "hoppo"},
+        {"eggs": "egg"},
+    ),
+]
+
+
+def _raw_tokens(offer: Offer) -> set[str]:
+    text = ascii_fold(f"{offer.brand} {offer.product_name}")
+    return {t for t in re.findall(r"[a-z0-9]+", text) if len(t) > 1}
+
+
+def _has_product_conflict(target: Offer, cand: Offer) -> bool:
+    """Reject cross-form or cross-subline false matches (e.g., Popkek vs Cin, Tube vs Parti, Gofret vs Bar)."""
+    t_toks = _raw_tokens(target)
+    c_toks = _raw_tokens(cand)
+
+    # 1. Asymmetric form guards (present in one, absent in the other)
+    asymmetric_groups = (
+        {"tube", "tup"},
+        {"firindan"},
+        {"patlamis", "popcorn"},
+        {"salep"},
+        {"dondurma"},
+    )
+    for grp in asymmetric_groups:
+        if bool(t_toks & grp) != bool(c_toks & grp):
+            return True
+
+    # Spreadable creams/pastes vs solid bars/chocolates
+    spread_toks = {"surulebilir", "krema", "ezme"}
+    t_has_hazelnut_cream = "findik" in t_toks and "kremasi" in t_toks
+    c_has_hazelnut_cream = "findik" in c_toks and "kremasi" in c_toks
+    if not (t_has_hazelnut_cream and c_has_hazelnut_cream):
+        if bool(t_toks & spread_toks) != bool(c_toks & spread_toks):
+            return True
+
+    # Soft vs hard candy conflict
+    soft_toks = {"yumusak", "soft"}
+    hard_toks = {"sert"}
+    if (bool(t_toks & soft_toks) and bool(c_toks & hard_toks)) or (
+        bool(t_toks & hard_toks) and bool(c_toks & soft_toks)
+    ):
+        return True
+
+    # Wafer vs solid chocolate bar (exception: both Karam Gurme)
+    wafer_toks = {"gofret", "wafer"}
+    both_karam_gurme = ("karam" in t_toks and "gurme" in t_toks) and ("karam" in c_toks and "gurme" in c_toks)
+    if not both_karam_gurme and bool(t_toks & wafer_toks) != bool(c_toks & wafer_toks):
+        return True
+
+    # 2. Disjoint sub-line groups
+    for grp, aliases in SUBLINE_GROUPS:
+        t_sub = {aliases.get(tok, tok) for tok in t_toks if aliases.get(tok, tok) in grp}
+        c_sub = {aliases.get(tok, tok) for tok in c_toks if aliases.get(tok, tok) in grp}
+        if t_sub and c_sub and not (t_sub & c_sub):
+            return True
+
+    return False
 
 
 def _core_tokens(offer: Offer) -> set[str]:
@@ -82,10 +309,8 @@ def _find_rivals(target: Offer, active_pool: list[Offer]) -> tuple[Optional[Offe
     """Return (cheapest_overall_rival, cheapest_cash_single_rival)."""
     target_brand = ascii_fold(target.brand).strip()
     target_tokens = _core_tokens(target)
-    best_overall: Optional[Offer] = None
-    best_overall_metric: Optional[float] = None
-    best_cash: Optional[Offer] = None
-    best_cash_metric: Optional[float] = None
+    retail_matches: list[tuple[float, float, str, Offer]] = []
+    aggregator_matches: list[tuple[float, float, str, Offer]] = []
 
     for cand in active_pool:
         if cand.market == target.market:
@@ -97,9 +322,14 @@ def _find_rivals(target: Offer, active_pool: list[Offer]) -> tuple[Optional[Offe
         if not matched:
             cand_tokens = _core_tokens(cand)
             common = target_tokens & cand_tokens
+            has_line_token = any(t not in BRAND_AND_FLAVOR_TOKENS for t in common)
             brand_ok = (not target_brand) or (target_brand in ascii_fold(f"{cand.brand} {cand.product_name}"))
             if brand_ok and (
-                (len(common) >= 2 and (len(common) / max(1, min(len(target_tokens), len(cand_tokens)))) >= 0.6)
+                (
+                    len(common) >= 2
+                    and has_line_token
+                    and (len(common) / max(1, min(len(target_tokens), len(cand_tokens)))) >= 0.6
+                )
                 or (
                     len(common) == 1
                     and min(len(target_tokens), len(cand_tokens)) == 1
@@ -111,21 +341,71 @@ def _find_rivals(target: Offer, active_pool: list[Offer]) -> tuple[Optional[Offe
         if not matched:
             continue
 
+        if _has_product_conflict(target, cand):
+            continue
+
         if target.gram_or_ml and cand.gram_or_ml:
             min_w = min(target.gram_or_ml, cand.gram_or_ml)
             max_w = max(target.gram_or_ml, cand.gram_or_ml)
-            if min_w > 0 and (max_w / min_w) > 8.0:
+            if min_w > 0 and (max_w / min_w) > 4.0:
                 continue
 
         if target.tl_per_kg_or_l and cand.tl_per_kg_or_l:
             metric = cand.tl_per_kg_or_l
+            ref_metric = target.tl_per_kg_or_l
+            mode = "per_kg"
         elif target.gram_or_ml and cand.gram_or_ml and target.gram_or_ml == cand.gram_or_ml:
             metric = cand.effective_unit_price
+            ref_metric = target.effective_unit_price
+            mode = "unit"
         elif not target.gram_or_ml and not cand.gram_or_ml:
             metric = cand.effective_unit_price
+            ref_metric = target.effective_unit_price
+            mode = "unit"
         else:
             continue
 
+        entry = (metric, ref_metric, mode, cand)
+        if cand.market in AGGREGATOR_MARKETS:
+            aggregator_matches.append(entry)
+        else:
+            retail_matches.append(entry)
+
+    # Guard against noisy web-aggregator low outliers (e.g. a 1-unit price sitting on a 3-pack page).
+    if aggregator_matches and retail_matches:
+        filtered_agg: list[tuple[float, float, str, Offer]] = []
+        for metric, ref_metric, mode, cand in aggregator_matches:
+            same_mode_retail = [(m, c) for m, _, r_mode, c in retail_matches if r_mode == mode]
+            if not same_mode_retail:
+                filtered_agg.append((metric, ref_metric, mode, cand))
+                continue
+            cash_by_market: dict[str, float] = {}
+            all_by_market: dict[str, float] = {}
+            for rm, rc in same_mode_retail:
+                prev_all = all_by_market.get(rc.market)
+                if prev_all is None or rm < prev_all:
+                    all_by_market[rc.market] = rm
+                if rc.condition_type == ConditionType.CASH_SINGLE:
+                    prev_cash = cash_by_market.get(rc.market)
+                    if prev_cash is None or rm < prev_cash:
+                        cash_by_market[rc.market] = rm
+            peer_by_market = cash_by_market or all_by_market
+            if len(peer_by_market) >= 2:
+                baseline = min(peer_by_market.values())
+            else:
+                # Single external retail peer may be a high-markup convenience app (e.g. Getir),
+                # so include target's own price to preserve legitimate low Akakçe benchmarks.
+                baseline = min(*peer_by_market.values(), ref_metric)
+            if metric >= AGGREGATOR_OUTLIER_RATIO * baseline:
+                filtered_agg.append((metric, ref_metric, mode, cand))
+        aggregator_matches = filtered_agg
+
+    best_overall: Optional[Offer] = None
+    best_overall_metric: Optional[float] = None
+    best_cash: Optional[Offer] = None
+    best_cash_metric: Optional[float] = None
+
+    for metric, _, _, cand in retail_matches + aggregator_matches:
         if best_overall_metric is None or metric < best_overall_metric:
             best_overall_metric = metric
             best_overall = cand
@@ -154,7 +434,7 @@ def evaluate_offers(
     evaluated_upcoming: list[EvaluatedOffer] = []
 
     for o in offers:
-        if o.market == "Akakçe (Web)":
+        if o.market in AGGREGATOR_MARKETS:
             continue
         rival_overall, rival_cash = _find_rivals(o, active_pool)
         # If target is CASH_SINGLE and only a conditional POINTS_CASHBACK/MULTI_BUY rival beats/matches it,

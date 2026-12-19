@@ -215,6 +215,7 @@ filters:
     - "milkshake"
     - "smoothie"
     - "yulaf bar"
+    - "lifalif"
     - "mısır kovası"
     - "misir kovasi"
     - "kuru incir"
@@ -508,13 +509,34 @@ filters:
 a101_app:
   enabled: true
   backend: "auto"             # auto | u2 | adb (u2 çok daha hızlıdır)
-  demo_path: "C:/Users/reco/.gemini/antigravity/scratch/a101-android-demo"
-  serial: "16f6c281"          # Belirli cihaz seri numarası (boş bırakılırsa hazır ilk cihaz)
-  max_queries: 30             # Tek çalışmada telefonda aranacak maksimum benzersiz sorgu
+  demo_path: "phone_worker"     # Tek repo içi birleşik worker (veya A101_DEMO_PATH env)
+  serial: ""                  # Boş = tek bağlı USB cihazını otomatik seç (veya A101_ADB_SERIAL env)
+  max_queries: 40             # Tek çalışmada telefonda aranacak maksimum benzersiz sorgu
   max_items_per_query: 12     # Uygulamadan sorgu başına okunacak ham kart sayısı
   max_scrolls: 0              # Uygulama içi kaydırma sayısı (0 = en hızlı, yalnızca ilk ekran)
   max_per_query: 6            # Filtre sonrası sorgu başına saklanacak maksimum ürün
   cache_hours: 12             # Aynı sorgunun tekrar aranmaması için önbellek süresi (saat)
   remote_url: ""              # Opsiyonel: Tailscale/LAN telefon adresi (veya A101_REMOTE_URL env, ör. http://100.x.y.z:8765)
   remote_token: ""            # Repoda boş bırakın; A101_REMOTE_TOKEN ortam değişkeni / GitHub Secret kullanın
-  remote_timeout_sec: 300     # Uzak telefon toplu sorgu zaman aşımı (sn)
+  remote_timeout_sec: 480     # Uzak telefon toplu sorgu zaman aşımı (sn)
+
+# Android Getir & GetirBüyük Uygulaması (u2 / ADB otomasyonu) doğrulama ve kampanya ayarları
+getir_app:
+  enabled: true
+  backend: "auto"             # auto | u2 | adb (u2 çok daha hızlıdır)
+  demo_path: "phone_worker"     # Tek repo içi birleşik worker (veya GETIR_DEMO_PATH env)
+  a101_demo_path: "phone_worker" # Ortak u2/ADB sürücü paketi (veya A101_DEMO_PATH env)
+  serial: ""                  # Boş = tek bağlı USB cihazını otomatik seç (veya GETIR_ADB_SERIAL env)
+  max_queries: 40             # Tek çalışmada telefonda aranacak maksimum benzersiz sorgu
+  max_items_per_query: 12     # Uygulamadan sorgu başına okunacak ham kart sayısı
+  max_scrolls: 1              # Uygulama içi kaydırma sayısı (0 = yalnızca ilk ekran)
+  max_per_query: 6            # Filtre sonrası sorgu başına saklanacak maksimum ürün
+  cache_hours: 6              # Aynı sorgunun tekrar aranmaması için önbellek süresi (saat)
+  scan_campaigns: true        # Ana sayfa banner'ları + Kampanyalar sekmesi kupon/indirim taraması
+  max_banners: 12             # Ana sayfa üst banner karuselinde taranacak maksimum benzersiz kart
+  services:                   # Sırayla taranacak com.getir servisleri (getir = GetirMarket, getirbuyuk = GetirBüyük)
+    - "getir"
+    - "getirbuyuk"
+  remote_url: ""              # Opsiyonel: Boş bırakılırsa otomatik A101_REMOTE_URL birleşik worker kullanılır
+  remote_token: ""            # Opsiyonel: Boş bırakılırsa otomatik A101_REMOTE_TOKEN kullanılır
+  remote_timeout_sec: 480     # Uzak telefon toplu sorgu zaman aşımı (sn)

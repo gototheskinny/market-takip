@@ -5,7 +5,8 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from .models import EvaluatedOffer, MarketRunResult
+from .models import EvaluatedOffer, GetirCampaign, MarketRunResult
+from .normalizer import sanitize_public_address
 
 
 def _serialize_offer(ev: EvaluatedOffer, idx: int) -> dict[str, Any]:
@@ -40,6 +41,47 @@ def _serialize_offer(ev: EvaluatedOffer, idx: int) -> dict[str, Any]:
     }
 
 
+def _serialize_campaign(c: GetirCampaign, address_fallback: str = "Çankırı Merkez") -> dict[str, Any]:
+    svc = getattr(c, "service", "getir") or "getir"
+    return {
+        "service": svc,
+        "market": "GetirBüyük" if svc == "getirbuyuk" else "Getir",
+        "title": c.title,
+        "kind": c.kind,
+        "free_delivery": c.free_delivery,
+        "min_basket": c.min_basket,
+        "discount_tl": c.discount_tl,
+        "discount_pct": c.discount_pct,
+        "condition": c.condition,
+        "valid_text": c.valid_text,
+        "address": sanitize_public_address(c.address, fallback=address_fallback),
+        "delivery_eta": c.delivery_eta,
+        "source": c.source,
+    }
+
+
+def _sanitize_getir_app_stats(stats: dict[str, Any], address_fallback: str) -> dict[str, Any]:
+    out = dict(stats)
+    if "address" in out:
+        out["address"] = sanitize_public_address(str(out.get("address") or ""), fallback=address_fallback)
+    raw_services = out.get("services")
+    if isinstance(raw_services, dict):
+        clean_services: dict[str, Any] = {}
+        for svc_key, svc_val in raw_services.items():
+            if isinstance(svc_val, dict):
+                svc_copy = dict(svc_val)
+                if "address" in svc_copy:
+                    svc_copy["address"] = sanitize_public_address(
+                        str(svc_copy.get("address") or ""),
+                        fallback=address_fallback,
+                    )
+                clean_services[svc_key] = svc_copy
+            else:
+                clean_services[svc_key] = svc_val
+        out["services"] = clean_services
+    return out
+
+
 def export_web_data(
     run_results: list[MarketRunResult],
     evaluated: dict[str, list[EvaluatedOffer]],
@@ -48,6 +90,8 @@ def export_web_data(
     output_path: Path,
     extra_filtered: dict[str, int] | None = None,
     a101_app_stats: dict[str, Any] | None = None,
+    getir_app_stats: dict[str, Any] | None = None,
+    getir_campaigns: list[GetirCampaign] | None = None,
 ) -> dict[str, Any]:
     """Export static secret-free JSON snapshot for the GitHub Pages PWA / Android WebView."""
     now = datetime.now()
@@ -113,6 +157,22 @@ def export_web_data(
                 "note": "",
             }
         ),
+        "getir_app": _sanitize_getir_app_stats(
+            getir_app_stats
+            or {
+                "status": "SKIPPED",
+                "queries_requested": 0,
+                "queries_done": 0,
+                "offers_found": 0,
+                "duration_sec": 0.0,
+                "address": "",
+                "delivery_eta": "",
+                "campaigns_count": 0,
+                "note": "",
+            },
+            address_fallback=f"{city} {district}",
+        ),
+        "getir_campaigns": [_serialize_campaign(c, address_fallback=f"{city} {district}") for c in (getir_campaigns or [])],
         "filtered": dict(sorted(total_filtered.items())),
         "deals": {
             "ending_today": [_serialize_offer(ev, i) for i, ev in enumerate(ending_today)],
