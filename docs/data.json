@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-20T02:07:11",
-  "generated_label": "20.12.2026 02:07",
+  "generated_at": "2026-12-20T14:16:21",
+  "generated_label": "20.12.2026 14:16",
   "location": "Çankırı Merkez",
   "counts": {
     "ending_today": 0,
-    "extreme": 53,
-    "normal": 80,
-    "upcoming": 21,
-    "other": 17,
-    "zayif": 197
+    "extreme": 48,
+    "normal": 92,
+    "upcoming": 19,
+    "other": 15,
+    "zayif": 201
   },
   "markets": [
     {
@@ -17,53 +17,53 @@
       "status": "OK",
       "raw_count": 529,
       "kept_count": 11,
-      "duration_sec": 8.8,
+      "duration_sec": 10.1,
       "note": "9 aktif/gelecek sekme tarandı"
     },
     {
       "market": "BİM",
       "source": "indirimcipanda.com",
       "status": "OK",
-      "raw_count": 0,
-      "kept_count": 0,
-      "duration_sec": 0.6,
-      "note": "6 broşür tarandı (6 önbellekten), 0 afiş görseli tespit edildi"
+      "raw_count": 111,
+      "kept_count": 1,
+      "duration_sec": 2.9,
+      "note": "6 broşür tarandı (3 önbellekten), 0 afiş görseli tespit edildi"
     },
     {
       "market": "A101",
       "source": "indirimcipanda.com",
       "status": "OK",
-      "raw_count": 4,
+      "raw_count": 26,
       "kept_count": 4,
-      "duration_sec": 0.6,
-      "note": "6 broşür tarandı (6 önbellekten), 20 afiş görseli tespit edildi, Vision: 4 ürün (0 yeni / 20 önbellek afiş)"
+      "duration_sec": 3.2,
+      "note": "6 broşür tarandı (3 önbellekten), 20 afiş görseli tespit edildi, Vision: 4 ürün (0 yeni / 20 önbellek afiş)"
     },
     {
       "market": "ŞOK",
       "source": "indirimcipanda.com",
       "status": "OK",
-      "raw_count": 0,
+      "raw_count": 47,
       "kept_count": 0,
-      "duration_sec": 1.3,
-      "note": "6 broşür tarandı (6 önbellekten), 8 afiş görseli tespit edildi, Vision: 0 ürün (0 yeni / 8 önbellek afiş)"
+      "duration_sec": 5.4,
+      "note": "6 broşür tarandı, 8 afiş görseli tespit edildi, Vision: 0 ürün (0 yeni / 8 önbellek afiş)"
     },
     {
       "market": "Tarım Kredi Koop",
       "source": "indirimcipanda.com",
       "status": "OK",
-      "raw_count": 12,
-      "kept_count": 12,
-      "duration_sec": 0.6,
-      "note": "6 broşür tarandı (6 önbellekten), 17 afiş görseli tespit edildi, Vision: 12 ürün (0 yeni / 17 önbellek afiş)"
+      "raw_count": 39,
+      "kept_count": 13,
+      "duration_sec": 5.0,
+      "note": "6 broşür tarandı (1 önbellekten), 17 afiş görseli tespit edildi, Vision: 12 ürün (0 yeni / 17 önbellek afiş)"
     },
     {
       "market": "Migros",
       "source": "indirimcipanda.com",
       "status": "OK",
-      "raw_count": 0,
-      "kept_count": 0,
-      "duration_sec": 0.7,
-      "note": "4 broşür tarandı (4 önbellekten), 0 afiş görseli tespit edildi"
+      "raw_count": 794,
+      "kept_count": 21,
+      "duration_sec": 5.5,
+      "note": "4 broşür tarandı, 0 afiş görseli tespit edildi"
     },
     {
       "market": "Yunus Online",
@@ -79,26 +79,26 @@
       "source": "yunusonline.com (TR snapshot)",
       "status": "OK",
       "raw_count": 231,
-      "kept_count": 168,
+      "kept_count": 170,
       "duration_sec": 0.0,
-      "note": "TR cihaz snapshot (0.1s önce) — 8 kategori + 1 kampanya tarandı (baz + indirim karşılaştırma)"
+      "note": "TR cihaz snapshot (5.8s önce) — 8 kategori + 1 kampanya tarandı (baz + indirim karşılaştırma)"
     },
     {
       "market": "marketfiyati (Çankırı)",
       "source": "marketfiyati.org.tr",
       "status": "OK",
-      "raw_count": 24,
-      "kept_count": 13,
-      "duration_sec": 9.0,
-      "note": "Çankırı zincir filtresi aktif (CarrefourSA/Hakmar hariç); 13 ürün (0 API hatası)"
+      "raw_count": 36,
+      "kept_count": 20,
+      "duration_sec": 10.4,
+      "note": "Çankırı zincir filtresi aktif (CarrefourSA/Hakmar hariç); 20 ürün (0 API hatası)"
     },
     {
       "market": "Migros",
       "source": "migros.com.tr",
       "status": "OK",
-      "raw_count": 0,
-      "kept_count": 0,
-      "duration_sec": 11.6,
+      "raw_count": 79,
+      "kept_count": 18,
+      "duration_sec": 12.1,
       "note": "3 indirim görünümü tarandı"
     },
     {
@@ -107,7 +107,7 @@
       "status": "OK",
       "raw_count": 120,
       "kept_count": 47,
-      "duration_sec": 11.6,
+      "duration_sec": 10.5,
       "note": "Cepte ŞOK indirim taraması tamamlandı"
     }
   ],
@@ -120,22 +120,22 @@
   },
   "a101_app": {
     "status": "OK",
-    "queries_requested": 20,
-    "queries_done": 20,
-    "offers_found": 23,
-    "duration_sec": 53.4,
-    "note": "20/20 sorgu, 23 ürün"
+    "queries_requested": 40,
+    "queries_done": 40,
+    "offers_found": 52,
+    "duration_sec": 129.2,
+    "note": "40/40 sorgu, 52 ürün"
   },
   "getir_app": {
     "status": "OK",
     "queries_requested": 80,
     "queries_done": 80,
-    "offers_found": 222,
-    "duration_sec": 363.4,
+    "offers_found": 249,
+    "duration_sec": 503.8,
     "address": "Çankırı Merkez",
-    "delivery_eta": "",
-    "campaigns_count": 10,
-    "note": "Getir: 40/40 sorgu, 88 ürün, 8 stok yok, 0 kampanya | GetirBüyük: 40/40 sorgu, 134 ürün, 8 stok yok, 0 kampanya",
+    "delivery_eta": "TVS: 15-20 dk",
+    "campaigns_count": 18,
+    "note": "Getir: 40/40 sorgu, 104 ürün, 11 stok yok, 6 kampanya | GetirBüyük: 40/40 sorgu, 145 ürün, 11 stok yok, 7 kampanya",
     "services": {
       "getir": {
         "service": "getir",
@@ -143,13 +143,13 @@
         "status": "OK",
         "queries_requested": 40,
         "queries_done": 40,
-        "offers_found": 88,
-        "duration_sec": 180.1,
+        "offers_found": 104,
+        "duration_sec": 264.3,
         "address": "Çankırı Merkez",
-        "delivery_eta": "",
-        "campaigns_count": 6,
+        "delivery_eta": "TVS: 15-20 dk",
+        "campaigns_count": 10,
         "unavailable_reason": "",
-        "note": "40/40 sorgu, 88 ürün, 8 stok yok, 0 kampanya"
+        "note": "40/40 sorgu, 104 ürün, 11 stok yok, 6 kampanya"
       },
       "getirbuyuk": {
         "service": "getirbuyuk",
@@ -157,17 +157,32 @@
         "status": "OK",
         "queries_requested": 40,
         "queries_done": 40,
-        "offers_found": 134,
-        "duration_sec": 183.3,
+        "offers_found": 145,
+        "duration_sec": 239.5,
         "address": "Çankırı Merkez",
-        "delivery_eta": "",
-        "campaigns_count": 4,
+        "delivery_eta": "TVS: 45-60 dk",
+        "campaigns_count": 8,
         "unavailable_reason": "",
-        "note": "40/40 sorgu, 134 ürün, 8 stok yok, 0 kampanya"
+        "note": "40/40 sorgu, 145 ürün, 11 stok yok, 7 kampanya"
       }
     }
   },
   "getir_campaigns": [
+    {
+      "service": "getir",
+      "market": "Getir",
+      "title": "Ücretsiz Teslimat!",
+      "kind": "FREE_DELIVERY",
+      "free_delivery": true,
+      "min_basket": null,
+      "discount_tl": null,
+      "discount_pct": null,
+      "condition": "",
+      "valid_text": "",
+      "address": "Çankırı Merkez",
+      "delivery_eta": "TVS: 15-20 dk",
+      "source": "dynamic_card"
+    },
     {
       "service": "getir",
       "market": "Getir",
@@ -180,7 +195,22 @@
       "condition": "",
       "valid_text": "",
       "address": "Çankırı Merkez",
-      "delivery_eta": "",
+      "delivery_eta": "TVS: 15-20 dk",
+      "source": "dynamic_card"
+    },
+    {
+      "service": "getir",
+      "market": "Getir",
+      "title": "Beklenen Yıl Sonu Fırsatları!🎄",
+      "kind": "OTHER",
+      "free_delivery": false,
+      "min_basket": null,
+      "discount_tl": null,
+      "discount_pct": null,
+      "condition": "",
+      "valid_text": "",
+      "address": "Çankırı Merkez",
+      "delivery_eta": "TVS: 15-20 dk",
       "source": "dynamic_card"
     },
     {
@@ -195,7 +225,22 @@
       "condition": "",
       "valid_text": "",
       "address": "Çankırı Merkez",
-      "delivery_eta": "",
+      "delivery_eta": "TVS: 15-20 dk",
+      "source": "coupon"
+    },
+    {
+      "service": "getir",
+      "market": "Getir",
+      "title": "Siparişine getirme ücreti yok!",
+      "kind": "BASKET_DISCOUNT",
+      "free_delivery": true,
+      "min_basket": 300.0,
+      "discount_tl": null,
+      "discount_pct": null,
+      "condition": "",
+      "valid_text": "",
+      "address": "Çankırı Merkez",
+      "delivery_eta": "TVS: 15-20 dk",
       "source": "coupon"
     },
     {
@@ -210,43 +255,58 @@
       "condition": "TROY kartla ödemene",
       "valid_text": "",
       "address": "Çankırı Merkez",
-      "delivery_eta": "",
+      "delivery_eta": "TVS: 15-20 dk",
       "source": "coupon"
     },
     {
       "service": "getir",
       "market": "Getir",
-      "title": "Cipslerde 3 al 2 öde",
+      "title": "Seçili dondurmalarda indirim",
       "kind": "PRODUCT",
       "free_delivery": false,
       "min_basket": null,
       "discount_tl": null,
       "discount_pct": null,
-      "condition": "3 al 2 öde",
+      "condition": "Seçili kutu dondurmalar",
       "valid_text": "",
       "address": "Çankırı Merkez",
-      "delivery_eta": "",
+      "delivery_eta": "TVS: 15-20 dk",
       "source": "banner_vision"
     },
     {
       "service": "getir",
       "market": "Getir",
-      "title": "Cipso ve Patos 3 al 2 öde",
+      "title": "Calve soslarda 2 al 1 öde",
       "kind": "PRODUCT",
       "free_delivery": false,
       "min_basket": null,
       "discount_tl": null,
       "discount_pct": null,
-      "condition": "3 al 2 öde",
+      "condition": "2 al 1 öde",
       "valid_text": "",
       "address": "Çankırı Merkez",
-      "delivery_eta": "",
+      "delivery_eta": "TVS: 15-20 dk",
       "source": "banner_vision"
     },
     {
       "service": "getir",
       "market": "Getir",
-      "title": "Seçili cipslerde 3 al 2 öde",
+      "title": "Ozmo ürünleri indirimi",
+      "kind": "PRODUCT",
+      "free_delivery": false,
+      "min_basket": null,
+      "discount_tl": null,
+      "discount_pct": null,
+      "condition": "Ozmo ürünleri",
+      "valid_text": "",
+      "address": "Çankırı Merkez",
+      "delivery_eta": "TVS: 15-20 dk",
+      "source": "banner_vision"
+    },
+    {
+      "service": "getir",
+      "market": "Getir",
+      "title": "Cipso ve Patos cipslerinde 3 al 2 öde",
       "kind": "PRODUCT",
       "free_delivery": false,
       "min_basket": null,
@@ -255,8 +315,23 @@
       "condition": "3 al 2 öde",
       "valid_text": "",
       "address": "Çankırı Merkez",
-      "delivery_eta": "",
+      "delivery_eta": "TVS: 15-20 dk",
       "source": "banner_vision"
+    },
+    {
+      "service": "getirbuyuk",
+      "market": "GetirBüyük",
+      "title": "Ücretsiz Teslimat!",
+      "kind": "FREE_DELIVERY",
+      "free_delivery": true,
+      "min_basket": null,
+      "discount_tl": null,
+      "discount_pct": null,
+      "condition": "",
+      "valid_text": "",
+      "address": "Çankırı Merkez",
+      "delivery_eta": "TVS: 45-60 dk",
+      "source": "dynamic_card"
     },
     {
       "service": "getirbuyuk",
@@ -270,7 +345,7 @@
       "condition": "",
       "valid_text": "",
       "address": "Çankırı Merkez",
-      "delivery_eta": "",
+      "delivery_eta": "TVS: 45-60 dk",
       "source": "dynamic_card"
     },
     {
@@ -285,7 +360,7 @@
       "condition": "",
       "valid_text": "",
       "address": "Çankırı Merkez",
-      "delivery_eta": "",
+      "delivery_eta": "TVS: 45-60 dk",
       "source": "dynamic_card"
     },
     {
@@ -300,7 +375,37 @@
       "condition": "",
       "valid_text": "",
       "address": "Çankırı Merkez",
-      "delivery_eta": "",
+      "delivery_eta": "TVS: 45-60 dk",
+      "source": "coupon"
+    },
+    {
+      "service": "getirbuyuk",
+      "market": "GetirBüyük",
+      "title": "Sana Özel 500 TL'ye Varan İndirim!",
+      "kind": "BASKET_DISCOUNT",
+      "free_delivery": false,
+      "min_basket": 650.0,
+      "discount_tl": null,
+      "discount_pct": null,
+      "condition": "",
+      "valid_text": "",
+      "address": "Çankırı Merkez",
+      "delivery_eta": "TVS: 45-60 dk",
+      "source": "coupon"
+    },
+    {
+      "service": "getirbuyuk",
+      "market": "GetirBüyük",
+      "title": "Siparişine getirme ücreti yok!",
+      "kind": "BASKET_DISCOUNT",
+      "free_delivery": true,
+      "min_basket": 300.0,
+      "discount_tl": null,
+      "discount_pct": null,
+      "condition": "",
+      "valid_text": "",
+      "address": "Çankırı Merkez",
+      "delivery_eta": "TVS: 45-60 dk",
       "source": "coupon"
     },
     {
@@ -315,20 +420,37 @@
       "condition": "TROY kartla ödemene",
       "valid_text": "",
       "address": "Çankırı Merkez",
-      "delivery_eta": "",
+      "delivery_eta": "TVS: 45-60 dk",
       "source": "coupon"
+    },
+    {
+      "service": "getirbuyuk",
+      "market": "GetirBüyük",
+      "title": "Cipso ve Patos cipslerinde 3 al 2 öde",
+      "kind": "PRODUCT",
+      "free_delivery": false,
+      "min_basket": null,
+      "discount_tl": null,
+      "discount_pct": null,
+      "condition": "3 al 2 öde",
+      "valid_text": "",
+      "address": "Çankırı Merkez",
+      "delivery_eta": "TVS: 45-60 dk",
+      "source": "banner_vision"
     }
   ],
   "filtered": {
-    "boycott_ulker_yildiz": 24,
-    "excluded_brand": 5,
-    "excluded_category": 17,
-    "excluded_draje_variant": 1,
-    "excluded_junk_pl": 16,
-    "excluded_nut_seed": 5,
-    "excluded_plain_biscuit": 5,
-    "excluded_torku": 1,
-    "not_snack": 479
+    "boycott_ulker_yildiz": 54,
+    "excluded_brand": 9,
+    "excluded_category": 85,
+    "excluded_draje_variant": 3,
+    "excluded_eti_tablet": 1,
+    "excluded_junk_pl": 21,
+    "excluded_nut_seed": 43,
+    "excluded_plain_biscuit": 16,
+    "excluded_tambol_variant": 4,
+    "excluded_torku": 5,
+    "not_snack": 1355
   },
   "deals": {
     "ending_today": [],
@@ -362,7 +484,35 @@
         "tier": "EXTREME"
       },
       {
-        "id": "1:BİM:haribo_chamallows_piknik_yumusak_seker__300:CASH_SINGLE",
+        "id": "1:Migros:nesfit_beyaz_cikolatali_tam_tahilli_bar__22:MULTI_BUY",
+        "market": "Migros",
+        "source": "migros.com.tr",
+        "product_name": "Nesfit Beyaz Çikolatalı Tam Tahıllı Bar 22.5 G",
+        "brand": "Nesfit",
+        "effective_unit_price": 17.48,
+        "checkout_price": 34.95,
+        "regular_price": 52.45,
+        "gram_or_ml": 22.5,
+        "unit_kind": "g",
+        "tl_per_kg_or_l": 776.89,
+        "discount_pct_own": 66.7,
+        "condition_type": "MULTI_BUY",
+        "condition_label_tr": "Çoklu Alım (2 ad.) · Money ile · 2 Al 1 Öde",
+        "condition_text": "Money ile · 2 Al 1 Öde",
+        "status": "ACTIVE",
+        "valid_from": null,
+        "valid_to": null,
+        "url": "https://www.migros.com.tr/nesfit-beyaz-cikolatali-tam-tahilli-bar-225-g-p-6c5324",
+        "cheapest_rival_market": "Akakçe (Web)",
+        "cheapest_rival_unit_price": 50.99,
+        "cheapest_rival_tl_per_kg": 2169.79,
+        "diff_pct": -64.2,
+        "note": "",
+        "upcoming_verdict": "",
+        "tier": "EXTREME"
+      },
+      {
+        "id": "2:BİM:haribo_chamallows_piknik_yumusak_seker__300:CASH_SINGLE",
         "market": "BİM",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Haribo Chamallows Piknik Yumuşak Şeker 300 Gr",
@@ -390,7 +540,7 @@
         "tier": "EXTREME"
       },
       {
-        "id": "2:GetirBüyük:dr_oetker_sade_kek_karisimi__450:MULTI_BUY",
+        "id": "3:GetirBüyük:dr_oetker_sade_kek_karisimi__450:MULTI_BUY",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Dr. Oetker Sade Kek Karışımı 450 g",
@@ -418,7 +568,7 @@
         "tier": "EXTREME"
       },
       {
-        "id": "3:Migros:dr_oetker_irmik_helvasi__360:CASH_SINGLE",
+        "id": "4:Migros:dr_oetker_irmik_helvasi__360:CASH_SINGLE",
         "market": "Migros",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Dr. Oetker İrmik Helvası 360 Gr",
@@ -446,7 +596,7 @@
         "tier": "EXTREME"
       },
       {
-        "id": "4:Migros:snickers_bar_cikolata__150:BASKET_THRESHOLD",
+        "id": "5:Migros:snickers_bar_cikolata__150:BASKET_THRESHOLD",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Snickers Bar Çikolata 3x50 G",
@@ -474,7 +624,7 @@
         "tier": "EXTREME"
       },
       {
-        "id": "5:BİM:cizmeci_wafer_master_sutlu_vanilyali_gofret__20:CASH_SINGLE",
+        "id": "6:BİM:cizmeci_wafer_master_sutlu_vanilyali_gofret__20:CASH_SINGLE",
         "market": "BİM",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Çizmeci Wafer Master Sütlü & Vanilyalı Gofret 20 Gr",
@@ -502,7 +652,7 @@
         "tier": "EXTREME"
       },
       {
-        "id": "6:A101:kent_jelibon_spk_yumusak_seker_seftali__160:CASH_SINGLE",
+        "id": "7:A101:kent_jelibon_spk_yumusak_seker_seftali__160:CASH_SINGLE",
         "market": "A101",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Kent Jelibon Spk Yumuşak Şeker Şeftali 160 Gr",
@@ -530,7 +680,7 @@
         "tier": "EXTREME"
       },
       {
-        "id": "7:Migros:milka_snowballs__112:CASH_SINGLE",
+        "id": "8:Migros:milka_snowballs__112:CASH_SINGLE",
         "market": "Migros",
         "source": "indirimcipanda.com",
         "product_name": "Milka Snowballs 112 g Çeşitleri",
@@ -558,7 +708,7 @@
         "tier": "EXTREME"
       },
       {
-        "id": "8:A101:milka_lu_biskuvili_cikolata__87:CASH_SINGLE",
+        "id": "9:A101:milka_lu_biskuvili_cikolata__87:CASH_SINGLE",
         "market": "A101",
         "source": "A101 Uygulama (Android)",
         "product_name": "Milka Lu Bisküvili Çikolata 87 G",
@@ -576,7 +726,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "a101-app://search?q=milka%20snowballs",
+        "url": "a101-app://search?q=milka%20lu",
         "cheapest_rival_market": "Akakçe (Web)",
         "cheapest_rival_unit_price": 221.99,
         "cheapest_rival_tl_per_kg": 2466.56,
@@ -586,7 +736,7 @@
         "tier": "EXTREME"
       },
       {
-        "id": "9:ŞOK:cheetos_firindan_lu__180:CASH_SINGLE",
+        "id": "10:ŞOK:cheetos_firindan_lu__180:CASH_SINGLE",
         "market": "ŞOK",
         "source": "sokmarket.com.tr",
         "product_name": "Cheetos Fırından 60 g 3'lü Paket",
@@ -614,7 +764,7 @@
         "tier": "EXTREME"
       },
       {
-        "id": "10:BİM:marc_floral_camasir_makinesi_temizleyici__500:CASH_SINGLE",
+        "id": "11:BİM:marc_floral_camasir_makinesi_temizleyici__500:CASH_SINGLE",
         "market": "BİM",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Marc Floral Çamaşır Makinesi Temizleyici 500 Ml",
@@ -642,7 +792,7 @@
         "tier": "EXTREME"
       },
       {
-        "id": "11:BİM:lorenz_eksi_krema_sogan_patates_cipsi__175:CASH_SINGLE",
+        "id": "12:BİM:lorenz_eksi_krema_sogan_patates_cipsi__175:CASH_SINGLE",
         "market": "BİM",
         "source": "indirimcipanda.com",
         "product_name": "Lorenz Ekşi Krema Soğan Aromalı Patates Cipsi 175 g",
@@ -666,34 +816,6 @@
         "cheapest_rival_tl_per_kg": 1299.0,
         "diff_pct": -51.6,
         "note": "Geçmiş ort. farkı: +0.0%",
-        "upcoming_verdict": "",
-        "tier": "EXTREME"
-      },
-      {
-        "id": "12:A101:algida_milka_oreo_dondurma__82:CASH_SINGLE",
-        "market": "A101",
-        "source": "marketfiyati.org.tr (arama)",
-        "product_name": "Algida Milka Oreo Dondurma 82 Ml",
-        "brand": "Algida",
-        "effective_unit_price": 25.0,
-        "checkout_price": 25.0,
-        "regular_price": null,
-        "gram_or_ml": 82.0,
-        "unit_kind": "ml",
-        "tl_per_kg_or_l": 304.88,
-        "discount_pct_own": null,
-        "condition_type": "CASH_SINGLE",
-        "condition_label_tr": "Tekli Peşin",
-        "condition_text": "",
-        "status": "ACTIVE",
-        "valid_from": null,
-        "valid_to": null,
-        "url": "https://marketfiyati.org.tr/detay/09H2",
-        "cheapest_rival_market": "Migros",
-        "cheapest_rival_unit_price": 50.0,
-        "cheapest_rival_tl_per_kg": 609.76,
-        "diff_pct": -50.0,
-        "note": "",
         "upcoming_verdict": "",
         "tier": "EXTREME"
       },
@@ -754,63 +876,35 @@
         "tier": "EXTREME"
       },
       {
-        "id": "15:GetirBüyük:jelibon_sour_patch_kids__80:MULTI_BUY",
-        "market": "GetirBüyük",
-        "source": "GetirBüyük Uygulama (Android)",
-        "product_name": "Jelibon Sour Patch Kids 80 g",
-        "brand": "Jelibon",
-        "effective_unit_price": 32.0,
-        "checkout_price": 63.99,
+        "id": "15:A101:algida_milka_oreo_dondurma__82:CASH_SINGLE",
+        "market": "A101",
+        "source": "marketfiyati.org.tr (arama)",
+        "product_name": "Algida Milka Oreo Dondurma 82 Ml",
+        "brand": "Algida",
+        "effective_unit_price": 25.0,
+        "checkout_price": 25.0,
         "regular_price": null,
-        "gram_or_ml": 80.0,
-        "unit_kind": "g",
-        "tl_per_kg_or_l": 400.0,
+        "gram_or_ml": 82.0,
+        "unit_kind": "ml",
+        "tl_per_kg_or_l": 304.88,
         "discount_pct_own": null,
-        "condition_type": "MULTI_BUY",
-        "condition_label_tr": "Çoklu Alım (4 ad.) · 4 al 2 öde",
-        "condition_text": "4 al 2 öde",
+        "condition_type": "CASH_SINGLE",
+        "condition_label_tr": "Tekli Peşin",
+        "condition_text": "",
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "getirbuyuk-app://search?q=jelibon%20sour",
-        "cheapest_rival_market": "Migros",
-        "cheapest_rival_unit_price": 118.45,
-        "cheapest_rival_tl_per_kg": 740.31,
-        "diff_pct": -46.0,
+        "url": "https://marketfiyati.org.tr/detay/09H2",
+        "cheapest_rival_market": "Akakçe (Web)",
+        "cheapest_rival_unit_price": 49.5,
+        "cheapest_rival_tl_per_kg": 575.58,
+        "diff_pct": -47.0,
         "note": "",
         "upcoming_verdict": "",
         "tier": "EXTREME"
       },
       {
-        "id": "16:GetirBüyük:jelibon_sour_patch_karpuz__80:MULTI_BUY",
-        "market": "GetirBüyük",
-        "source": "GetirBüyük Uygulama (Android)",
-        "product_name": "Jelibon Sour Patch Karpuz 80 g",
-        "brand": "Jelibon",
-        "effective_unit_price": 32.0,
-        "checkout_price": 63.99,
-        "regular_price": null,
-        "gram_or_ml": 80.0,
-        "unit_kind": "g",
-        "tl_per_kg_or_l": 400.0,
-        "discount_pct_own": null,
-        "condition_type": "MULTI_BUY",
-        "condition_label_tr": "Çoklu Alım (4 ad.) · 4 al 2 öde",
-        "condition_text": "4 al 2 öde",
-        "status": "ACTIVE",
-        "valid_from": null,
-        "valid_to": null,
-        "url": "getirbuyuk-app://search?q=jelibon%20sour",
-        "cheapest_rival_market": "Migros",
-        "cheapest_rival_unit_price": 118.45,
-        "cheapest_rival_tl_per_kg": 740.31,
-        "diff_pct": -46.0,
-        "note": "",
-        "upcoming_verdict": "",
-        "tier": "EXTREME"
-      },
-      {
-        "id": "17:ŞOK:doritos_shots__126:CASH_SINGLE",
+        "id": "16:ŞOK:doritos_shots__126:CASH_SINGLE",
         "market": "ŞOK",
         "source": "sokmarket.com.tr",
         "product_name": "Doritos Shots 3*42 g",
@@ -838,9 +932,9 @@
         "tier": "EXTREME"
       },
       {
-        "id": "18:BİM:haribo_chamallows_damla_yumusak_seker__200:CASH_SINGLE",
+        "id": "17:BİM:haribo_chamallows_damla_yumusak_seker__200:CASH_SINGLE",
         "market": "BİM",
-        "source": "marketfiyati.org.tr (arama)",
+        "source": "marketfiyati.org.tr (Çankırı)",
         "product_name": "Haribo Chamallows Damla S. Yumuşak Şeker 200 Gr",
         "brand": "Haribo",
         "effective_unit_price": 39.0,
@@ -866,7 +960,7 @@
         "tier": "EXTREME"
       },
       {
-        "id": "19:A101:tadelle_bol_sutlu_cikolata__60:CASH_SINGLE",
+        "id": "18:A101:tadelle_bol_sutlu_cikolata__60:CASH_SINGLE",
         "market": "A101",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Tadelle Bol Sütlü Çikolata 60 Gr",
@@ -894,7 +988,7 @@
         "tier": "EXTREME"
       },
       {
-        "id": "20:A101:kent_jelibon_sourpatch_karpuz__160:CASH_SINGLE",
+        "id": "19:A101:kent_jelibon_sourpatch_karpuz__160:CASH_SINGLE",
         "market": "A101",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Kent Jelibon Sourpatch Karpuz 160 Gr",
@@ -922,7 +1016,7 @@
         "tier": "EXTREME"
       },
       {
-        "id": "21:A101:kent_jelibon_tropikal_yumusak_seker__160:CASH_SINGLE",
+        "id": "20:A101:kent_jelibon_tropikal_yumusak_seker__160:CASH_SINGLE",
         "market": "A101",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Kent Jelibon Tropikal Yumuşak Şeker 160 Gr",
@@ -950,7 +1044,7 @@
         "tier": "EXTREME"
       },
       {
-        "id": "22:BİM:tadelle_maxinut_findikli_gofret__30:CASH_SINGLE",
+        "id": "21:BİM:tadelle_maxinut_findikli_gofret__30:CASH_SINGLE",
         "market": "BİM",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Tadelle Maxinut Fındıklı Gofret 30 Gr",
@@ -978,7 +1072,7 @@
         "tier": "EXTREME"
       },
       {
-        "id": "23:BİM:bebeto_ice_cream_yumusak_seker__120:CASH_SINGLE",
+        "id": "22:BİM:bebeto_ice_cream_yumusak_seker__120:CASH_SINGLE",
         "market": "BİM",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Bebeto Ice Cream Yumuşak Şeker 120 Gr",
@@ -1006,7 +1100,7 @@
         "tier": "EXTREME"
       },
       {
-        "id": "24:BİM:cizmeci_wafer_master_findik_cikolata_vanilyali__20:CASH_SINGLE",
+        "id": "23:BİM:cizmeci_wafer_master_findik_cikolata_vanilyali__20:CASH_SINGLE",
         "market": "BİM",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Çizmeci Wafer Master Fındık-Çikolata-Vanilyalı Gofret 20 Gr",
@@ -1034,7 +1128,7 @@
         "tier": "EXTREME"
       },
       {
-        "id": "25:BİM:master_potato_orijinal_eksi_krema_patates__220:CASH_SINGLE",
+        "id": "24:BİM:master_potato_orijinal_eksi_krema_patates__220:CASH_SINGLE",
         "market": "BİM",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Master Potato Orijinal & Ekşi Krema Patates Cipsi 220 Gr",
@@ -1062,7 +1156,7 @@
         "tier": "EXTREME"
       },
       {
-        "id": "26:BİM:solen_nutymax_antep_fistikli_kremali_gofret__132:CASH_SINGLE",
+        "id": "25:BİM:solen_nutymax_antep_fistikli_kremali_gofret__132:CASH_SINGLE",
         "market": "BİM",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Şölen Nutymax Antep Fıstıklı Kremalı Gofret 3x44 Gr",
@@ -1090,7 +1184,7 @@
         "tier": "EXTREME"
       },
       {
-        "id": "27:Migros:master_nut_kabuklu_antep_fistigi__70:CARD_REQUIRED",
+        "id": "26:Migros:master_nut_kabuklu_antep_fistigi__70:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Master Nut Kabuklu Antep Fıstığı 70 G",
@@ -1118,7 +1212,7 @@
         "tier": "EXTREME"
       },
       {
-        "id": "28:Tarım Kredi Koop:master_potato_soganli_eksi_kremali_cips__160:CASH_SINGLE",
+        "id": "27:Tarım Kredi Koop:master_potato_soganli_eksi_kremali_cips__160:CASH_SINGLE",
         "market": "Tarım Kredi Koop",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Master Potato Soğanlı Ekşi Kremalı Cips 160 Gr",
@@ -1146,7 +1240,7 @@
         "tier": "EXTREME"
       },
       {
-        "id": "29:A101:kent_jelibon_cilek_spark_yumusak_seker__160:CASH_SINGLE",
+        "id": "28:A101:kent_jelibon_cilek_spark_yumusak_seker__160:CASH_SINGLE",
         "market": "A101",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Kent Jelibon Çilek Spark Yumuşak Şeker 160 Gr",
@@ -1174,7 +1268,7 @@
         "tier": "EXTREME"
       },
       {
-        "id": "30:A101:haribo_happy_mix_yumusak_seker__200:CASH_SINGLE",
+        "id": "29:A101:haribo_happy_mix_yumusak_seker__200:CASH_SINGLE",
         "market": "A101",
         "source": "A101 Uygulama (Android)",
         "product_name": "Haribo Happy Mix Yumuşak Şeker 200 G",
@@ -1202,7 +1296,7 @@
         "tier": "EXTREME"
       },
       {
-        "id": "31:BİM:lay_truf_mantari_patates_cipsi__125:CASH_SINGLE",
+        "id": "30:BİM:lay_truf_mantari_patates_cipsi__125:CASH_SINGLE",
         "market": "BİM",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Lay's Trüf Mantarı Aromalı Patates Cipsi 125 Gr",
@@ -1230,7 +1324,7 @@
         "tier": "EXTREME"
       },
       {
-        "id": "32:Migros:twix_bar_cikolata__150:BASKET_THRESHOLD",
+        "id": "31:Migros:twix_bar_cikolata__150:BASKET_THRESHOLD",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Twix Bar Çikolata 3 x 50 G",
@@ -1258,7 +1352,7 @@
         "tier": "EXTREME"
       },
       {
-        "id": "33:BİM:haribo_friends_party_yumusak_seker__650:CASH_SINGLE",
+        "id": "32:BİM:haribo_friends_party_yumusak_seker__650:CASH_SINGLE",
         "market": "BİM",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Haribo Friends & Party Yumuşak Şeker 650 Gr",
@@ -1286,7 +1380,7 @@
         "tier": "EXTREME"
       },
       {
-        "id": "34:A101:polo_naneli_sert_seker__34:CASH_SINGLE",
+        "id": "33:A101:polo_naneli_sert_seker__34:CASH_SINGLE",
         "market": "A101",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Polo Naneli Sert Şeker",
@@ -1314,7 +1408,7 @@
         "tier": "EXTREME"
       },
       {
-        "id": "35:A101:bebeto_licorice_limonlu_yumusak_seker__135:CASH_SINGLE",
+        "id": "34:A101:bebeto_licorice_limonlu_yumusak_seker__135:CASH_SINGLE",
         "market": "A101",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Bebeto Licorice Limonlu Yumuşak Şeker 135 Gr",
@@ -1342,7 +1436,7 @@
         "tier": "EXTREME"
       },
       {
-        "id": "36:Migros:elit_yilbasi_konseptli_sutlu_cikolata_semsiye__80:CARD_REQUIRED",
+        "id": "35:Migros:elit_yilbasi_konseptli_sutlu_cikolata_semsiye__80:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Elit Yılbaşı Konseptli Sütlü Çikolata Şemsiye 4 x 20 G",
@@ -1370,7 +1464,7 @@
         "tier": "EXTREME"
       },
       {
-        "id": "37:GetirBüyük:cizmeci_timer_wafer_cubes__200:CASH_SINGLE",
+        "id": "36:GetirBüyük:cizmeci_timer_wafer_cubes__200:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Çizmeci Timer Wafer Cubes 200 g",
@@ -1388,7 +1482,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "getirbuyuk-app://search?q=cizmeci%20wafer",
+        "url": "getirbuyuk-app://search?q=cizmeci%20time%20mango",
         "cheapest_rival_market": "Akakçe (Web)",
         "cheapest_rival_unit_price": 107.99,
         "cheapest_rival_tl_per_kg": 539.95,
@@ -1398,35 +1492,7 @@
         "tier": "EXTREME"
       },
       {
-        "id": "38:ŞOK:doritos_lay_ruffles_nacho_taco_klasik__218:CASH_SINGLE",
-        "market": "ŞOK",
-        "source": "indirimcipanda.com (Vision)",
-        "product_name": "Doritos/Lay's/Ruffles Doritos Nacho/Taco, Lay's Klasik/Ruffles Mega Boy",
-        "brand": "Doritos/Lay's/Ruffles",
-        "effective_unit_price": 84.9,
-        "checkout_price": 84.9,
-        "regular_price": 129.0,
-        "gram_or_ml": 218.0,
-        "unit_kind": "g",
-        "tl_per_kg_or_l": 389.45,
-        "discount_pct_own": 34.2,
-        "condition_type": "CASH_SINGLE",
-        "condition_label_tr": "Tekli Peşin · adet",
-        "condition_text": "adet",
-        "status": "ACTIVE",
-        "valid_from": "2026-12-16",
-        "valid_to": "2027-01-05",
-        "url": "https://indirimcipanda.com/brosur/sok-haftanin-firsatlari-16-aralik-2026-05-ocak-2027",
-        "cheapest_rival_market": null,
-        "cheapest_rival_unit_price": null,
-        "cheapest_rival_tl_per_kg": null,
-        "diff_pct": null,
-        "note": "Geçmiş ort. farkı: +0.0% · Kendi İndirimi — Rakip Doğrulanamadı",
-        "upcoming_verdict": "",
-        "tier": "EXTREME"
-      },
-      {
-        "id": "39:Migros:mara_peak_colors_022_oje_adet__unk:CASH_SINGLE",
+        "id": "37:Migros:mara_peak_colors_022_oje_adet__unk:CASH_SINGLE",
         "market": "Migros",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Mara Peak Colors 022 Oje 1 Adet",
@@ -1454,7 +1520,7 @@
         "tier": "EXTREME"
       },
       {
-        "id": "40:Migros:mara_peak_colors_011_nar_cicegi__unk:CASH_SINGLE",
+        "id": "38:Migros:mara_peak_colors_011_nar_cicegi__unk:CASH_SINGLE",
         "market": "Migros",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Mara Peak Colors 011 Nar Çiçeği Oje 1 Adet",
@@ -1482,35 +1548,7 @@
         "tier": "EXTREME"
       },
       {
-        "id": "41:ŞOK:funchos_patates_cipsi_kese_kagidinda__250:CASH_SINGLE",
-        "market": "ŞOK",
-        "source": "indirimcipanda.com (Vision)",
-        "product_name": "Funchos Patates Cipsi Kese Kağıdında",
-        "brand": "Funchos",
-        "effective_unit_price": 79.9,
-        "checkout_price": 79.9,
-        "regular_price": 120.0,
-        "gram_or_ml": 250.0,
-        "unit_kind": "g",
-        "tl_per_kg_or_l": 319.6,
-        "discount_pct_own": 33.4,
-        "condition_type": "CASH_SINGLE",
-        "condition_label_tr": "Tekli Peşin",
-        "condition_text": "",
-        "status": "ACTIVE",
-        "valid_from": "2026-12-16",
-        "valid_to": "2027-01-05",
-        "url": "https://indirimcipanda.com/brosur/sok-haftanin-firsatlari-16-aralik-2026-05-ocak-2027",
-        "cheapest_rival_market": null,
-        "cheapest_rival_unit_price": null,
-        "cheapest_rival_tl_per_kg": null,
-        "diff_pct": null,
-        "note": "Geçmiş ort. farkı: +0.0% · Kendi İndirimi — Rakip Doğrulanamadı",
-        "upcoming_verdict": "",
-        "tier": "EXTREME"
-      },
-      {
-        "id": "42:Getir:algida_frigola_findik_cikolata__60:MULTI_BUY",
+        "id": "39:Getir:algida_frigola_findik_cikolata__60:MULTI_BUY",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Algida Frigola Fındık Çikolata 60 ml",
@@ -1538,7 +1576,7 @@
         "tier": "EXTREME"
       },
       {
-        "id": "43:Getir:mars_bounty__50:MULTI_BUY",
+        "id": "40:Getir:mars_bounty__50:MULTI_BUY",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Mars Bounty 50 ml",
@@ -1566,7 +1604,7 @@
         "tier": "EXTREME"
       },
       {
-        "id": "44:GetirBüyük:cipso_tirtikli_truf_mantar_cips__104:MULTI_BUY",
+        "id": "41:GetirBüyük:cipso_tirtikli_truf_mantar_cips__104:MULTI_BUY",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Cipso Tırtıklı Trüf Mantar Cips 104 g",
@@ -1594,7 +1632,7 @@
         "tier": "EXTREME"
       },
       {
-        "id": "45:Getir:mars_twix__50:MULTI_BUY",
+        "id": "42:Getir:mars_twix__50:MULTI_BUY",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Mars Twix 50 ml",
@@ -1612,7 +1650,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "getir-app://search?q=twix",
+        "url": "getir-app://search?q=mars",
         "cheapest_rival_market": "GetirBüyük",
         "cheapest_rival_unit_price": 138.5,
         "cheapest_rival_tl_per_kg": 1385.0,
@@ -1622,7 +1660,7 @@
         "tier": "EXTREME"
       },
       {
-        "id": "46:Migros:by_izzet_antep_fistigi__200:CARD_REQUIRED",
+        "id": "43:Migros:by_izzet_antep_fistigi__200:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "By İzzet Antep Fıstığı 200 G",
@@ -1650,7 +1688,7 @@
         "tier": "EXTREME"
       },
       {
-        "id": "47:Getir:mars_snickers__53:MULTI_BUY",
+        "id": "44:Getir:mars_snickers__53:MULTI_BUY",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Mars Snickers 53 ml",
@@ -1668,7 +1706,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "getir-app://search?q=snickers",
+        "url": "getir-app://search?q=mars",
         "cheapest_rival_market": "GetirBüyük",
         "cheapest_rival_unit_price": 207.5,
         "cheapest_rival_tl_per_kg": 1305.03,
@@ -1678,63 +1716,7 @@
         "tier": "EXTREME"
       },
       {
-        "id": "48:Migros:algida_frigola_selection_stick_dondurma__90:CASH_SINGLE",
-        "market": "Migros",
-        "source": "marketfiyati.org.tr (arama)",
-        "product_name": "Algida Frigola Selection Stick Dondurma 90 Ml",
-        "brand": "Algida",
-        "effective_unit_price": 55.0,
-        "checkout_price": 55.0,
-        "regular_price": null,
-        "gram_or_ml": 90.0,
-        "unit_kind": "ml",
-        "tl_per_kg_or_l": 611.11,
-        "discount_pct_own": null,
-        "condition_type": "CASH_SINGLE",
-        "condition_label_tr": "Tekli Peşin",
-        "condition_text": "",
-        "status": "ACTIVE",
-        "valid_from": null,
-        "valid_to": null,
-        "url": "https://marketfiyati.org.tr/detay/0EWN",
-        "cheapest_rival_market": "A101",
-        "cheapest_rival_unit_price": 90.0,
-        "cheapest_rival_tl_per_kg": 900.0,
-        "diff_pct": -32.1,
-        "note": "",
-        "upcoming_verdict": "",
-        "tier": "EXTREME"
-      },
-      {
-        "id": "49:Yunus Online:algida_cornetto_cikolatali__125:CASH_SINGLE",
-        "market": "Yunus Online",
-        "source": "yunusonline.com",
-        "product_name": "ALGIDA CORNETTO CIKOLATALI 125 ML",
-        "brand": "Algida",
-        "effective_unit_price": 50.0,
-        "checkout_price": 50.0,
-        "regular_price": null,
-        "gram_or_ml": 125.0,
-        "unit_kind": "ml",
-        "tl_per_kg_or_l": 400.0,
-        "discount_pct_own": null,
-        "condition_type": "CASH_SINGLE",
-        "condition_label_tr": "Tekli Peşin",
-        "condition_text": "",
-        "status": "ACTIVE",
-        "valid_from": null,
-        "valid_to": null,
-        "url": "https://www.yunusonline.com/algida-cornetto-cikolatali-125-ml-p-17421",
-        "cheapest_rival_market": "A101",
-        "cheapest_rival_unit_price": 75.0,
-        "cheapest_rival_tl_per_kg": 576.92,
-        "diff_pct": -30.7,
-        "note": "Geçmiş ort. farkı: +0.0%",
-        "upcoming_verdict": "",
-        "tier": "EXTREME"
-      },
-      {
-        "id": "50:GetirBüyük:doritos_taco_baharatli_misir_cipsi__unk:CASH_SINGLE",
+        "id": "45:GetirBüyük:doritos_taco_baharatli_misir_cipsi__unk:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Doritos Taco Baharatlı Mısır Cipsi",
@@ -1762,7 +1744,7 @@
         "tier": "EXTREME"
       },
       {
-        "id": "51:Yunus Online:magnum_mini_cls_bad_by__345:MULTI_BUY",
+        "id": "46:Yunus Online:magnum_mini_cls_bad_by__345:MULTI_BUY",
         "market": "Yunus Online",
         "source": "yunusonline.com (kampanya)",
         "product_name": "MAGNUM MINI CLS- BAD- BY 345 ML.",
@@ -1790,7 +1772,7 @@
         "tier": "EXTREME"
       },
       {
-        "id": "52:Yunus Online:magnum_mini_cls__345:MULTI_BUY",
+        "id": "47:Yunus Online:magnum_mini_cls__345:MULTI_BUY",
         "market": "Yunus Online",
         "source": "yunusonline.com (kampanya)",
         "product_name": "MAGNUM MINI CLS 345 ML.",
@@ -1894,7 +1876,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "a101-app://search?q=cizmeci%20time%20mango",
+        "url": "a101-app://search?q=cizmeci%20timer",
         "cheapest_rival_market": "Migros",
         "cheapest_rival_unit_price": 50.9,
         "cheapest_rival_tl_per_kg": 678.67,
@@ -1922,7 +1904,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "a101-app://search?q=patiswiss%20gocaff",
+        "url": "a101-app://search?q=patiswiss%20meyve",
         "cheapest_rival_market": null,
         "cheapest_rival_unit_price": null,
         "cheapest_rival_tl_per_kg": null,
@@ -2034,7 +2016,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "a101-app://search?q=milka%20snowballs",
+        "url": "a101-app://search?q=milka%20lotus",
         "cheapest_rival_market": "Akakçe (Web)",
         "cheapest_rival_unit_price": 89.9,
         "cheapest_rival_tl_per_kg": 998.89,
@@ -2128,7 +2110,35 @@
         "tier": "NORMAL"
       },
       {
-        "id": "11:Getir:lay_baharatli_super_boy__125:MULTI_BUY",
+        "id": "11:BİM:toffifee_karamel_dolgulu_findikli_cikolata__200:CASH_SINGLE",
+        "market": "BİM",
+        "source": "marketfiyati.org.tr (arama)",
+        "product_name": "Toffifee Karamel Dolgulu Fındıklı Çikolata 200 Gr",
+        "brand": "Toffifee",
+        "effective_unit_price": 149.0,
+        "checkout_price": 149.0,
+        "regular_price": null,
+        "gram_or_ml": 200.0,
+        "unit_kind": "g",
+        "tl_per_kg_or_l": 745.0,
+        "discount_pct_own": null,
+        "condition_type": "CASH_SINGLE",
+        "condition_label_tr": "Tekli Peşin",
+        "condition_text": "",
+        "status": "ACTIVE",
+        "valid_from": null,
+        "valid_to": null,
+        "url": "https://marketfiyati.org.tr/detay/0KVU",
+        "cheapest_rival_market": "A101",
+        "cheapest_rival_unit_price": 125.0,
+        "cheapest_rival_tl_per_kg": 1000.0,
+        "diff_pct": -25.5,
+        "note": "Geçmiş ort. farkı: +0.0%",
+        "upcoming_verdict": "",
+        "tier": "NORMAL"
+      },
+      {
+        "id": "12:Getir:lay_baharatli_super_boy__125:MULTI_BUY",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Lay's Baharatlı Süper Boy 125 g",
@@ -2156,7 +2166,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "12:Getir:lay_firindan__110:MULTI_BUY",
+        "id": "13:Getir:lay_firindan__110:MULTI_BUY",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Lay’s Fırından 110 g",
@@ -2174,7 +2184,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "getir-app://search?q=lays%20super",
+        "url": "getir-app://search?q=lays%20yogurt",
         "cheapest_rival_market": "GetirBüyük",
         "cheapest_rival_unit_price": 77.5,
         "cheapest_rival_tl_per_kg": 704.55,
@@ -2184,7 +2194,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "13:A101:cipso_tirtikli_klasik_patates_cipsi__195:CASH_SINGLE",
+        "id": "14:A101:cipso_tirtikli_klasik_patates_cipsi__195:CASH_SINGLE",
         "market": "A101",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Cipso Tırtıklı Klasik Patates Cipsi 195 Gr",
@@ -2212,7 +2222,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "14:BİM:eti_popkek_portakalli_kek__60:CASH_SINGLE",
+        "id": "15:BİM:eti_popkek_portakalli_kek__60:CASH_SINGLE",
         "market": "BİM",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Eti Popkek Portakallı Kek 60 Gr",
@@ -2240,7 +2250,91 @@
         "tier": "NORMAL"
       },
       {
-        "id": "15:Tarım Kredi Koop:tadelle_findik_dolgulu_sutlu_cikolata__52:CASH_SINGLE",
+        "id": "16:ŞOK:lay_yogurt_mevsim_yesillikli_patates_cipsi__125:CASH_SINGLE",
+        "market": "ŞOK",
+        "source": "sokmarket.com.tr",
+        "product_name": "Lay's Yoğurt Mevsim Yeşillikli Patates Cipsi 125 g",
+        "brand": "Lay's",
+        "effective_unit_price": 55.9,
+        "checkout_price": 55.9,
+        "regular_price": 75.0,
+        "gram_or_ml": 125.0,
+        "unit_kind": "g",
+        "tl_per_kg_or_l": 447.2,
+        "discount_pct_own": 25.5,
+        "condition_type": "CASH_SINGLE",
+        "condition_label_tr": "Tekli Peşin",
+        "condition_text": "",
+        "status": "ACTIVE",
+        "valid_from": null,
+        "valid_to": null,
+        "url": "https://www.sokmarket.com.tr/lay-s-yogurt-mevsim-yesillikli-patates-cipsi-125-g-p-417612",
+        "cheapest_rival_market": "Migros",
+        "cheapest_rival_unit_price": 94.95,
+        "cheapest_rival_tl_per_kg": 593.44,
+        "diff_pct": -24.6,
+        "note": "Geçmiş ort. farkı: -20.4%",
+        "upcoming_verdict": "",
+        "tier": "NORMAL"
+      },
+      {
+        "id": "17:ŞOK:lay_yogurt_mevsim_yesillikleri_super_boy__125:CASH_SINGLE",
+        "market": "ŞOK",
+        "source": "marketfiyati.org.tr (arama)",
+        "product_name": "Lay's Yoğurt & Mevsim Yeşillikleri Süper Boy 125 Gr",
+        "brand": "Lay's",
+        "effective_unit_price": 55.9,
+        "checkout_price": 55.9,
+        "regular_price": null,
+        "gram_or_ml": 125.0,
+        "unit_kind": "g",
+        "tl_per_kg_or_l": 447.2,
+        "discount_pct_own": null,
+        "condition_type": "CASH_SINGLE",
+        "condition_label_tr": "Tekli Peşin",
+        "condition_text": "",
+        "status": "ACTIVE",
+        "valid_from": null,
+        "valid_to": null,
+        "url": "https://marketfiyati.org.tr/detay/1L3Z",
+        "cheapest_rival_market": "Migros",
+        "cheapest_rival_unit_price": 94.95,
+        "cheapest_rival_tl_per_kg": 593.44,
+        "diff_pct": -24.6,
+        "note": "Geçmiş ort. farkı: -20.4%",
+        "upcoming_verdict": "",
+        "tier": "NORMAL"
+      },
+      {
+        "id": "18:Migros:algida_cornetto_classico_kaymak_cilek__490:CASH_SINGLE",
+        "market": "Migros",
+        "source": "marketfiyati.org.tr (arama)",
+        "product_name": "Algida Cornetto Classico 2 Kaymak 2 Çilek 490 Ml",
+        "brand": "Algida",
+        "effective_unit_price": 150.0,
+        "checkout_price": 150.0,
+        "regular_price": null,
+        "gram_or_ml": 490.0,
+        "unit_kind": "ml",
+        "tl_per_kg_or_l": 306.12,
+        "discount_pct_own": null,
+        "condition_type": "CASH_SINGLE",
+        "condition_label_tr": "Tekli Peşin",
+        "condition_text": "",
+        "status": "ACTIVE",
+        "valid_from": null,
+        "valid_to": null,
+        "url": "https://marketfiyati.org.tr/detay/1Z41",
+        "cheapest_rival_market": "Yunus Online",
+        "cheapest_rival_unit_price": 50.0,
+        "cheapest_rival_tl_per_kg": 400.0,
+        "diff_pct": -23.5,
+        "note": "",
+        "upcoming_verdict": "",
+        "tier": "NORMAL"
+      },
+      {
+        "id": "19:Tarım Kredi Koop:tadelle_findik_dolgulu_sutlu_cikolata__52:CASH_SINGLE",
         "market": "Tarım Kredi Koop",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Tadelle Fındık Dolgulu Sütlü Çikolata",
@@ -2268,7 +2362,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "16:BİM:solen_ozmo_mini_eggs_poset__154:CASH_SINGLE",
+        "id": "20:BİM:solen_ozmo_mini_eggs_poset__154:CASH_SINGLE",
         "market": "BİM",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Şölen Ozmo Mini Eggs Poşet 154 Gr",
@@ -2296,7 +2390,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "17:ŞOK:funchos_patates_cipsi_kese_kagidi__250:CASH_SINGLE",
+        "id": "21:ŞOK:funchos_patates_cipsi_kese_kagidi__250:CASH_SINGLE",
         "market": "ŞOK",
         "source": "sokmarket.com.tr",
         "product_name": "Funchos Patates Cipsi Kese Kağıdı 250 g",
@@ -2324,35 +2418,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "18:ŞOK:funchos_popcorn_cipsi_kese_kagidinda__150:CASH_SINGLE",
-        "market": "ŞOK",
-        "source": "indirimcipanda.com (Vision)",
-        "product_name": "Funchos Popcorn Cipsi Kese Kağıdında",
-        "brand": "Funchos",
-        "effective_unit_price": 49.9,
-        "checkout_price": 49.9,
-        "regular_price": 65.0,
-        "gram_or_ml": 150.0,
-        "unit_kind": "g",
-        "tl_per_kg_or_l": 332.67,
-        "discount_pct_own": 23.2,
-        "condition_type": "CASH_SINGLE",
-        "condition_label_tr": "Tekli Peşin",
-        "condition_text": "",
-        "status": "ACTIVE",
-        "valid_from": "2026-12-16",
-        "valid_to": "2027-01-05",
-        "url": "https://indirimcipanda.com/brosur/sok-haftanin-firsatlari-16-aralik-2026-05-ocak-2027",
-        "cheapest_rival_market": null,
-        "cheapest_rival_unit_price": null,
-        "cheapest_rival_tl_per_kg": null,
-        "diff_pct": null,
-        "note": "Geçmiş ort. farkı: +0.0% · Kendi İndirimi — Rakip Doğrulanamadı",
-        "upcoming_verdict": "",
-        "tier": "NORMAL"
-      },
-      {
-        "id": "19:A101:cizmeci_time_wafer_master_slim_gofrette__128:CASH_SINGLE",
+        "id": "22:A101:cizmeci_time_wafer_master_slim_gofrette__128:CASH_SINGLE",
         "market": "A101",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Çizmeci Time Wafer Master Slim Gofrette 128 Gr",
@@ -2380,7 +2446,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "20:A101:cizmeci_time_wafer_master_slim_gofret__128:CASH_SINGLE",
+        "id": "23:A101:cizmeci_time_wafer_master_slim_gofret__128:CASH_SINGLE",
         "market": "A101",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Çizmeci Time Wafer Master Slim Gofret Limon 128 Gr",
@@ -2408,7 +2474,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "21:BİM:wafer_master_kakaolu_findik_kremali_rulo__648:CASH_SINGLE",
+        "id": "24:BİM:wafer_master_kakaolu_findik_kremali_rulo__648:CASH_SINGLE",
         "market": "BİM",
         "source": "indirimcipanda.com",
         "product_name": "Wafer Master Kakaolu Fındık Kremalı Rulo Gofret 108x6 g",
@@ -2436,7 +2502,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "22:BİM:osmanoglu_damak_tadi_ekler__240:CASH_SINGLE",
+        "id": "25:BİM:osmanoglu_damak_tadi_ekler__240:CASH_SINGLE",
         "market": "BİM",
         "source": "bim.com.tr",
         "product_name": "Osmanoğlu Damak Tadı Ekler 240 g",
@@ -2464,7 +2530,35 @@
         "tier": "NORMAL"
       },
       {
-        "id": "23:Tarım Kredi Koop:mood_biscolata_kirmizi_kutu__125:CASH_SINGLE",
+        "id": "26:Getir:nesfit_karamelli_bar__24:MULTI_BUY",
+        "market": "Getir",
+        "source": "Getir Uygulama (Android)",
+        "product_name": "Nesfit Karamelli Bar 23,5 g",
+        "brand": "Nesfit",
+        "effective_unit_price": 40.33,
+        "checkout_price": 60.5,
+        "regular_price": null,
+        "gram_or_ml": 23.5,
+        "unit_kind": "g",
+        "tl_per_kg_or_l": 1716.17,
+        "discount_pct_own": null,
+        "condition_type": "MULTI_BUY",
+        "condition_label_tr": "Çoklu Alım (3 ad.) · 3 al 2 öde",
+        "condition_text": "3 al 2 öde",
+        "status": "ACTIVE",
+        "valid_from": null,
+        "valid_to": null,
+        "url": "getir-app://search?q=nesfit%20beyaz",
+        "cheapest_rival_market": "GetirBüyük",
+        "cheapest_rival_unit_price": 50.99,
+        "cheapest_rival_tl_per_kg": 2169.79,
+        "diff_pct": -20.9,
+        "note": "",
+        "upcoming_verdict": "",
+        "tier": "NORMAL"
+      },
+      {
+        "id": "27:Tarım Kredi Koop:mood_biscolata_kirmizi_kutu__125:CASH_SINGLE",
         "market": "Tarım Kredi Koop",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Mood Biscolata Kırmızı Kutu",
@@ -2492,7 +2586,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "24:Getir:mars_snickers_white__45:MULTI_BUY",
+        "id": "28:Getir:mars_snickers_white__45:MULTI_BUY",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Mars Snickers White 45 ml",
@@ -2520,7 +2614,35 @@
         "tier": "NORMAL"
       },
       {
-        "id": "25:GetirBüyük:algida_maras_usulu_kesme__650:MULTI_BUY",
+        "id": "29:GetirBüyük:nesfit_cikolatali_li__118:CASH_SINGLE",
+        "market": "GetirBüyük",
+        "source": "GetirBüyük Uygulama (Android)",
+        "product_name": "Nesfit Çikolatalı 5'li Paket 5 x 23,5 g",
+        "brand": "Nesfit",
+        "effective_unit_price": 216.99,
+        "checkout_price": 216.99,
+        "regular_price": 254.95,
+        "gram_or_ml": 117.5,
+        "unit_kind": "g",
+        "tl_per_kg_or_l": 1846.72,
+        "discount_pct_own": 14.9,
+        "condition_type": "CASH_SINGLE",
+        "condition_label_tr": "Tekli Peşin",
+        "condition_text": "",
+        "status": "ACTIVE",
+        "valid_from": null,
+        "valid_to": null,
+        "url": "getirbuyuk-app://search?q=nesfit%20beyaz",
+        "cheapest_rival_market": "Getir",
+        "cheapest_rival_unit_price": 272.5,
+        "cheapest_rival_tl_per_kg": 2319.15,
+        "diff_pct": -20.4,
+        "note": "",
+        "upcoming_verdict": "",
+        "tier": "NORMAL"
+      },
+      {
+        "id": "30:GetirBüyük:algida_maras_usulu_kesme__650:MULTI_BUY",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Algida Maraş Usulü Kesme 650 ml",
@@ -2548,7 +2670,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "26:ŞOK:amigo_ketcap_misir_cerezi__130:CASH_SINGLE",
+        "id": "31:ŞOK:amigo_ketcap_misir_cerezi__130:CASH_SINGLE",
         "market": "ŞOK",
         "source": "sokmarket.com.tr",
         "product_name": "Amigo Ketçap Aromalı Mısır Çerezi 130 g",
@@ -2576,7 +2698,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "27:GetirBüyük:eti_topkek_meyveli__200:CASH_SINGLE",
+        "id": "32:GetirBüyük:eti_topkek_meyveli__200:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Eti Topkek Meyveli 5 x 40 g",
@@ -2604,7 +2726,91 @@
         "tier": "NORMAL"
       },
       {
-        "id": "28:Getir:dr_oetker_misir_nisastasi__150:CASH_SINGLE",
+        "id": "33:GetirBüyük:maras_usulu_cup__105:MULTI_BUY",
+        "market": "GetirBüyük",
+        "source": "GetirBüyük Uygulama (Android)",
+        "product_name": "Maraş Usulü Cup 105 ml",
+        "brand": "Maraş",
+        "effective_unit_price": 31.99,
+        "checkout_price": 39.99,
+        "regular_price": null,
+        "gram_or_ml": 105.0,
+        "unit_kind": "ml",
+        "tl_per_kg_or_l": 304.67,
+        "discount_pct_own": null,
+        "condition_type": "MULTI_BUY",
+        "condition_label_tr": "Çoklu Alım (2 ad.) · 2. %40 İndirim",
+        "condition_text": "2. %40 İndirim",
+        "status": "ACTIVE",
+        "valid_from": null,
+        "valid_to": null,
+        "url": "getirbuyuk-app://search?q=mara%20peak",
+        "cheapest_rival_market": "Getir",
+        "cheapest_rival_unit_price": 39.99,
+        "cheapest_rival_tl_per_kg": 380.86,
+        "diff_pct": -20.0,
+        "note": "",
+        "upcoming_verdict": "",
+        "tier": "NORMAL"
+      },
+      {
+        "id": "34:GetirBüyük:jelibon_sour_patch_kids__80:MULTI_BUY",
+        "market": "GetirBüyük",
+        "source": "GetirBüyük Uygulama (Android)",
+        "product_name": "Jelibon Sour Patch Kids 80 g",
+        "brand": "Jelibon",
+        "effective_unit_price": 32.0,
+        "checkout_price": 63.99,
+        "regular_price": null,
+        "gram_or_ml": 80.0,
+        "unit_kind": "g",
+        "tl_per_kg_or_l": 400.0,
+        "discount_pct_own": null,
+        "condition_type": "MULTI_BUY",
+        "condition_label_tr": "Çoklu Alım (4 ad.) · 4 al 2 öde",
+        "condition_text": "4 al 2 öde",
+        "status": "ACTIVE",
+        "valid_from": null,
+        "valid_to": null,
+        "url": "getirbuyuk-app://search?q=jelibon%20sour",
+        "cheapest_rival_market": "Yunus Online",
+        "cheapest_rival_unit_price": 39.9,
+        "cheapest_rival_tl_per_kg": 498.75,
+        "diff_pct": -19.8,
+        "note": "",
+        "upcoming_verdict": "",
+        "tier": "NORMAL"
+      },
+      {
+        "id": "35:GetirBüyük:jelibon_sour_patch_karpuz__80:MULTI_BUY",
+        "market": "GetirBüyük",
+        "source": "GetirBüyük Uygulama (Android)",
+        "product_name": "Jelibon Sour Patch Karpuz 80 g",
+        "brand": "Jelibon",
+        "effective_unit_price": 32.0,
+        "checkout_price": 63.99,
+        "regular_price": null,
+        "gram_or_ml": 80.0,
+        "unit_kind": "g",
+        "tl_per_kg_or_l": 400.0,
+        "discount_pct_own": null,
+        "condition_type": "MULTI_BUY",
+        "condition_label_tr": "Çoklu Alım (4 ad.) · 4 al 2 öde",
+        "condition_text": "4 al 2 öde",
+        "status": "ACTIVE",
+        "valid_from": null,
+        "valid_to": null,
+        "url": "getirbuyuk-app://search?q=jelibon%20sour",
+        "cheapest_rival_market": "Yunus Online",
+        "cheapest_rival_unit_price": 39.9,
+        "cheapest_rival_tl_per_kg": 498.75,
+        "diff_pct": -19.8,
+        "note": "",
+        "upcoming_verdict": "",
+        "tier": "NORMAL"
+      },
+      {
+        "id": "36:Getir:dr_oetker_misir_nisastasi__150:CASH_SINGLE",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Dr. Oetker Mısır Nişastası 150 g",
@@ -2632,7 +2838,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "29:A101:sambella_cikolata_kapli_meyve_citirlari_dondurulmus__116:CASH_SINGLE",
+        "id": "37:A101:sambella_cikolata_kapli_meyve_citirlari_dondurulmus__116:CASH_SINGLE",
         "market": "A101",
         "source": "A101 Uygulama (Android)",
         "product_name": "Sambella Çikolata Kaplı Meyve Çıtırları Dondurulmuş 116 G",
@@ -2660,7 +2866,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "30:A101:sambella_dondurulmus_cikolata_kapli_meyve_citirlari__116:CASH_SINGLE",
+        "id": "38:A101:sambella_dondurulmus_cikolata_kapli_meyve_citirlari__116:CASH_SINGLE",
         "market": "A101",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Sambella Dondurulmuş Çikolata Kaplı Meyve Çıtırları",
@@ -2688,7 +2894,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "31:A101:lays_firindan_izgara_sebzeli_patates_cipsi__110:CASH_SINGLE",
+        "id": "39:A101:lays_firindan_izgara_sebzeli_patates_cipsi__110:CASH_SINGLE",
         "market": "A101",
         "source": "A101 Uygulama (Android)",
         "product_name": "Lays Fırından Izgara Sebzeli Patates Cipsi 110 G",
@@ -2706,7 +2912,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "a101-app://search?q=lays%20super",
+        "url": "a101-app://search?q=lays%20yogurt",
         "cheapest_rival_market": "Akakçe (Web)",
         "cheapest_rival_unit_price": 78.0,
         "cheapest_rival_tl_per_kg": 709.09,
@@ -2716,7 +2922,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "32:Yunus Online:solen_biscolata_starz_bitter__82:CASH_SINGLE",
+        "id": "40:Yunus Online:solen_biscolata_starz_bitter__82:CASH_SINGLE",
         "market": "Yunus Online",
         "source": "yunusonline.com (arama)",
         "product_name": "SOLEN BISCOLATA STARZ BITTER 82 GR",
@@ -2744,7 +2950,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "33:ŞOK:eti_browni_gold_cikolata_soslu_cikolatali__45:CASH_SINGLE",
+        "id": "41:ŞOK:eti_browni_gold_cikolata_soslu_cikolatali__45:CASH_SINGLE",
         "market": "ŞOK",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Eti Browni Gold Çikolata Soslu Çikolatalı Kek 45 Gr",
@@ -2772,7 +2978,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "34:ŞOK:lay_klasik_super_boy__125:CASH_SINGLE",
+        "id": "42:ŞOK:lay_klasik_super_boy__125:CASH_SINGLE",
         "market": "ŞOK",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Lay's Klasik Süper Boy 125 Gr",
@@ -2800,7 +3006,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "35:A101:7days_kakaolu_kruvasan__240:CASH_SINGLE",
+        "id": "43:A101:7days_kakaolu_kruvasan__240:CASH_SINGLE",
         "market": "A101",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "7Days Kakaolu Kruvasan",
@@ -2828,7 +3034,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "36:Migros:karisik_ekstra_promosyon__200:CARD_REQUIRED",
+        "id": "44:Migros:karisik_ekstra_promosyon__200:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Karışık Ekstra Promosyon 200 G",
@@ -2856,7 +3062,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "37:A101:cizmeci_time_mango_kremali_rulo_gofret__280:CASH_SINGLE",
+        "id": "45:A101:cizmeci_time_mango_kremali_rulo_gofret__280:CASH_SINGLE",
         "market": "A101",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Çizmeci Time Mango Kremalı Rulo Gofret 280 Gr",
@@ -2884,7 +3090,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "38:GetirBüyük:tadelle_sutlu_cikolata_findik_gofret__28:CASH_SINGLE",
+        "id": "46:GetirBüyük:tadelle_sutlu_cikolata_findik_gofret__28:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Tadelle Sütlü Çikolata Fındık Gofret 28 g",
@@ -2912,7 +3118,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "39:GetirBüyük:tadelle_sutlu_cikolata__280:CASH_SINGLE",
+        "id": "47:GetirBüyük:tadelle_sutlu_cikolata__280:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Tadelle Sütlü Çikolata 10 x 28 g",
@@ -2940,7 +3146,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "40:Migros:dr_oetker_cilekli_kostebek_pasta__430:CASH_SINGLE",
+        "id": "48:Migros:dr_oetker_cilekli_kostebek_pasta__430:CASH_SINGLE",
         "market": "Migros",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Dr. Oetker Çilekli Köstebek Pasta 430 Gr",
@@ -2968,7 +3174,35 @@
         "tier": "NORMAL"
       },
       {
-        "id": "41:Tarım Kredi Koop:haribo_altin_ayicik_yumusak_seker__130:CASH_SINGLE",
+        "id": "49:Getir:nesfit_kirmizi_meyveli_bar__24:MULTI_BUY",
+        "market": "Getir",
+        "source": "Getir Uygulama (Android)",
+        "product_name": "Nesfit Kırmızı Meyveli Bar 23,5 g",
+        "brand": "Nesfit",
+        "effective_unit_price": 40.33,
+        "checkout_price": 60.5,
+        "regular_price": null,
+        "gram_or_ml": 23.5,
+        "unit_kind": "g",
+        "tl_per_kg_or_l": 1716.17,
+        "discount_pct_own": null,
+        "condition_type": "MULTI_BUY",
+        "condition_label_tr": "Çoklu Alım (3 ad.) · 3 al 2 öde",
+        "condition_text": "3 al 2 öde",
+        "status": "ACTIVE",
+        "valid_from": null,
+        "valid_to": null,
+        "url": "getir-app://search?q=nesfit%20beyaz",
+        "cheapest_rival_market": "GetirBüyük",
+        "cheapest_rival_unit_price": 137.99,
+        "cheapest_rival_tl_per_kg": 2044.3,
+        "diff_pct": -16.1,
+        "note": "",
+        "upcoming_verdict": "",
+        "tier": "NORMAL"
+      },
+      {
+        "id": "50:Tarım Kredi Koop:haribo_altin_ayicik_yumusak_seker__130:CASH_SINGLE",
         "market": "Tarım Kredi Koop",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Haribo Altın Ayıcık Yumuşak Şeker 130 Gr",
@@ -2996,7 +3230,35 @@
         "tier": "NORMAL"
       },
       {
-        "id": "42:ŞOK:lay_firindan_yogurt_mevsim_yesillikli__110:CASH_SINGLE",
+        "id": "51:GetirBüyük:nesfit_cikolatali__70:CASH_SINGLE",
+        "market": "GetirBüyük",
+        "source": "GetirBüyük Uygulama (Android)",
+        "product_name": "Nesfit Çikolatalı 3 x 23,5 g",
+        "brand": "Nesfit",
+        "effective_unit_price": 137.99,
+        "checkout_price": 137.99,
+        "regular_price": 152.97,
+        "gram_or_ml": 70.5,
+        "unit_kind": "g",
+        "tl_per_kg_or_l": 1957.3,
+        "discount_pct_own": 9.8,
+        "condition_type": "CASH_SINGLE",
+        "condition_label_tr": "Tekli Peşin",
+        "condition_text": "",
+        "status": "ACTIVE",
+        "valid_from": null,
+        "valid_to": null,
+        "url": "getirbuyuk-app://search?q=nesfit%20beyaz",
+        "cheapest_rival_market": "Getir",
+        "cheapest_rival_unit_price": 163.5,
+        "cheapest_rival_tl_per_kg": 2319.15,
+        "diff_pct": -15.6,
+        "note": "",
+        "upcoming_verdict": "",
+        "tier": "NORMAL"
+      },
+      {
+        "id": "52:ŞOK:lay_firindan_yogurt_mevsim_yesillikli__110:CASH_SINGLE",
         "market": "ŞOK",
         "source": "sokmarket.com.tr",
         "product_name": "Lay's Fırından Yoğurt Mevsim Yeşillikli 110 g",
@@ -3024,7 +3286,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "43:GetirBüyük:cipso_ketcap__160:MULTI_BUY",
+        "id": "53:GetirBüyük:cipso_ketcap__160:MULTI_BUY",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Cipso Ketçap Aromalı 160 g",
@@ -3052,7 +3314,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "44:GetirBüyük:tadelle_findikli_sutlu__30:CASH_SINGLE",
+        "id": "54:GetirBüyük:tadelle_findikli_sutlu__30:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Tadelle Fındıklı Sütlü 30 g",
@@ -3080,7 +3342,35 @@
         "tier": "NORMAL"
       },
       {
-        "id": "45:Getir:master_potato_bbq_soslu__160:MULTI_BUY",
+        "id": "55:ŞOK:lay_firinlanmis_yogurt_mevsim_yesillikleri__110:CASH_SINGLE",
+        "market": "ŞOK",
+        "source": "marketfiyati.org.tr (arama)",
+        "product_name": "Lay's Fırınlanmış Yoğurt & Mevsim Yeşillikleri 110 Gr",
+        "brand": "Lay's",
+        "effective_unit_price": 55.9,
+        "checkout_price": 55.9,
+        "regular_price": null,
+        "gram_or_ml": 110.0,
+        "unit_kind": "g",
+        "tl_per_kg_or_l": 508.18,
+        "discount_pct_own": null,
+        "condition_type": "CASH_SINGLE",
+        "condition_label_tr": "Tekli Peşin",
+        "condition_text": "",
+        "status": "ACTIVE",
+        "valid_from": null,
+        "valid_to": null,
+        "url": "https://marketfiyati.org.tr/detay/1KYI",
+        "cheapest_rival_market": "Migros",
+        "cheapest_rival_unit_price": 94.95,
+        "cheapest_rival_tl_per_kg": 593.44,
+        "diff_pct": -14.4,
+        "note": "Geçmiş ort. farkı: -25.5%",
+        "upcoming_verdict": "",
+        "tier": "NORMAL"
+      },
+      {
+        "id": "56:Getir:master_potato_bbq_soslu__160:MULTI_BUY",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Master Potato BBQ Soslu 160 g",
@@ -3098,7 +3388,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "getir-app://search?q=master%20potato%20soganli",
+        "url": "getir-app://search?q=master%20potato%20bbq",
         "cheapest_rival_market": "GetirBüyük",
         "cheapest_rival_unit_price": 122.99,
         "cheapest_rival_tl_per_kg": 768.69,
@@ -3108,7 +3398,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "46:GetirBüyük:eti_paylasimlik_kek_urun__unk:CASH_SINGLE",
+        "id": "57:GetirBüyük:eti_paylasimlik_kek_urun__unk:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Eti Paylaşımlık Kek Paketi 3 Ürün",
@@ -3126,7 +3416,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "getirbuyuk-app://search?q=eti%20paykek",
+        "url": "getirbuyuk-app://search?q=eti%20paylasimlik",
         "cheapest_rival_market": "Getir",
         "cheapest_rival_unit_price": 226.99,
         "cheapest_rival_tl_per_kg": null,
@@ -3136,7 +3426,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "47:GetirBüyük:nutymax_mini_antep_fistikli_kremali__230:MULTI_BUY",
+        "id": "58:GetirBüyük:nutymax_mini_antep_fistikli_kremali__230:MULTI_BUY",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Nutymax Mini Antep Fıstıklı Kremalı 230 g",
@@ -3164,7 +3454,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "48:GetirBüyük:nutymax_mini_antep_fistikli_kremali__920:CASH_SINGLE",
+        "id": "59:GetirBüyük:nutymax_mini_antep_fistikli_kremali__920:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Nutymax Mini Antep Fıstıklı Kremalı 4 x 230 g",
@@ -3192,7 +3482,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "49:Migros:kinder_bueno_dark_findik_kremali_cikolata__43:CASH_SINGLE",
+        "id": "60:Migros:kinder_bueno_dark_findik_kremali_cikolata__43:CASH_SINGLE",
         "market": "Migros",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Kinder Bueno Dark Fındık Kremalı Çikolata Kaplamalı Gofret 43 Gr",
@@ -3220,7 +3510,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "50:GetirBüyük:nutymax_antep_fistikli__220:CASH_SINGLE",
+        "id": "61:GetirBüyük:nutymax_antep_fistikli__220:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Nutymax Antep Fıstıklı 5 x 44 g",
@@ -3248,7 +3538,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "51:GetirBüyük:patos_cipso_ikilisi_urun__unk:CASH_SINGLE",
+        "id": "62:GetirBüyük:patos_cipso_ikilisi_urun__unk:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Patos & Cipso İkilisi 2 ürün",
@@ -3276,7 +3566,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "52:Yunus Online:solen_biscolata_starz_sutlu__82:CASH_SINGLE",
+        "id": "63:Yunus Online:solen_biscolata_starz_sutlu__82:CASH_SINGLE",
         "market": "Yunus Online",
         "source": "yunusonline.com (arama)",
         "product_name": "SOLEN BISCOLATA STARZ SUTLU 82 GR",
@@ -3304,7 +3594,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "53:Yunus Online:magnum_mini_double_karad_bog__345:MULTI_BUY",
+        "id": "64:Yunus Online:magnum_mini_double_karad_bog__345:MULTI_BUY",
         "market": "Yunus Online",
         "source": "yunusonline.com (kampanya)",
         "product_name": "MAGNUM MINI DOUBLE KARAD.BOG.345 ML",
@@ -3332,7 +3622,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "54:GetirBüyük:cheetos_adet__unk:CASH_SINGLE",
+        "id": "65:GetirBüyük:cheetos_adet__unk:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Cheetos Paketi 9 Adet",
@@ -3350,7 +3640,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "getirbuyuk-app://search?q=cheetos%20firindan",
+        "url": "getirbuyuk-app://search?q=cheetos%20paketi",
         "cheapest_rival_market": "Getir",
         "cheapest_rival_unit_price": 290.5,
         "cheapest_rival_tl_per_kg": null,
@@ -3360,7 +3650,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "55:GetirBüyük:eti_popkek_uclusu_adet__unk:CASH_SINGLE",
+        "id": "66:GetirBüyük:eti_popkek_uclusu_adet__unk:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Eti Popkek Üçlüsü 3 Adet",
@@ -3388,7 +3678,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "56:Migros:kinder_surprise_lu__60:CASH_SINGLE",
+        "id": "67:Migros:kinder_surprise_lu__60:CASH_SINGLE",
         "market": "Migros",
         "source": "indirimcipanda.com",
         "product_name": "Kinder Surprise 3'lü 60 gr",
@@ -3416,7 +3706,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "57:Migros:kinder_surprise__60:CASH_SINGLE",
+        "id": "68:Migros:kinder_surprise__60:CASH_SINGLE",
         "market": "Migros",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Kinder Surprise 3x20 Gr",
@@ -3444,7 +3734,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "58:GetirBüyük:kinder_joy_pingui_adet__unk:CASH_SINGLE",
+        "id": "69:GetirBüyük:kinder_joy_pingui_adet__unk:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Kinder Joy & Kinder Pingui 4 Adet",
@@ -3462,7 +3752,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "getirbuyuk-app://search?q=kinder%20bueno",
+        "url": "getirbuyuk-app://search?q=kinder%20surprise",
         "cheapest_rival_market": "Getir",
         "cheapest_rival_unit_price": 151.5,
         "cheapest_rival_tl_per_kg": null,
@@ -3472,7 +3762,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "59:GetirBüyük:milka_bonibon_lu__unk:MULTI_BUY",
+        "id": "70:GetirBüyük:milka_bonibon_lu__unk:MULTI_BUY",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Milka Bonibon 3'lü",
@@ -3500,7 +3790,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "60:Getir:lay_yogurt_ve_mevsim_yesillikli__125:MULTI_BUY",
+        "id": "71:Getir:lay_yogurt_ve_mevsim_yesillikli__125:MULTI_BUY",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Lay’s Yoğurt ve Mevsim Yeşillikli 125 g",
@@ -3518,7 +3808,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "getir-app://search?q=lays%20super",
+        "url": "getir-app://search?q=lays%20yogurt",
         "cheapest_rival_market": "GetirBüyük",
         "cheapest_rival_unit_price": 170.5,
         "cheapest_rival_tl_per_kg": 532.81,
@@ -3528,7 +3818,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "61:GetirBüyük:patos_acili_adet__unk:CASH_SINGLE",
+        "id": "72:GetirBüyük:patos_acili_adet__unk:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Patos Acılı  Paketi 2 Adet",
@@ -3556,7 +3846,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "62:GetirBüyük:mars__153:CASH_SINGLE",
+        "id": "73:GetirBüyük:mars__153:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Mars 3 x 51 g",
@@ -3584,7 +3874,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "63:BİM:serel_fistikli_helva__500:CASH_SINGLE",
+        "id": "74:BİM:serel_fistikli_helva__500:CASH_SINGLE",
         "market": "BİM",
         "source": "bim.com.tr",
         "product_name": "Serel Fıstıklı Helva 500 g",
@@ -3612,7 +3902,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "64:GetirBüyük:doritos_taco_jelibon_sour_patch_adet__unk:CASH_SINGLE",
+        "id": "75:GetirBüyük:doritos_taco_jelibon_sour_patch_adet__unk:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Doritos Taco & Jelibon Sour Patch 2 Adet",
@@ -3630,7 +3920,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "getirbuyuk-app://search?q=doritos%20shots",
+        "url": "getirbuyuk-app://search?q=jelibon%20sour",
         "cheapest_rival_market": "Getir",
         "cheapest_rival_unit_price": 135.5,
         "cheapest_rival_tl_per_kg": null,
@@ -3640,7 +3930,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "65:GetirBüyük:polo_original__170:CASH_SINGLE",
+        "id": "76:GetirBüyük:polo_original__170:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Polo Original 5 x 34 g",
@@ -3658,7 +3948,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "getirbuyuk-app://search?q=polo%20naneli",
+        "url": "getirbuyuk-app://search?q=polo%20original",
         "cheapest_rival_market": "Getir",
         "cheapest_rival_unit_price": 159.99,
         "cheapest_rival_tl_per_kg": 941.12,
@@ -3668,7 +3958,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "66:GetirBüyük:eti_browni_gold_cikolatali__225:CASH_SINGLE",
+        "id": "77:GetirBüyük:eti_browni_gold_cikolatali__225:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Eti Browni Gold Çikolatalı 5 x 45 g",
@@ -3696,7 +3986,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "67:BİM:sayley_krema_kakaolu_findik__500:CASH_SINGLE",
+        "id": "78:BİM:sayley_krema_kakaolu_findik__500:CASH_SINGLE",
         "market": "BİM",
         "source": "bim.com.tr",
         "product_name": "Sayley Krema Kakaolu Fındık 500 g",
@@ -3724,35 +4014,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "68:Tarım Kredi Koop:tadelle_findik_dolgulu_cikolata_sutlu__90:BASKET_THRESHOLD",
-        "market": "Tarım Kredi Koop",
-        "source": "indirimcipanda.com (Vision)",
-        "product_name": "Tadelle Fındık Dolgulu Çikolata Sütlü",
-        "brand": "Tadelle",
-        "effective_unit_price": 79.9,
-        "checkout_price": 79.9,
-        "regular_price": 109.9,
-        "gram_or_ml": 90.0,
-        "unit_kind": "g",
-        "tl_per_kg_or_l": 887.78,
-        "discount_pct_own": 27.3,
-        "condition_type": "BASKET_THRESHOLD",
-        "condition_label_tr": "Sepet Limiti · 25 TL ve üzeri alışverişlerde",
-        "condition_text": "25 TL ve üzeri alışverişlerde",
-        "status": "ACTIVE",
-        "valid_from": "2026-12-17",
-        "valid_to": "2026-12-23",
-        "url": "https://indirimcipanda.com/brosur/tarim-kredi-kooperatif-indirim-brosuru-17-23-aralik-2026",
-        "cheapest_rival_market": "MarketFiyatı",
-        "cheapest_rival_unit_price": 30.0,
-        "cheapest_rival_tl_per_kg": 1000.0,
-        "diff_pct": -11.2,
-        "note": "Geçmiş ort. farkı: +0.0%",
-        "upcoming_verdict": "",
-        "tier": "NORMAL"
-      },
-      {
-        "id": "69:Tarım Kredi Koop:tadelle_king_size_bar_findik_parcacikli__52:CASH_SINGLE",
+        "id": "79:Tarım Kredi Koop:tadelle_king_size_bar_findik_parcacikli__52:CASH_SINGLE",
         "market": "Tarım Kredi Koop",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Tadelle King Size Bar Fındık Parçacıklı Çikolata 52 Gr",
@@ -3780,7 +4042,35 @@
         "tier": "NORMAL"
       },
       {
-        "id": "70:GetirBüyük:lay_klasik_baharatli_cips_adet__unk:CASH_SINGLE",
+        "id": "80:GetirBüyük:nesfit_karamelli_besli_adet__unk:CASH_SINGLE",
+        "market": "GetirBüyük",
+        "source": "GetirBüyük Uygulama (Android)",
+        "product_name": "Nesfit Karamelli Beşli Paket 5 Adet",
+        "brand": "Nesfit",
+        "effective_unit_price": 150.5,
+        "checkout_price": 150.5,
+        "regular_price": 254.95,
+        "gram_or_ml": null,
+        "unit_kind": "g",
+        "tl_per_kg_or_l": null,
+        "discount_pct_own": 41.0,
+        "condition_type": "CASH_SINGLE",
+        "condition_label_tr": "Tekli Peşin",
+        "condition_text": "",
+        "status": "ACTIVE",
+        "valid_from": null,
+        "valid_to": null,
+        "url": "getirbuyuk-app://search?q=nesfit%20beyaz",
+        "cheapest_rival_market": "Getir",
+        "cheapest_rival_unit_price": 169.5,
+        "cheapest_rival_tl_per_kg": null,
+        "diff_pct": -11.2,
+        "note": "",
+        "upcoming_verdict": "",
+        "tier": "NORMAL"
+      },
+      {
+        "id": "81:GetirBüyük:lay_klasik_baharatli_cips_adet__unk:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Lay's Klasik & Baharatlı Cips 2 Adet",
@@ -3808,7 +4098,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "71:GetirBüyük:patiswiss_marsmellow_hot_chocolate__35:CASH_SINGLE",
+        "id": "82:GetirBüyük:patiswiss_marsmellow_hot_chocolate__35:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Patiswiss Marsmellow Hot Chocolate 35 g",
@@ -3836,7 +4126,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "72:GetirBüyük:patiswiss_karamel_cikolata_bombasi__35:CASH_SINGLE",
+        "id": "83:GetirBüyük:patiswiss_karamel_cikolata_bombasi__35:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Patiswiss Karamel Çikolata Bombası 35 g",
@@ -3864,7 +4154,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "73:BİM:milka_tuc_krakerli_tablet_cikolata__87:CASH_SINGLE",
+        "id": "84:BİM:milka_tuc_krakerli_tablet_cikolata__87:CASH_SINGLE",
         "market": "BİM",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Milka Tuc Krakerli Tablet Çikolata 87 Gr",
@@ -3892,7 +4182,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "74:GetirBüyük:patiswiss_kakaolu_kremali_cikolata__200:CASH_SINGLE",
+        "id": "85:GetirBüyük:patiswiss_kakaolu_kremali_cikolata__200:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Patiswiss Kakaolu Kremalı Çikolata 200 g",
@@ -3920,7 +4210,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "75:GetirBüyük:lay_yogurt_mevsim_yesillikli_patates_cipsi__320:CASH_SINGLE",
+        "id": "86:GetirBüyük:lay_yogurt_mevsim_yesillikli_patates_cipsi__320:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Lay’s Yoğurt & Mevsim Yeşillikli Patates Cipsi 2 x 160 g",
@@ -3938,7 +4228,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "getirbuyuk-app://search?q=lays%20firindan",
+        "url": "getirbuyuk-app://search?q=lays%20yogurt",
         "cheapest_rival_market": "Getir",
         "cheapest_rival_unit_price": 190.99,
         "cheapest_rival_tl_per_kg": 596.84,
@@ -3948,7 +4238,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "76:Migros:kinder_surprise_maxi__100:CARD_REQUIRED",
+        "id": "87:Migros:kinder_surprise_maxi__100:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Kinder Surprise Maxi 100 G",
@@ -3976,7 +4266,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "77:BİM:milka_bonibon__73:CASH_SINGLE",
+        "id": "88:BİM:milka_bonibon__73:CASH_SINGLE",
         "market": "BİM",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Milka Bonibon 3x24.3 Gr",
@@ -4004,7 +4294,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "78:BİM:serel_cevizli_helva__500:CASH_SINGLE",
+        "id": "89:BİM:serel_cevizli_helva__500:CASH_SINGLE",
         "market": "BİM",
         "source": "bim.com.tr",
         "product_name": "Serel Cevizli Helva 500 g",
@@ -4032,7 +4322,7 @@
         "tier": "NORMAL"
       },
       {
-        "id": "79:GetirBüyük:eti_topkek_findikli__840:CASH_SINGLE",
+        "id": "90:GetirBüyük:eti_topkek_findikli__840:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Eti Topkek Fındıklı 24 x 35 g",
@@ -4058,39 +4348,39 @@
         "note": "Kendi İndirimi — Rakip Doğrulanamadı",
         "upcoming_verdict": "",
         "tier": "NORMAL"
+      },
+      {
+        "id": "91:Getir:algida_maras_usulu_sade_cikolata__1000:CASH_SINGLE",
+        "market": "Getir",
+        "source": "Getir Uygulama (Android)",
+        "product_name": "Algida Maraş Usulü Sade Çikolata 2 x 500 mL",
+        "brand": "Algida",
+        "effective_unit_price": 359.99,
+        "checkout_price": 359.99,
+        "regular_price": null,
+        "gram_or_ml": 1000.0,
+        "unit_kind": "ml",
+        "tl_per_kg_or_l": 359.99,
+        "discount_pct_own": null,
+        "condition_type": "CASH_SINGLE",
+        "condition_label_tr": "Tekli Peşin",
+        "condition_text": "",
+        "status": "ACTIVE",
+        "valid_from": null,
+        "valid_to": null,
+        "url": "getir-app://search?q=mara%20peak",
+        "cheapest_rival_market": "ŞOK",
+        "cheapest_rival_unit_price": 200.0,
+        "cheapest_rival_tl_per_kg": 400.0,
+        "diff_pct": -10.0,
+        "note": "Ayrıca GetirBüyük puan/çoklu kampanyada (159.60 TL)",
+        "upcoming_verdict": "",
+        "tier": "NORMAL"
       }
     ],
     "upcoming": [
       {
-        "id": "0:A101:jelibon_sour_patch_yumusak_seker__160:CASH_SINGLE",
-        "market": "A101",
-        "source": "indirimcipanda.com (Vision)",
-        "product_name": "Jelibon Sour Patch Yumuşak Şeker",
-        "brand": "Jelibon",
-        "effective_unit_price": 45.0,
-        "checkout_price": 45.0,
-        "regular_price": 62.0,
-        "gram_or_ml": 160.0,
-        "unit_kind": "g",
-        "tl_per_kg_or_l": 281.25,
-        "discount_pct_own": 27.4,
-        "condition_type": "CASH_SINGLE",
-        "condition_label_tr": "Tekli Peşin",
-        "condition_text": "",
-        "status": "UPCOMING",
-        "valid_from": "2026-12-24",
-        "valid_to": "2026-12-30",
-        "url": "https://indirimcipanda.com/brosur/a-101-aldin-aldin-24-30-aralik-2026",
-        "cheapest_rival_market": "Migros",
-        "cheapest_rival_unit_price": 118.45,
-        "cheapest_rival_tl_per_kg": 740.31,
-        "diff_pct": -62.0,
-        "note": "Ayrıca GetirBüyük puan/çoklu kampanyada (32.00 TL)",
-        "upcoming_verdict": "BEKLE (EXTREME)",
-        "tier": "EXTREME"
-      },
-      {
-        "id": "1:A101:schogetten_marshmallowlu_sutlu_cikolata__100:CASH_SINGLE",
+        "id": "0:A101:schogetten_marshmallowlu_sutlu_cikolata__100:CASH_SINGLE",
         "market": "A101",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Schogetten Marshmallowlu Sütlü Çikolata",
@@ -4114,6 +4404,34 @@
         "cheapest_rival_tl_per_kg": 1890.0,
         "diff_pct": -47.6,
         "note": "",
+        "upcoming_verdict": "BEKLE (EXTREME)",
+        "tier": "EXTREME"
+      },
+      {
+        "id": "1:A101:jelibon_sour_patch_yumusak_seker__160:CASH_SINGLE",
+        "market": "A101",
+        "source": "indirimcipanda.com (Vision)",
+        "product_name": "Jelibon Sour Patch Yumuşak Şeker",
+        "brand": "Jelibon",
+        "effective_unit_price": 45.0,
+        "checkout_price": 45.0,
+        "regular_price": 62.0,
+        "gram_or_ml": 160.0,
+        "unit_kind": "g",
+        "tl_per_kg_or_l": 281.25,
+        "discount_pct_own": 27.4,
+        "condition_type": "CASH_SINGLE",
+        "condition_label_tr": "Tekli Peşin",
+        "condition_text": "",
+        "status": "UPCOMING",
+        "valid_from": "2026-12-24",
+        "valid_to": "2026-12-30",
+        "url": "https://indirimcipanda.com/brosur/a-101-aldin-aldin-24-30-aralik-2026",
+        "cheapest_rival_market": "Yunus Online",
+        "cheapest_rival_unit_price": 39.9,
+        "cheapest_rival_tl_per_kg": 498.75,
+        "diff_pct": -43.6,
+        "note": "Ayrıca GetirBüyük puan/çoklu kampanyada (32.00 TL)",
         "upcoming_verdict": "BEKLE (EXTREME)",
         "tier": "EXTREME"
       },
@@ -4342,17 +4660,17 @@
         "tier": "KARSILASTIRILAMADI"
       },
       {
-        "id": "10:A101:werther_karamelli_yumusak_seker__100:CASH_SINGLE",
+        "id": "10:A101:toffifee_findikli_nugali_sutlu_cikolata__125:CASH_SINGLE",
         "market": "A101",
-        "source": "indirimcipanda.com",
-        "product_name": "Werther's Karamelli Yumuşak Şeker 100 g",
-        "brand": "Werther's",
-        "effective_unit_price": 99.0,
-        "checkout_price": 99.0,
+        "source": "indirimcipanda.com (Vision)",
+        "product_name": "Toffifee Fındıklı Nugalı Sütlü Çikolata",
+        "brand": "Toffifee",
+        "effective_unit_price": 125.0,
+        "checkout_price": 125.0,
         "regular_price": null,
-        "gram_or_ml": 100.0,
+        "gram_or_ml": 125.0,
         "unit_kind": "g",
-        "tl_per_kg_or_l": 990.0,
+        "tl_per_kg_or_l": 1000.0,
         "discount_pct_own": null,
         "condition_type": "CASH_SINGLE",
         "condition_label_tr": "Tekli Peşin",
@@ -4389,44 +4707,16 @@
         "valid_from": "2026-12-24",
         "valid_to": "2026-12-30",
         "url": "https://indirimcipanda.com/brosur/a-101-aldin-aldin-24-30-aralik-2026",
-        "cheapest_rival_market": "ŞOK",
-        "cheapest_rival_unit_price": 299.0,
-        "cheapest_rival_tl_per_kg": 1196.0,
-        "diff_pct": 0.0,
-        "note": "Geçmiş ort. farkı: +0.0%",
-        "upcoming_verdict": "BEKLEME (Bugün Daha Ucuz/Aynı)",
-        "tier": "ZAYIF"
-      },
-      {
-        "id": "12:A101:ustad_findik_parcacikli_sut_receli__270:CASH_SINGLE",
-        "market": "A101",
-        "source": "indirimcipanda.com",
-        "product_name": "Üstad Fındık Parçacıklı Süt Reçeli 270 g",
-        "brand": "Üstad",
-        "effective_unit_price": 110.0,
-        "checkout_price": 110.0,
-        "regular_price": null,
-        "gram_or_ml": 270.0,
-        "unit_kind": "g",
-        "tl_per_kg_or_l": 407.41,
-        "discount_pct_own": null,
-        "condition_type": "CASH_SINGLE",
-        "condition_label_tr": "Tekli Peşin",
-        "condition_text": "",
-        "status": "UPCOMING",
-        "valid_from": "2026-12-24",
-        "valid_to": "2026-12-30",
-        "url": "https://indirimcipanda.com/brosur/a-101-aldin-aldin-24-30-aralik-2026",
         "cheapest_rival_market": null,
         "cheapest_rival_unit_price": null,
         "cheapest_rival_tl_per_kg": null,
         "diff_pct": null,
-        "note": "",
+        "note": "Geçmiş ort. farkı: +0.0%",
         "upcoming_verdict": "TAKİP ET",
         "tier": "KARSILASTIRILAMADI"
       },
       {
-        "id": "13:A101:kahve_dunyasi_cikobon_marshmallowlu_sutlu_cikolata__40:CASH_SINGLE",
+        "id": "12:A101:kahve_dunyasi_cikobon_marshmallowlu_sutlu_cikolata__40:CASH_SINGLE",
         "market": "A101",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Kahve Dünyası Çikobon Marshmallowlu Sütlü Çikolata",
@@ -4454,7 +4744,7 @@
         "tier": "KARSILASTIRILAMADI"
       },
       {
-        "id": "14:A101:cipso_tube_patates_cipsi__160:CASH_SINGLE",
+        "id": "13:A101:cipso_tube_patates_cipsi__160:CASH_SINGLE",
         "market": "A101",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Cipso Tube Patates Cipsi",
@@ -4482,7 +4772,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "15:A101:doritos_nacho_misir_cipsi__218:CASH_SINGLE",
+        "id": "14:A101:doritos_nacho_misir_cipsi__218:CASH_SINGLE",
         "market": "A101",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Doritos Nacho Mısır Cipsi",
@@ -4510,7 +4800,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "16:A101:doritos_taco_misir_cipsi__218:CASH_SINGLE",
+        "id": "15:A101:doritos_taco_misir_cipsi__218:CASH_SINGLE",
         "market": "A101",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Doritos Taco Mısır Cipsi",
@@ -4538,7 +4828,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "17:A101:cerezos_cips_misir_kulah__90:CASH_SINGLE",
+        "id": "16:A101:cerezos_cips_misir_kulah__90:CASH_SINGLE",
         "market": "A101",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Çerezos Cips Mısır Külah",
@@ -4566,7 +4856,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "18:A101:lay_firindan_izgara_sebze_tadinda_patates__110:CASH_SINGLE",
+        "id": "17:A101:lay_firindan_izgara_sebze_tadinda_patates__110:CASH_SINGLE",
         "market": "A101",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Lay's Fırından Izgara Sebze Tadında Patates Cipsi",
@@ -4594,7 +4884,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "19:A101:ferrero_rocher_findikli_sutlu_cikolata__100:CASH_SINGLE",
+        "id": "18:A101:ferrero_rocher_findikli_sutlu_cikolata__100:CASH_SINGLE",
         "market": "A101",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Ferrero Rocher Fındıklı Sütlü Çikolata",
@@ -4617,34 +4907,6 @@
         "cheapest_rival_unit_price": 49.0,
         "cheapest_rival_tl_per_kg": 1306.67,
         "diff_pct": 33.9,
-        "note": "",
-        "upcoming_verdict": "BEKLEME (Bugün Daha Ucuz/Aynı)",
-        "tier": "ZAYIF"
-      },
-      {
-        "id": "20:A101:toffifee_findikli_nugali_sutlu_cikolata__125:CASH_SINGLE",
-        "market": "A101",
-        "source": "indirimcipanda.com (Vision)",
-        "product_name": "Toffifee Fındıklı Nugalı Sütlü Çikolata",
-        "brand": "Toffifee",
-        "effective_unit_price": 125.0,
-        "checkout_price": 125.0,
-        "regular_price": null,
-        "gram_or_ml": 125.0,
-        "unit_kind": "g",
-        "tl_per_kg_or_l": 1000.0,
-        "discount_pct_own": null,
-        "condition_type": "CASH_SINGLE",
-        "condition_label_tr": "Tekli Peşin",
-        "condition_text": "",
-        "status": "UPCOMING",
-        "valid_from": "2026-12-24",
-        "valid_to": "2026-12-30",
-        "url": "https://indirimcipanda.com/brosur/a-101-aldin-aldin-24-30-aralik-2026",
-        "cheapest_rival_market": "Migros",
-        "cheapest_rival_unit_price": 92.5,
-        "cheapest_rival_tl_per_kg": 740.0,
-        "diff_pct": 35.1,
         "note": "",
         "upcoming_verdict": "BEKLEME (Bugün Daha Ucuz/Aynı)",
         "tier": "ZAYIF"
@@ -4736,35 +4998,7 @@
         "tier": "KARSILASTIRILAMADI"
       },
       {
-        "id": "3:ŞOK:werther_karamel_dolgulu_cikolata_yumusak_seker__100:CASH_SINGLE",
-        "market": "ŞOK",
-        "source": "indirimcipanda.com",
-        "product_name": "Werther's Karamel Dolgulu / Çikolata Dolgulu Yumuşak Şeker 100 g",
-        "brand": "Werther's",
-        "effective_unit_price": 99.0,
-        "checkout_price": 99.0,
-        "regular_price": null,
-        "gram_or_ml": 100.0,
-        "unit_kind": "g",
-        "tl_per_kg_or_l": 990.0,
-        "discount_pct_own": null,
-        "condition_type": "CASH_SINGLE",
-        "condition_label_tr": "Tekli Peşin",
-        "condition_text": "",
-        "status": "ACTIVE",
-        "valid_from": "2026-12-16",
-        "valid_to": "2027-01-05",
-        "url": "https://indirimcipanda.com/brosur/sok-haftanin-firsatlari-16-aralik-2026-05-ocak-2027",
-        "cheapest_rival_market": null,
-        "cheapest_rival_unit_price": null,
-        "cheapest_rival_tl_per_kg": null,
-        "diff_pct": null,
-        "note": "Geçmiş ort. farkı: +0.0%",
-        "upcoming_verdict": "",
-        "tier": "KARSILASTIRILAMADI"
-      },
-      {
-        "id": "4:Tarım Kredi Koop:tarim_kredi_kare_cikolata_sutlu_bitter__70:CASH_SINGLE",
+        "id": "3:Tarım Kredi Koop:tarim_kredi_kare_cikolata_sutlu_bitter__70:CASH_SINGLE",
         "market": "Tarım Kredi Koop",
         "source": "indirimcipanda.com",
         "product_name": "Tarım Kredi Kare Çikolata Sütlü, Bitter 70 g",
@@ -4792,7 +5026,7 @@
         "tier": "KARSILASTIRILAMADI"
       },
       {
-        "id": "5:Migros:migros_ekstra_sutlu_cikolatali_kahveli_dondurulmus__240:CASH_SINGLE",
+        "id": "4:Migros:migros_ekstra_sutlu_cikolatali_kahveli_dondurulmus__240:CASH_SINGLE",
         "market": "Migros",
         "source": "indirimcipanda.com",
         "product_name": "Migros Ekstra Sütlü Çikolatalı Kahveli Dondurulmuş Tatlı Bar 6 x 40 Ml",
@@ -4820,7 +5054,7 @@
         "tier": "KARSILASTIRILAMADI"
       },
       {
-        "id": "6:Migros:patiswiss_gocaff_sivi_kahve_dolgulu_bitter__33:CASH_SINGLE",
+        "id": "5:Migros:patiswiss_gocaff_sivi_kahve_dolgulu_bitter__33:CASH_SINGLE",
         "market": "Migros",
         "source": "indirimcipanda.com",
         "product_name": "Patiswiss Gocaff Sıvı Kahve Dolgulu Bitter Sütlü Çikolata 33 g",
@@ -4848,7 +5082,7 @@
         "tier": "KARSILASTIRILAMADI"
       },
       {
-        "id": "7:Migros:ferrero_collection_15_li_cikolata__172:CASH_SINGLE",
+        "id": "6:Migros:ferrero_collection_15_li_cikolata__172:CASH_SINGLE",
         "market": "Migros",
         "source": "indirimcipanda.com",
         "product_name": "Ferrero Collection 15'li Çikolata 172 g",
@@ -4876,7 +5110,7 @@
         "tier": "KARSILASTIRILAMADI"
       },
       {
-        "id": "8:Migros:maitre_truffout_findikli_sutlu_bitter_cikolata__100:CASH_SINGLE",
+        "id": "7:Migros:maitre_truffout_findikli_sutlu_bitter_cikolata__100:CASH_SINGLE",
         "market": "Migros",
         "source": "indirimcipanda.com",
         "product_name": "Maitre Truffout Fındıklı Sütlü / Bitter Çikolata 100 g",
@@ -4904,35 +5138,7 @@
         "tier": "KARSILASTIRILAMADI"
       },
       {
-        "id": "9:ŞOK:werther_original_karamel_dolgulu_cikolata_yumusak__100:CASH_SINGLE",
-        "market": "ŞOK",
-        "source": "indirimcipanda.com (Vision)",
-        "product_name": "Werther's Original Werther's Karamel Dolgulu / Çikolata Dolgulu Yumuşak Şeker",
-        "brand": "Werther's Original",
-        "effective_unit_price": 99.0,
-        "checkout_price": 99.0,
-        "regular_price": null,
-        "gram_or_ml": 100.0,
-        "unit_kind": "g",
-        "tl_per_kg_or_l": 990.0,
-        "discount_pct_own": null,
-        "condition_type": "CASH_SINGLE",
-        "condition_label_tr": "Tekli Peşin · adet",
-        "condition_text": "adet",
-        "status": "ACTIVE",
-        "valid_from": "2026-12-16",
-        "valid_to": "2027-01-05",
-        "url": "https://indirimcipanda.com/brosur/sok-haftanin-firsatlari-16-aralik-2026-05-ocak-2027",
-        "cheapest_rival_market": null,
-        "cheapest_rival_unit_price": null,
-        "cheapest_rival_tl_per_kg": null,
-        "diff_pct": null,
-        "note": "Geçmiş ort. farkı: +0.0%",
-        "upcoming_verdict": "",
-        "tier": "KARSILASTIRILAMADI"
-      },
-      {
-        "id": "10:Tarım Kredi Koop:tarim_kredi_sutlu_cikolata_kapli_findik__125:BASKET_THRESHOLD",
+        "id": "8:Tarım Kredi Koop:tarim_kredi_sutlu_cikolata_kapli_findik__125:BASKET_THRESHOLD",
         "market": "Tarım Kredi Koop",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Tarım Kredi Sütlü Çikolata Kaplı Fındık Draje",
@@ -4960,7 +5166,7 @@
         "tier": "KARSILASTIRILAMADI"
       },
       {
-        "id": "11:Tarım Kredi Koop:aypop_klasik_kaya_tuzlu_patlamis_misir__85:CASH_SINGLE",
+        "id": "9:Tarım Kredi Koop:aypop_klasik_kaya_tuzlu_patlamis_misir__85:CASH_SINGLE",
         "market": "Tarım Kredi Koop",
         "source": "indirimcipanda.com",
         "product_name": "Aypop Klasik Kaya Tuzlu Patlamış Mısır 85 g",
@@ -4988,7 +5194,7 @@
         "tier": "KARSILASTIRILAMADI"
       },
       {
-        "id": "12:Tarım Kredi Koop:tarim_kredi_kare_cikolata_sutlu_findikli__70:CASH_SINGLE",
+        "id": "10:Tarım Kredi Koop:tarim_kredi_kare_cikolata_sutlu_findikli__70:CASH_SINGLE",
         "market": "Tarım Kredi Koop",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Tarım Kredi Kare Çikolata Sütlü Fındıklı",
@@ -5016,7 +5222,7 @@
         "tier": "KARSILASTIRILAMADI"
       },
       {
-        "id": "13:Tarım Kredi Koop:tarim_kredi_kare_cikolata_antep_fistikli__70:CASH_SINGLE",
+        "id": "11:Tarım Kredi Koop:tarim_kredi_kare_cikolata_antep_fistikli__70:CASH_SINGLE",
         "market": "Tarım Kredi Koop",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Tarım Kredi Kare Çikolata Antep Fıstıklı Sütlü, Bitter",
@@ -5044,7 +5250,7 @@
         "tier": "KARSILASTIRILAMADI"
       },
       {
-        "id": "14:Getir:magnum_classic__unk:CASH_SINGLE",
+        "id": "12:Getir:magnum_classic__unk:CASH_SINGLE",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Magnum Classic",
@@ -5072,7 +5278,7 @@
         "tier": "KARSILASTIRILAMADI"
       },
       {
-        "id": "15:GetirBüyük:magnum_classic__300:CASH_SINGLE",
+        "id": "13:GetirBüyük:magnum_classic__300:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Magnum Classic 3 x 100 ml",
@@ -5100,7 +5306,7 @@
         "tier": "KARSILASTIRILAMADI"
       },
       {
-        "id": "16:Getir:algida_frigola_lu__unk:CASH_SINGLE",
+        "id": "14:Getir:algida_frigola_lu__unk:CASH_SINGLE",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Algida Frigola 3'lü",
@@ -5876,7 +6082,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "getirbuyuk-app://search?q=milka%20milkinis",
+        "url": "getirbuyuk-app://search?q=milka%20lotus",
         "cheapest_rival_market": "BİM",
         "cheapest_rival_unit_price": 69.0,
         "cheapest_rival_tl_per_kg": 793.1,
@@ -5988,7 +6194,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "getirbuyuk-app://search?q=bebeto%20ice",
+        "url": "getirbuyuk-app://search?q=bebeto%20licorice",
         "cheapest_rival_market": "Migros",
         "cheapest_rival_unit_price": 66.5,
         "cheapest_rival_tl_per_kg": 369.44,
@@ -6044,7 +6250,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "getirbuyuk-app://search?q=haribo%20happy",
+        "url": "getirbuyuk-app://search?q=haribo%20altin",
         "cheapest_rival_market": "Tarım Kredi Koop",
         "cheapest_rival_unit_price": 49.9,
         "cheapest_rival_tl_per_kg": 383.85,
@@ -6072,7 +6278,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "getir-app://search?q=master%20potato%20soganli",
+        "url": "getir-app://search?q=master%20potato%20orijinal",
         "cheapest_rival_market": "BİM",
         "cheapest_rival_unit_price": 99.0,
         "cheapest_rival_tl_per_kg": 450.0,
@@ -6100,7 +6306,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "a101-app://search?q=milka%20snowballs",
+        "url": "a101-app://search?q=milka%20tuc",
         "cheapest_rival_market": "BİM",
         "cheapest_rival_unit_price": 69.0,
         "cheapest_rival_tl_per_kg": 793.1,
@@ -6268,7 +6474,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "getir-app://search?q=master%20potato%20soganli",
+        "url": "getir-app://search?q=master%20potato%20orijinal",
         "cheapest_rival_market": "Tarım Kredi Koop",
         "cheapest_rival_unit_price": 74.9,
         "cheapest_rival_tl_per_kg": 468.12,
@@ -6296,7 +6502,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "getir-app://search?q=lays%20firindan",
+        "url": "getir-app://search?q=lays%20yogurt",
         "cheapest_rival_market": "ŞOK",
         "cheapest_rival_unit_price": 55.9,
         "cheapest_rival_tl_per_kg": 508.18,
@@ -6306,35 +6512,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "42:ŞOK:dr_oetker_kakao_glazurlu_cupcake__378:CASH_SINGLE",
-        "market": "ŞOK",
-        "source": "indirimcipanda.com (Vision)",
-        "product_name": "Dr. Oetker Kakao Glazürlü Cupcake",
-        "brand": "Dr. Oetker",
-        "effective_unit_price": 139.0,
-        "checkout_price": 139.0,
-        "regular_price": 175.0,
-        "gram_or_ml": 378.0,
-        "unit_kind": "g",
-        "tl_per_kg_or_l": 367.72,
-        "discount_pct_own": 20.6,
-        "condition_type": "CASH_SINGLE",
-        "condition_label_tr": "Tekli Peşin",
-        "condition_text": "",
-        "status": "ACTIVE",
-        "valid_from": "2026-12-16",
-        "valid_to": "2027-01-05",
-        "url": "https://indirimcipanda.com/brosur/sok-haftanin-firsatlari-16-aralik-2026-05-ocak-2027",
-        "cheapest_rival_market": "Migros",
-        "cheapest_rival_unit_price": 32.0,
-        "cheapest_rival_tl_per_kg": 264.46,
-        "diff_pct": 39.0,
-        "note": "Ayrıca GetirBüyük puan/çoklu kampanyada (19.25 TL) · Geçmiş ort. farkı: +0.0%",
-        "upcoming_verdict": "",
-        "tier": "ZAYIF"
-      },
-      {
-        "id": "43:ŞOK:cheetos_firindan_fistikli__75:CASH_SINGLE",
+        "id": "42:ŞOK:cheetos_firindan_fistikli__75:CASH_SINGLE",
         "market": "ŞOK",
         "source": "sokmarket.com.tr",
         "product_name": "Cheetos Fırından Fıstıklı 75 G",
@@ -6362,7 +6540,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "44:Getir:algida_oreo_milka_stick__82:MULTI_BUY",
+        "id": "43:Getir:algida_oreo_milka_stick__82:MULTI_BUY",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Algida Oreo Milka Stick 82 ml",
@@ -6390,35 +6568,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "45:ŞOK:toffifee_findikli_karamelli_cikolata__125:CASH_SINGLE",
-        "market": "ŞOK",
-        "source": "indirimcipanda.com (Vision)",
-        "product_name": "Toffifee Fındıklı Karamelli Çikolata",
-        "brand": "Toffifee",
-        "effective_unit_price": 125.0,
-        "checkout_price": 125.0,
-        "regular_price": null,
-        "gram_or_ml": 125.0,
-        "unit_kind": "g",
-        "tl_per_kg_or_l": 1000.0,
-        "discount_pct_own": null,
-        "condition_type": "CASH_SINGLE",
-        "condition_label_tr": "Tekli Peşin",
-        "condition_text": "",
-        "status": "ACTIVE",
-        "valid_from": "2026-12-16",
-        "valid_to": "2027-01-05",
-        "url": "https://indirimcipanda.com/brosur/sok-haftanin-firsatlari-16-aralik-2026-05-ocak-2027",
-        "cheapest_rival_market": "Migros",
-        "cheapest_rival_unit_price": 92.5,
-        "cheapest_rival_tl_per_kg": 740.0,
-        "diff_pct": 35.1,
-        "note": "Geçmiş ort. farkı: +0.0%",
-        "upcoming_verdict": "",
-        "tier": "ZAYIF"
-      },
-      {
-        "id": "46:GetirBüyük:eti_popkek_visneli__unk:CASH_SINGLE",
+        "id": "44:GetirBüyük:eti_popkek_visneli__unk:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Eti Popkek Vişneli",
@@ -6446,7 +6596,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "47:Getir:haribo_altin_ayicik__160:CASH_SINGLE",
+        "id": "45:Getir:haribo_altin_ayicik__160:CASH_SINGLE",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Haribo Altın Ayıcık 2 x 80 g",
@@ -6474,7 +6624,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "48:Getir:milka_snowballs_dolgulu_cikolata__112:MULTI_BUY",
+        "id": "46:Getir:milka_snowballs_dolgulu_cikolata__112:MULTI_BUY",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Milka Snowballs Dolgulu Çikolata 112 g",
@@ -6502,7 +6652,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "49:GetirBüyük:milka_snowballs_dolgulu_cikolata__112:MULTI_BUY",
+        "id": "47:GetirBüyük:milka_snowballs_dolgulu_cikolata__112:MULTI_BUY",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Milka Snowballs Dolgulu Çikolata 112 g",
@@ -6520,7 +6670,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "getirbuyuk-app://search?q=milka%20snowballs",
+        "url": "getirbuyuk-app://search?q=milka%20bonibon",
         "cheapest_rival_market": "Migros",
         "cheapest_rival_unit_price": 159.0,
         "cheapest_rival_tl_per_kg": 1419.64,
@@ -6530,7 +6680,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "50:Getir:tadelle_king_size__104:CASH_SINGLE",
+        "id": "48:Getir:tadelle_king_size__104:CASH_SINGLE",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Tadelle King Size 2 x 52 g",
@@ -6558,7 +6708,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "51:Getir:eti_popkek_cikolatali__420:CASH_SINGLE",
+        "id": "49:Getir:eti_popkek_cikolatali__420:CASH_SINGLE",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Eti Popkek Çikolatalı 7 x 60 g",
@@ -6586,7 +6736,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "52:GetirBüyük:eti_maximus__144:CASH_SINGLE",
+        "id": "50:GetirBüyük:eti_maximus__144:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Eti Maximus Paketi 4 x 36 g",
@@ -6614,7 +6764,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "53:Migros:ferrero_rocher_28_li_cikolata__350:CASH_SINGLE",
+        "id": "51:Migros:ferrero_rocher_28_li_cikolata__350:CASH_SINGLE",
         "market": "Migros",
         "source": "indirimcipanda.com",
         "product_name": "Ferrero Rocher 28'li Çikolata 350 g",
@@ -6642,7 +6792,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "54:GetirBüyük:cipso_hosgeldin_urun__unk:CASH_SINGLE",
+        "id": "52:GetirBüyük:cipso_hosgeldin_urun__unk:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Cipso Hoşgeldin Paketi 3 Ürün",
@@ -6670,7 +6820,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "55:Getir:milka_bonibon_pauch__36:MULTI_BUY",
+        "id": "53:Getir:milka_bonibon_pauch__36:MULTI_BUY",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Milka Bonibon Pauch 36 g",
@@ -6698,7 +6848,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "56:MarketFiyatı:tadelle_dokun_findik_dolgulu_sutlu_cikolata__30:CASH_SINGLE",
+        "id": "54:MarketFiyatı:tadelle_dokun_findik_dolgulu_sutlu_cikolata__30:CASH_SINGLE",
         "market": "MarketFiyatı",
         "source": "marketfiyati.org.tr (Çankırı)",
         "product_name": "Tadelle Dokun Fındık Dolgulu Sütlü Çikolata 30 Gr",
@@ -6726,7 +6876,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "57:Getir:eti_browni_gold_visneli__180:CASH_SINGLE",
+        "id": "55:Getir:eti_browni_gold_visneli__180:CASH_SINGLE",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Eti Browni Gold Vişneli 4 x 45 g",
@@ -6754,7 +6904,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "58:Getir:doritos_taco_baharatli__436:CASH_SINGLE",
+        "id": "56:Getir:doritos_taco_baharatli__436:CASH_SINGLE",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Doritos Taco Baharatlı 2 x 218 g",
@@ -6782,7 +6932,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "59:GetirBüyük:biscolata_mood__80:CASH_SINGLE",
+        "id": "57:GetirBüyük:biscolata_mood__80:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Biscolata Mood 2 x 40 g",
@@ -6810,6 +6960,62 @@
         "tier": "ZAYIF"
       },
       {
+        "id": "58:Getir:nesfit_cikolatali_li__118:CASH_SINGLE",
+        "market": "Getir",
+        "source": "Getir Uygulama (Android)",
+        "product_name": "Nesfit Çikolatalı 5'li Paket 5 x 23,5 g",
+        "brand": "Nesfit",
+        "effective_unit_price": 272.5,
+        "checkout_price": 272.5,
+        "regular_price": 302.5,
+        "gram_or_ml": 117.5,
+        "unit_kind": "g",
+        "tl_per_kg_or_l": 2319.15,
+        "discount_pct_own": 9.9,
+        "condition_type": "CASH_SINGLE",
+        "condition_label_tr": "Tekli Peşin",
+        "condition_text": "",
+        "status": "ACTIVE",
+        "valid_from": null,
+        "valid_to": null,
+        "url": "getir-app://search?q=nesfit%20beyaz",
+        "cheapest_rival_market": "GetirBüyük",
+        "cheapest_rival_unit_price": 216.99,
+        "cheapest_rival_tl_per_kg": 1846.72,
+        "diff_pct": 25.6,
+        "note": "",
+        "upcoming_verdict": "",
+        "tier": "ZAYIF"
+      },
+      {
+        "id": "59:Migros:migros_ekstra_portakalli_kinoa_patlakli_bitter__40:CASH_SINGLE",
+        "market": "Migros",
+        "source": "indirimcipanda.com",
+        "product_name": "Migros Ekstra Portakallı Kinoa Patlaklı Bitter Çikolata 40 g",
+        "brand": "Migros",
+        "effective_unit_price": 69.9,
+        "checkout_price": 69.9,
+        "regular_price": null,
+        "gram_or_ml": 40.0,
+        "unit_kind": "g",
+        "tl_per_kg_or_l": 1747.5,
+        "discount_pct_own": null,
+        "condition_type": "CASH_SINGLE",
+        "condition_label_tr": "Tekli Peşin",
+        "condition_text": "",
+        "status": "ACTIVE",
+        "valid_from": "2026-12-03",
+        "valid_to": "2026-12-21",
+        "url": "https://indirimcipanda.com/brosur/migros-5m-migroskop-brosuru-03-21-aralik-2026",
+        "cheapest_rival_market": "Akakçe (Web)",
+        "cheapest_rival_unit_price": 34.9,
+        "cheapest_rival_tl_per_kg": 1396.0,
+        "diff_pct": 25.2,
+        "note": "Geçmiş ort. farkı: +0.0%",
+        "upcoming_verdict": "",
+        "tier": "ZAYIF"
+      },
+      {
         "id": "60:GetirBüyük:lay_firindan_yogurt_ve_yesillik__268:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
@@ -6828,7 +7034,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "getirbuyuk-app://search?q=lays%20firindan",
+        "url": "getirbuyuk-app://search?q=lays%20yogurt",
         "cheapest_rival_market": "ŞOK",
         "cheapest_rival_unit_price": 55.9,
         "cheapest_rival_tl_per_kg": 508.18,
@@ -6922,7 +7128,35 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "64:Migros:ferrero_rocher_24_lu_cikolata__300:CASH_SINGLE",
+        "id": "64:Getir:maras_usulu_cikolatali__500:MULTI_BUY",
+        "market": "Getir",
+        "source": "Getir Uygulama (Android)",
+        "product_name": "Maraş Usulü Çikolatalı 500 ml",
+        "brand": "Maraş",
+        "effective_unit_price": 149.99,
+        "checkout_price": 199.99,
+        "regular_price": null,
+        "gram_or_ml": 500.0,
+        "unit_kind": "ml",
+        "tl_per_kg_or_l": 299.98,
+        "discount_pct_own": null,
+        "condition_type": "MULTI_BUY",
+        "condition_label_tr": "Çoklu Alım (2 ad.) · 2. %50 indirim",
+        "condition_text": "2. %50 indirim",
+        "status": "ACTIVE",
+        "valid_from": null,
+        "valid_to": null,
+        "url": "getir-app://search?q=mara%20peak",
+        "cheapest_rival_market": "GetirBüyük",
+        "cheapest_rival_unit_price": 159.6,
+        "cheapest_rival_tl_per_kg": 245.54,
+        "diff_pct": 22.2,
+        "note": "",
+        "upcoming_verdict": "",
+        "tier": "ZAYIF"
+      },
+      {
+        "id": "65:Migros:ferrero_rocher_24_lu_cikolata__300:CASH_SINGLE",
         "market": "Migros",
         "source": "indirimcipanda.com",
         "product_name": "Ferrero Rocher 24'lü Çikolata 300 g",
@@ -6950,7 +7184,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "65:GetirBüyük:haribo_altin_ayicik__160:CASH_SINGLE",
+        "id": "66:GetirBüyük:haribo_altin_ayicik__160:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Haribo Altın Ayıcık 2 x 80 g",
@@ -6978,7 +7212,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "66:Getir:patos_rolls_balli_hardal_cipsi__135:MULTI_BUY",
+        "id": "67:Getir:patos_rolls_balli_hardal_cipsi__135:MULTI_BUY",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Patos Rolls Ballı Hardal Cipsi 135 g",
@@ -7006,7 +7240,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "67:Getir:magnum_double_karadut__95:MULTI_BUY",
+        "id": "68:Getir:magnum_double_karadut__95:MULTI_BUY",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Magnum Double Karadut 95 ml",
@@ -7034,7 +7268,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "68:Tarım Kredi Koop:7days_kakao_kremali_kruvasan__60:CASH_SINGLE",
+        "id": "69:Tarım Kredi Koop:7days_kakao_kremali_kruvasan__60:CASH_SINGLE",
         "market": "Tarım Kredi Koop",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "7Days Kakao Kremalı Kruvasan",
@@ -7062,34 +7296,6 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "69:Getir:lay_klasik__125:MULTI_BUY",
-        "market": "Getir",
-        "source": "Getir Uygulama (Android)",
-        "product_name": "Lay's Klasik 125 g",
-        "brand": "Lay's",
-        "effective_unit_price": 57.99,
-        "checkout_price": 86.99,
-        "regular_price": null,
-        "gram_or_ml": 125.0,
-        "unit_kind": "g",
-        "tl_per_kg_or_l": 463.92,
-        "discount_pct_own": null,
-        "condition_type": "MULTI_BUY",
-        "condition_label_tr": "Çoklu Alım (3 ad.) · 3 al 2 öde",
-        "condition_text": "3 al 2 öde",
-        "status": "ACTIVE",
-        "valid_from": null,
-        "valid_to": null,
-        "url": "getir-app://search?q=lays%20super",
-        "cheapest_rival_market": "ŞOK",
-        "cheapest_rival_unit_price": 84.9,
-        "cheapest_rival_tl_per_kg": 389.45,
-        "diff_pct": 19.1,
-        "note": "Rakipte tekli peşin çoklu alım olmadan 84.90 TL",
-        "upcoming_verdict": "",
-        "tier": "ZAYIF"
-      },
-      {
         "id": "70:Getir:polo_original__102:CASH_SINGLE",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
@@ -7108,7 +7314,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "getir-app://search?q=polo%20naneli",
+        "url": "getir-app://search?q=polo%20original",
         "cheapest_rival_market": "GetirBüyük",
         "cheapest_rival_unit_price": 141.99,
         "cheapest_rival_tl_per_kg": 835.24,
@@ -7248,7 +7454,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "getir-app://search?q=eti%20paykek",
+        "url": "getir-app://search?q=eti%20paylasimlik",
         "cheapest_rival_market": "GetirBüyük",
         "cheapest_rival_unit_price": 194.5,
         "cheapest_rival_tl_per_kg": null,
@@ -7444,7 +7650,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "getir-app://search?q=cipso",
+        "url": "getir-app://search?q=patos",
         "cheapest_rival_market": "GetirBüyük",
         "cheapest_rival_unit_price": 147.99,
         "cheapest_rival_tl_per_kg": null,
@@ -7500,7 +7706,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "getir-app://search?q=cheetos%20firindan",
+        "url": "getir-app://search?q=cheetos%20paketi",
         "cheapest_rival_market": "GetirBüyük",
         "cheapest_rival_unit_price": 251.5,
         "cheapest_rival_tl_per_kg": null,
@@ -7892,7 +8098,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "getir-app://search?q=doritos%20shots",
+        "url": "getir-app://search?q=jelibon%20sour",
         "cheapest_rival_market": "GetirBüyük",
         "cheapest_rival_unit_price": 119.5,
         "cheapest_rival_tl_per_kg": null,
@@ -7976,7 +8182,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "getir-app://search?q=polo%20naneli",
+        "url": "getir-app://search?q=polo%20original",
         "cheapest_rival_market": "GetirBüyük",
         "cheapest_rival_unit_price": 141.99,
         "cheapest_rival_tl_per_kg": 835.24,
@@ -8032,7 +8238,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "getir-app://search?q=doritos%20shots",
+        "url": "getir-app://search?q=doritos%20taco",
         "cheapest_rival_market": "GetirBüyük",
         "cheapest_rival_unit_price": 135.5,
         "cheapest_rival_tl_per_kg": 366.22,
@@ -8042,7 +8248,35 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "104:Getir:lay_klasik_baharatli_cips_adet__unk:CASH_SINGLE",
+        "id": "104:Getir:nesfit_karamelli_besli_adet__unk:CASH_SINGLE",
+        "market": "Getir",
+        "source": "Getir Uygulama (Android)",
+        "product_name": "Nesfit Karamelli Beşli Paket 5 Adet",
+        "brand": "Nesfit",
+        "effective_unit_price": 169.5,
+        "checkout_price": 169.5,
+        "regular_price": 302.5,
+        "gram_or_ml": null,
+        "unit_kind": "g",
+        "tl_per_kg_or_l": null,
+        "discount_pct_own": 44.0,
+        "condition_type": "CASH_SINGLE",
+        "condition_label_tr": "Tekli Peşin",
+        "condition_text": "",
+        "status": "ACTIVE",
+        "valid_from": null,
+        "valid_to": null,
+        "url": "getir-app://search?q=nesfit%20beyaz",
+        "cheapest_rival_market": "GetirBüyük",
+        "cheapest_rival_unit_price": 150.5,
+        "cheapest_rival_tl_per_kg": null,
+        "diff_pct": 12.6,
+        "note": "",
+        "upcoming_verdict": "",
+        "tier": "ZAYIF"
+      },
+      {
+        "id": "105:Getir:lay_klasik_baharatli_cips_adet__unk:CASH_SINGLE",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Lay's Klasik & Baharatlı Cips 2 Adet",
@@ -8070,7 +8304,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "105:Migros:doritos_taco_boy__218:CARD_REQUIRED",
+        "id": "106:Migros:doritos_taco_boy__218:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Doritos Taco Mega Boy 218 G",
@@ -8098,7 +8332,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "106:Getir:lay_baharatli_patates_cipsi__320:CASH_SINGLE",
+        "id": "107:Getir:lay_baharatli_patates_cipsi__320:CASH_SINGLE",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Lay's Baharatlı Patates Cipsi 2 x 160 g",
@@ -8126,7 +8360,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "107:Getir:marmarabirlik_kuru_sele_luks__815:MULTI_BUY",
+        "id": "108:Getir:marmarabirlik_kuru_sele_luks__815:MULTI_BUY",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Marmarabirlik Kuru Sele Lüks 815 g",
@@ -8154,7 +8388,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "108:Getir:lay_yogurt_mevsim_yesillikli_patates_cipsi__320:CASH_SINGLE",
+        "id": "109:Getir:lay_yogurt_mevsim_yesillikli_patates_cipsi__320:CASH_SINGLE",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Lay’s Yoğurt & Mevsim Yeşillikli Patates Cipsi 2 x 160 g",
@@ -8172,7 +8406,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "getir-app://search?q=lays%20firindan",
+        "url": "getir-app://search?q=lays%20yogurt",
         "cheapest_rival_market": "GetirBüyük",
         "cheapest_rival_unit_price": 170.5,
         "cheapest_rival_tl_per_kg": 532.81,
@@ -8182,7 +8416,35 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "109:GetirBüyük:milka_bonibon_pauch__36:MULTI_BUY",
+        "id": "110:Migros:ferrero_raffaello_15_li__150:CARD_REQUIRED",
+        "market": "Migros",
+        "source": "migros.com.tr",
+        "product_name": "Ferrero Raffaello 15'li 150 G",
+        "brand": "Ferrero",
+        "effective_unit_price": 163.5,
+        "checkout_price": 163.5,
+        "regular_price": 182.9,
+        "gram_or_ml": 150.0,
+        "unit_kind": "g",
+        "tl_per_kg_or_l": 1090.0,
+        "discount_pct_own": 10.6,
+        "condition_type": "CARD_REQUIRED",
+        "condition_label_tr": "Kart Şartlı · Money ile",
+        "condition_text": "Money ile",
+        "status": "ACTIVE",
+        "valid_from": null,
+        "valid_to": null,
+        "url": "https://www.migros.com.tr/ferrero-raffaello-15li-150-g-p-6b6cf0",
+        "cheapest_rival_market": "BİM",
+        "cheapest_rival_unit_price": 39.0,
+        "cheapest_rival_tl_per_kg": 975.0,
+        "diff_pct": 11.8,
+        "note": "Geçmiş ort. farkı: +0.0%",
+        "upcoming_verdict": "",
+        "tier": "ZAYIF"
+      },
+      {
+        "id": "111:GetirBüyük:milka_bonibon_pauch__36:MULTI_BUY",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Milka Bonibon Pauch 36 g",
@@ -8210,7 +8472,35 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "110:Migros:cipso_tube_orijinal_sade_cips__160:CARD_REQUIRED",
+        "id": "112:Getir:algida_maras_usulu_dondurma__315:CASH_SINGLE",
+        "market": "Getir",
+        "source": "Getir Uygulama (Android)",
+        "product_name": "Algida Maraş Usulü Dondurma 3 x 105 ml",
+        "brand": "Algida",
+        "effective_unit_price": 107.99,
+        "checkout_price": 107.99,
+        "regular_price": 119.97,
+        "gram_or_ml": 315.0,
+        "unit_kind": "ml",
+        "tl_per_kg_or_l": 342.83,
+        "discount_pct_own": 10.0,
+        "condition_type": "CASH_SINGLE",
+        "condition_label_tr": "Tekli Peşin",
+        "condition_text": "",
+        "status": "ACTIVE",
+        "valid_from": null,
+        "valid_to": null,
+        "url": "getir-app://search?q=mara%20peak",
+        "cheapest_rival_market": "A101",
+        "cheapest_rival_unit_price": 200.0,
+        "cheapest_rival_tl_per_kg": 307.69,
+        "diff_pct": 11.4,
+        "note": "",
+        "upcoming_verdict": "",
+        "tier": "ZAYIF"
+      },
+      {
+        "id": "113:Migros:cipso_tube_orijinal_sade_cips__160:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Cipso Tube Orijinal Sade Cips 160 G",
@@ -8238,7 +8528,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "111:ŞOK:cerezos_aci_baharat_cesnili_kulah_misir__90:CASH_SINGLE",
+        "id": "114:ŞOK:cerezos_aci_baharat_cesnili_kulah_misir__90:CASH_SINGLE",
         "market": "ŞOK",
         "source": "sokmarket.com.tr",
         "product_name": "Çerezos Acı Baharat Çeşnili Külah Mısır Çerez 90 g",
@@ -8266,7 +8556,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "112:BİM:patos_misir_cipsi__185:CASH_SINGLE",
+        "id": "115:BİM:patos_misir_cipsi__185:CASH_SINGLE",
         "market": "BİM",
         "source": "indirimcipanda.com",
         "product_name": "Patos Mısır Cipsi 185 g",
@@ -8294,7 +8584,35 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "113:GetirBüyük:nutymax_antep_fistikli_mini__460:CASH_SINGLE",
+        "id": "116:Migros:ferrero_rocher_cikolata_16_li__200:CARD_REQUIRED",
+        "market": "Migros",
+        "source": "migros.com.tr",
+        "product_name": "Ferrero Rocher Çikolata 16'lı, 200 gr",
+        "brand": "Ferrero",
+        "effective_unit_price": 299.9,
+        "checkout_price": 299.9,
+        "regular_price": 334.9,
+        "gram_or_ml": 200.0,
+        "unit_kind": "g",
+        "tl_per_kg_or_l": 1499.5,
+        "discount_pct_own": 10.5,
+        "condition_type": "CARD_REQUIRED",
+        "condition_label_tr": "Kart Şartlı · Money ile",
+        "condition_text": "Money ile",
+        "status": "ACTIVE",
+        "valid_from": null,
+        "valid_to": null,
+        "url": "https://www.migros.com.tr/ferrero-rocher-cikolata-16li-200-gr-p-6b6c65",
+        "cheapest_rival_market": "Akakçe (Web)",
+        "cheapest_rival_unit_price": 272.95,
+        "cheapest_rival_tl_per_kg": 1364.75,
+        "diff_pct": 9.9,
+        "note": "Geçmiş ort. farkı: +0.0%",
+        "upcoming_verdict": "",
+        "tier": "ZAYIF"
+      },
+      {
+        "id": "117:GetirBüyük:nutymax_antep_fistikli_mini__460:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Nutymax Antep Fıstıklı Mini 2 x 230 g",
@@ -8322,7 +8640,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "114:ŞOK:doritos_taco_baharatli__135:CASH_SINGLE",
+        "id": "118:ŞOK:doritos_taco_baharatli__135:CASH_SINGLE",
         "market": "ŞOK",
         "source": "sokmarket.com.tr",
         "product_name": "Doritos Taco Baharatlı 135 g",
@@ -8350,7 +8668,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "115:Migros:nutymax_antep_fistikli__44:MULTI_BUY",
+        "id": "119:Migros:nutymax_antep_fistikli__44:MULTI_BUY",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Nutymax Antep Fıstıklı 44 G",
@@ -8378,7 +8696,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "116:Migros:eti_canga_gofret_yer_fistikli__34:CASH_SINGLE",
+        "id": "120:Migros:eti_canga_gofret_yer_fistikli__34:CASH_SINGLE",
         "market": "Migros",
         "source": "indirimcipanda.com",
         "product_name": "Eti Canga Gofret Yer Fıstıklı 34 G",
@@ -8406,7 +8724,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "117:Migros:kinder_bueno_cikolata__43:CARD_REQUIRED",
+        "id": "121:Migros:kinder_bueno_cikolata__43:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Kinder Bueno Çikolata 43 gr",
@@ -8434,35 +8752,35 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "118:ŞOK:patiswiss_icy_bites_frozen_strawberry__130:CASH_SINGLE",
-        "market": "ŞOK",
+        "id": "122:Tarım Kredi Koop:tadelle_findik_dolgulu_cikolata_sutlu__90:BASKET_THRESHOLD",
+        "market": "Tarım Kredi Koop",
         "source": "indirimcipanda.com (Vision)",
-        "product_name": "Patiswiss Icy Bites Frozen Strawberry",
-        "brand": "Patiswiss",
-        "effective_unit_price": 129.0,
-        "checkout_price": 129.0,
-        "regular_price": null,
-        "gram_or_ml": 130.0,
+        "product_name": "Tadelle Fındık Dolgulu Çikolata Sütlü",
+        "brand": "Tadelle",
+        "effective_unit_price": 79.9,
+        "checkout_price": 79.9,
+        "regular_price": 109.9,
+        "gram_or_ml": 90.0,
         "unit_kind": "g",
-        "tl_per_kg_or_l": 992.31,
-        "discount_pct_own": null,
-        "condition_type": "CASH_SINGLE",
-        "condition_label_tr": "Tekli Peşin",
-        "condition_text": "",
+        "tl_per_kg_or_l": 887.78,
+        "discount_pct_own": 27.3,
+        "condition_type": "BASKET_THRESHOLD",
+        "condition_label_tr": "Sepet Limiti · 25 TL ve üzeri alışverişlerde",
+        "condition_text": "25 TL ve üzeri alışverişlerde",
         "status": "ACTIVE",
-        "valid_from": "2026-12-16",
-        "valid_to": "2027-01-05",
-        "url": "https://indirimcipanda.com/brosur/sok-haftanin-firsatlari-16-aralik-2026-05-ocak-2027",
-        "cheapest_rival_market": "A101",
-        "cheapest_rival_unit_price": 119.5,
-        "cheapest_rival_tl_per_kg": 919.23,
-        "diff_pct": 8.0,
+        "valid_from": "2026-12-17",
+        "valid_to": "2026-12-23",
+        "url": "https://indirimcipanda.com/brosur/tarim-kredi-kooperatif-indirim-brosuru-17-23-aralik-2026",
+        "cheapest_rival_market": "Akakçe (Web)",
+        "cheapest_rival_unit_price": 213.5,
+        "cheapest_rival_tl_per_kg": 821.15,
+        "diff_pct": 8.1,
         "note": "Geçmiş ort. farkı: +0.0%",
         "upcoming_verdict": "",
         "tier": "ZAYIF"
       },
       {
-        "id": "119:GetirBüyük:patos_aci_baharatli__185:MULTI_BUY",
+        "id": "123:GetirBüyük:patos_aci_baharatli__185:MULTI_BUY",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Patos Acı Baharatlı 185 g",
@@ -8490,7 +8808,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "120:Getir:marmarabirlik_kuru_sele_elit__unk:MULTI_BUY",
+        "id": "124:Getir:marmarabirlik_kuru_sele_elit__unk:MULTI_BUY",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Marmarabirlik Kuru Sele Elit",
@@ -8518,7 +8836,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "121:Getir:marmarabirlik_kuru_sele_elit__815:MULTI_BUY",
+        "id": "125:Getir:marmarabirlik_kuru_sele_elit__815:MULTI_BUY",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Marmarabirlik Kuru Sele Elit 815 g",
@@ -8546,7 +8864,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "122:GetirBüyük:doritos_taco_baharatli__436:CASH_SINGLE",
+        "id": "126:GetirBüyük:doritos_taco_baharatli__436:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Doritos Taco Baharatlı 2 x 218 g",
@@ -8574,7 +8892,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "123:GetirBüyük:kinder_joy__40:CASH_SINGLE",
+        "id": "127:GetirBüyük:kinder_joy__40:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Kinder Joy 2 x 20 g",
@@ -8592,7 +8910,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "getirbuyuk-app://search?q=kinder%20bueno",
+        "url": "getirbuyuk-app://search?q=kinder%20surprise",
         "cheapest_rival_market": "Migros",
         "cheapest_rival_unit_price": 114.9,
         "cheapest_rival_tl_per_kg": 1915.0,
@@ -8602,7 +8920,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "124:Tarım Kredi Koop:eti_canga__45:CASH_SINGLE",
+        "id": "128:Tarım Kredi Koop:eti_canga__45:CASH_SINGLE",
         "market": "Tarım Kredi Koop",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Eti Canga",
@@ -8630,7 +8948,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "125:GetirBüyük:polo_original__34:MULTI_BUY",
+        "id": "129:GetirBüyük:polo_original__34:MULTI_BUY",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Polo Original 34 g",
@@ -8648,7 +8966,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "getirbuyuk-app://search?q=polo%20naneli",
+        "url": "getirbuyuk-app://search?q=polo%20original",
         "cheapest_rival_market": "Getir",
         "cheapest_rival_unit_price": 23.67,
         "cheapest_rival_tl_per_kg": 696.18,
@@ -8658,7 +8976,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "126:GetirBüyük:maras_usulu_cikolatali__unk:MULTI_BUY",
+        "id": "130:GetirBüyük:maras_usulu_cikolatali__unk:MULTI_BUY",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Maraş Usulü Çikolatalı",
@@ -8686,7 +9004,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "127:GetirBüyük:patos_rolls_balli_hardal_cipsi__135:MULTI_BUY",
+        "id": "131:GetirBüyük:patos_rolls_balli_hardal_cipsi__135:MULTI_BUY",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Patos Rolls Ballı Hardal Cipsi 135 g",
@@ -8714,7 +9032,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "128:BİM:master_potato_patates_cips_original__160:CASH_SINGLE",
+        "id": "132:BİM:master_potato_patates_cips_original__160:CASH_SINGLE",
         "market": "BİM",
         "source": "bim.com.tr",
         "product_name": "Master Potato Patates Cips Original 160 g",
@@ -8742,7 +9060,35 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "129:Getir:magnum_double_cikolata__285:CASH_SINGLE",
+        "id": "133:Getir:lay_klasik__125:MULTI_BUY",
+        "market": "Getir",
+        "source": "Getir Uygulama (Android)",
+        "product_name": "Lay's Klasik 125 g",
+        "brand": "Lay's",
+        "effective_unit_price": 57.99,
+        "checkout_price": 86.99,
+        "regular_price": null,
+        "gram_or_ml": 125.0,
+        "unit_kind": "g",
+        "tl_per_kg_or_l": 463.92,
+        "discount_pct_own": null,
+        "condition_type": "MULTI_BUY",
+        "condition_label_tr": "Çoklu Alım (3 ad.) · 3 al 2 öde",
+        "condition_text": "3 al 2 öde",
+        "status": "ACTIVE",
+        "valid_from": null,
+        "valid_to": null,
+        "url": "getir-app://search?q=lays%20super",
+        "cheapest_rival_market": "ŞOK",
+        "cheapest_rival_unit_price": 84.9,
+        "cheapest_rival_tl_per_kg": 439.9,
+        "diff_pct": 5.5,
+        "note": "Rakipte tekli peşin çoklu alım olmadan 84.90 TL",
+        "upcoming_verdict": "",
+        "tier": "ZAYIF"
+      },
+      {
+        "id": "134:Getir:magnum_double_cikolata__285:CASH_SINGLE",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Magnum Double Çikolata 3 x 95 ml",
@@ -8770,7 +9116,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "130:GetirBüyük:magnum_double_cikolata__285:CASH_SINGLE",
+        "id": "135:GetirBüyük:magnum_double_cikolata__285:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Magnum Double Çikolata 3 x 95 ml",
@@ -8798,63 +9144,35 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "131:ŞOK:cipso_yogurt_mevsim_yesillikleri_ketcap_deniz__160:CASH_SINGLE",
-        "market": "ŞOK",
-        "source": "indirimcipanda.com (Vision)",
-        "product_name": "Cipso Yoğurt & Mevsim Yeşillikleri Aromalı/Ketçap Aromalı/Deniz Tuzlu",
-        "brand": "Cipso",
-        "effective_unit_price": 64.9,
-        "checkout_price": 64.9,
-        "regular_price": 72.9,
-        "gram_or_ml": 160.0,
+        "id": "136:BİM:eti_hosbes_gofret__142:CASH_SINGLE",
+        "market": "BİM",
+        "source": "indirimcipanda.com",
+        "product_name": "Eti Hoşbeş Gofret Çeşitleri 142 g",
+        "brand": "Eti",
+        "effective_unit_price": 45.0,
+        "checkout_price": 45.0,
+        "regular_price": null,
+        "gram_or_ml": 142.0,
         "unit_kind": "g",
-        "tl_per_kg_or_l": 405.62,
-        "discount_pct_own": 11.0,
+        "tl_per_kg_or_l": 316.9,
+        "discount_pct_own": null,
         "condition_type": "CASH_SINGLE",
-        "condition_label_tr": "Tekli Peşin · adet",
-        "condition_text": "adet",
+        "condition_label_tr": "Tekli Peşin",
+        "condition_text": "",
         "status": "ACTIVE",
-        "valid_from": "2026-12-16",
-        "valid_to": "2027-01-05",
-        "url": "https://indirimcipanda.com/brosur/sok-haftanin-firsatlari-16-aralik-2026-05-ocak-2027",
-        "cheapest_rival_market": "A101",
-        "cheapest_rival_unit_price": 49.0,
-        "cheapest_rival_tl_per_kg": 392.0,
-        "diff_pct": 3.5,
+        "valid_from": "2026-12-18",
+        "valid_to": "2026-12-21",
+        "url": "https://indirimcipanda.com/brosur/bim-indirimli-urunler-18-21-aralik-2026",
+        "cheapest_rival_market": "ŞOK",
+        "cheapest_rival_unit_price": 42.95,
+        "cheapest_rival_tl_per_kg": 302.46,
+        "diff_pct": 4.8,
         "note": "Geçmiş ort. farkı: +0.0%",
         "upcoming_verdict": "",
         "tier": "ZAYIF"
       },
       {
-        "id": "132:Getir:lay_klasik__193:MULTI_BUY",
-        "market": "Getir",
-        "source": "Getir Uygulama (Android)",
-        "product_name": "Lay's Klasik 193 g",
-        "brand": "Lay's",
-        "effective_unit_price": 77.67,
-        "checkout_price": 116.5,
-        "regular_price": null,
-        "gram_or_ml": 193.0,
-        "unit_kind": "g",
-        "tl_per_kg_or_l": 402.44,
-        "discount_pct_own": null,
-        "condition_type": "MULTI_BUY",
-        "condition_label_tr": "Çoklu Alım (3 ad.) · 3 al 2 öde",
-        "condition_text": "3 al 2 öde",
-        "status": "ACTIVE",
-        "valid_from": null,
-        "valid_to": null,
-        "url": "getir-app://search?q=lays%20truf",
-        "cheapest_rival_market": "ŞOK",
-        "cheapest_rival_unit_price": 84.9,
-        "cheapest_rival_tl_per_kg": 389.45,
-        "diff_pct": 3.3,
-        "note": "Rakipte tekli peşin çoklu alım olmadan 84.90 TL",
-        "upcoming_verdict": "",
-        "tier": "ZAYIF"
-      },
-      {
-        "id": "133:Migros:eti_browni_gold_hindistan_cevizli__45:MULTI_BUY",
+        "id": "137:Migros:eti_browni_gold_hindistan_cevizli__45:MULTI_BUY",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Eti Browni Gold Hindistan Cevizli 45 G",
@@ -8882,7 +9200,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "134:Migros:eti_browni_gold_cikolatali_kek__45:MULTI_BUY",
+        "id": "138:Migros:eti_browni_gold_cikolatali_kek__45:MULTI_BUY",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Eti Browni Gold Çikolatalı Kek 45 G",
@@ -8910,7 +9228,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "135:Migros:eti_browni_gold_visneli_cikolatali_kek__45:MULTI_BUY",
+        "id": "139:Migros:eti_browni_gold_visneli_cikolatali_kek__45:MULTI_BUY",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Eti Browni Gold Vişneli Çikolatalı Kek 45 G",
@@ -8938,7 +9256,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "136:Getir:eti_browni_gold_mini_cikolatali_kek__180:MULTI_BUY",
+        "id": "140:Getir:eti_browni_gold_mini_cikolatali_kek__180:MULTI_BUY",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Eti Browni Gold Mini Çikolatalı Kek 180 g",
@@ -8966,7 +9284,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "137:ŞOK:doritos_nacho_peynirli__135:CASH_SINGLE",
+        "id": "141:ŞOK:doritos_nacho_peynirli__135:CASH_SINGLE",
         "market": "ŞOK",
         "source": "sokmarket.com.tr",
         "product_name": "Doritos Nacho Peynirli 135 g",
@@ -8994,7 +9312,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "138:Tarım Kredi Koop:eti_karam_gurme__50:CASH_SINGLE",
+        "id": "142:Tarım Kredi Koop:eti_karam_gurme__50:CASH_SINGLE",
         "market": "Tarım Kredi Koop",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Eti Karam Gurme",
@@ -9013,16 +9331,16 @@
         "valid_from": "2026-12-18",
         "valid_to": "2026-12-31",
         "url": "https://indirimcipanda.com/brosur/tarim-kredi-kooperatif-indirim-brosuru-18-31-aralik-2026",
-        "cheapest_rival_market": "BİM",
-        "cheapest_rival_unit_price": 69.0,
-        "cheapest_rival_tl_per_kg": 460.0,
-        "diff_pct": 2.2,
+        "cheapest_rival_market": "ŞOK",
+        "cheapest_rival_unit_price": 22.95,
+        "cheapest_rival_tl_per_kg": 459.0,
+        "diff_pct": 2.4,
         "note": "Geçmiş ort. farkı: +0.0%",
         "upcoming_verdict": "",
         "tier": "ZAYIF"
       },
       {
-        "id": "139:ŞOK:ruffles_originals_sade_patates_cipsi__125:CASH_SINGLE",
+        "id": "143:ŞOK:ruffles_originals_sade_patates_cipsi__125:CASH_SINGLE",
         "market": "ŞOK",
         "source": "sokmarket.com.tr",
         "product_name": "Ruffles Originals Sade Patates Cipsi 125 g",
@@ -9050,7 +9368,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "140:ŞOK:lay_klasik_patates_cipsi__125:CASH_SINGLE",
+        "id": "144:ŞOK:lay_klasik_patates_cipsi__125:CASH_SINGLE",
         "market": "ŞOK",
         "source": "sokmarket.com.tr",
         "product_name": "Lay's Klasik Patates Cipsi 125 g",
@@ -9078,7 +9396,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "141:A101:patos_baharatli_misir_cips__135:CASH_SINGLE",
+        "id": "145:A101:patos_baharatli_misir_cips__135:CASH_SINGLE",
         "market": "A101",
         "source": "A101 Uygulama (Android)",
         "product_name": "Patos Baharatlı Mısır Cips 135 G",
@@ -9106,7 +9424,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "142:Getir:mars_snickers__159:CASH_SINGLE",
+        "id": "146:Getir:mars_snickers__159:CASH_SINGLE",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Mars Snickers 3 x 53 ml",
@@ -9124,7 +9442,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "getir-app://search?q=snickers",
+        "url": "getir-app://search?q=mars",
         "cheapest_rival_market": "GetirBüyük",
         "cheapest_rival_unit_price": 207.5,
         "cheapest_rival_tl_per_kg": 1305.03,
@@ -9134,7 +9452,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "143:GetirBüyük:lay_baharatli_patates_cipsi__320:CASH_SINGLE",
+        "id": "147:GetirBüyük:lay_baharatli_patates_cipsi__320:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Lay's Baharatlı Patates Cipsi 2 x 160 g",
@@ -9162,7 +9480,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "144:ŞOK:lay_klasik_boy__193:CASH_SINGLE",
+        "id": "148:ŞOK:lay_klasik_boy__193:CASH_SINGLE",
         "market": "ŞOK",
         "source": "sokmarket.com.tr",
         "product_name": "Lay's Klasik Mega Boy 193 g",
@@ -9190,7 +9508,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "145:ŞOK:ruffles_originals_boy__193:CASH_SINGLE",
+        "id": "149:ŞOK:ruffles_originals_boy__193:CASH_SINGLE",
         "market": "ŞOK",
         "source": "sokmarket.com.tr",
         "product_name": "Ruffles Originals Mega Boy 193 g",
@@ -9218,7 +9536,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "146:BİM:cipso_tube_patates_cipsi_sade__160:CASH_SINGLE",
+        "id": "150:BİM:cipso_tube_patates_cipsi_sade__160:CASH_SINGLE",
         "market": "BİM",
         "source": "bim.com.tr",
         "product_name": "Cipso Tube Patates Cipsi Sade 160 g",
@@ -9246,7 +9564,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "147:BİM:ozmo_fun_figurlu_sutlu_cikolata__23:CASH_SINGLE",
+        "id": "151:BİM:ozmo_fun_figurlu_sutlu_cikolata__23:CASH_SINGLE",
         "market": "BİM",
         "source": "bim.com.tr",
         "product_name": "Ozmo Fun Figürlü Sütlü Çikolata 23 g",
@@ -9274,35 +9592,63 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "148:ŞOK:merci_cikolata__250:CASH_SINGLE",
-        "market": "ŞOK",
-        "source": "indirimcipanda.com (Vision)",
-        "product_name": "Merci Çikolata",
-        "brand": "Merci",
-        "effective_unit_price": 299.0,
-        "checkout_price": 299.0,
+        "id": "152:Migros:kinder_surprise__20:CASH_SINGLE",
+        "market": "Migros",
+        "source": "indirimcipanda.com",
+        "product_name": "Kinder Surprise 20 gr",
+        "brand": "Kinder",
+        "effective_unit_price": 49.9,
+        "checkout_price": 49.9,
         "regular_price": null,
-        "gram_or_ml": 250.0,
+        "gram_or_ml": 20.0,
         "unit_kind": "g",
-        "tl_per_kg_or_l": 1196.0,
+        "tl_per_kg_or_l": 2495.0,
         "discount_pct_own": null,
         "condition_type": "CASH_SINGLE",
         "condition_label_tr": "Tekli Peşin",
         "condition_text": "",
         "status": "ACTIVE",
-        "valid_from": "2026-12-16",
-        "valid_to": "2027-01-05",
-        "url": "https://indirimcipanda.com/brosur/sok-haftanin-firsatlari-16-aralik-2026-05-ocak-2027",
-        "cheapest_rival_market": "A101",
-        "cheapest_rival_unit_price": 299.0,
-        "cheapest_rival_tl_per_kg": 1196.0,
+        "valid_from": "2026-12-03",
+        "valid_to": "2026-12-21",
+        "url": "https://indirimcipanda.com/brosur/migros-5m-migroskop-brosuru-03-21-aralik-2026",
+        "cheapest_rival_market": "Akakçe (Web)",
+        "cheapest_rival_unit_price": 49.9,
+        "cheapest_rival_tl_per_kg": 2495.0,
         "diff_pct": 0.0,
         "note": "Geçmiş ort. farkı: +0.0%",
         "upcoming_verdict": "",
         "tier": "ZAYIF"
       },
       {
-        "id": "149:MarketFiyatı:miskets_meyve_sekilli_kremali_cikolata__100:CASH_SINGLE",
+        "id": "153:Migros:migros_ekstra_bitter_cikolata_kapli_portakal__80:CASH_SINGLE",
+        "market": "Migros",
+        "source": "indirimcipanda.com",
+        "product_name": "Migros Ekstra Bitter Çikolata Kaplı Portakal Çubuğu 80 G",
+        "brand": "Migros",
+        "effective_unit_price": 94.5,
+        "checkout_price": 94.5,
+        "regular_price": null,
+        "gram_or_ml": 80.0,
+        "unit_kind": "g",
+        "tl_per_kg_or_l": 1181.25,
+        "discount_pct_own": null,
+        "condition_type": "CASH_SINGLE",
+        "condition_label_tr": "Tekli Peşin",
+        "condition_text": "",
+        "status": "ACTIVE",
+        "valid_from": "2026-12-03",
+        "valid_to": "2026-12-21",
+        "url": "https://indirimcipanda.com/brosur/migros-migroskop-brosuru-03-21-aralik-2026",
+        "cheapest_rival_market": "Akakçe (Web)",
+        "cheapest_rival_unit_price": 94.5,
+        "cheapest_rival_tl_per_kg": 1181.25,
+        "diff_pct": 0.0,
+        "note": "Geçmiş ort. farkı: +0.0%",
+        "upcoming_verdict": "",
+        "tier": "ZAYIF"
+      },
+      {
+        "id": "154:MarketFiyatı:miskets_meyve_sekilli_kremali_cikolata__100:CASH_SINGLE",
         "market": "MarketFiyatı",
         "source": "marketfiyati.org.tr (Çankırı)",
         "product_name": "Miskets Meyve Şekilli Kremalı Çikolata 100 Gr",
@@ -9330,7 +9676,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "150:MarketFiyatı:bebeto_happy_squad_yumusak_sekerleme__80:CASH_SINGLE",
+        "id": "155:MarketFiyatı:bebeto_happy_squad_yumusak_sekerleme__80:CASH_SINGLE",
         "market": "MarketFiyatı",
         "source": "marketfiyati.org.tr (Çankırı)",
         "product_name": "Bebeto Happy Squad Yumuşak Şekerleme 80 Gr",
@@ -9358,7 +9704,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "151:MarketFiyatı:lindt_excellence_crispy_wafer_dark_cikolata__100:CASH_SINGLE",
+        "id": "156:MarketFiyatı:lindt_excellence_crispy_wafer_dark_cikolata__100:CASH_SINGLE",
         "market": "MarketFiyatı",
         "source": "marketfiyati.org.tr (Çankırı)",
         "product_name": "Lindt Excellence Crispy Wafer Dark Çikolata 100 Gr",
@@ -9386,7 +9732,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "152:MarketFiyatı:lindt_excellence_crispy_wafer_caramel_cikolata__100:CASH_SINGLE",
+        "id": "157:MarketFiyatı:lindt_excellence_crispy_wafer_caramel_cikolata__100:CASH_SINGLE",
         "market": "MarketFiyatı",
         "source": "marketfiyati.org.tr (Çankırı)",
         "product_name": "Lindt Excellence Crispy Wafer Caramel Çikolata 100 Gr",
@@ -9414,7 +9760,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "153:MarketFiyatı:lindt_lindor_salted_caramel_cikolata__200:CASH_SINGLE",
+        "id": "158:MarketFiyatı:lindt_lindor_salted_caramel_cikolata__200:CASH_SINGLE",
         "market": "MarketFiyatı",
         "source": "marketfiyati.org.tr (Çankırı)",
         "product_name": "Lindt Lindor Salted Caramel Çikolata 200 Gr",
@@ -9442,7 +9788,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "154:MarketFiyatı:miskets_capy_bara_cilek_krema_dolgulu__60:CASH_SINGLE",
+        "id": "159:MarketFiyatı:miskets_capy_bara_cilek_krema_dolgulu__60:CASH_SINGLE",
         "market": "MarketFiyatı",
         "source": "marketfiyati.org.tr (Çankırı)",
         "product_name": "Miskets Capy Bara Çilek Krema Dolgulu Çikolata 60 Gr",
@@ -9470,7 +9816,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "155:MarketFiyatı:miskets_capy_bara_muz_krema_dolgulu__60:CASH_SINGLE",
+        "id": "160:MarketFiyatı:miskets_capy_bara_muz_krema_dolgulu__60:CASH_SINGLE",
         "market": "MarketFiyatı",
         "source": "marketfiyati.org.tr (Çankırı)",
         "product_name": "Miskets Capy Bara Muz Krema Dolgulu Çikolata 60 Gr",
@@ -9498,7 +9844,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "156:A101:cipso_tube_sade_patates_cipsi__160:CASH_SINGLE",
+        "id": "161:A101:cipso_tube_sade_patates_cipsi__160:CASH_SINGLE",
         "market": "A101",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Cipso Tube Sade Patates Cipsi",
@@ -9526,7 +9872,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "157:A101:cipso_yogurt_ve_mevsim_yesillikleri_cips__125:CASH_SINGLE",
+        "id": "162:A101:cipso_yogurt_ve_mevsim_yesillikleri_cips__125:CASH_SINGLE",
         "market": "A101",
         "source": "A101 Uygulama (Android)",
         "product_name": "Cipso Yoğurt ve Mevsim Yeşillikleri Aromalı Cips 125 G",
@@ -9554,35 +9900,35 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "158:Migros:kinder_surprise__20:CARD_REQUIRED",
+        "id": "163:Migros:haribo_starmix__80:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
-        "product_name": "Kinder Surprise 20 G",
-        "brand": "Kinder",
-        "effective_unit_price": 49.9,
-        "checkout_price": 49.9,
-        "regular_price": 59.9,
-        "gram_or_ml": 20.0,
+        "product_name": "Haribo Starmix 80 G",
+        "brand": "Haribo",
+        "effective_unit_price": 39.95,
+        "checkout_price": 39.95,
+        "regular_price": 51.45,
+        "gram_or_ml": 80.0,
         "unit_kind": "g",
-        "tl_per_kg_or_l": 2495.0,
-        "discount_pct_own": 16.7,
+        "tl_per_kg_or_l": 499.38,
+        "discount_pct_own": 22.4,
         "condition_type": "CARD_REQUIRED",
         "condition_label_tr": "Kart Şartlı · Money ile",
         "condition_text": "Money ile",
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "https://www.migros.com.tr/kinder-surprise-20-g-p-6b6c78",
+        "url": "https://www.migros.com.tr/haribo-starmix-80-g-p-6ce970",
         "cheapest_rival_market": "Akakçe (Web)",
-        "cheapest_rival_unit_price": 49.9,
-        "cheapest_rival_tl_per_kg": 2495.0,
+        "cheapest_rival_unit_price": 39.95,
+        "cheapest_rival_tl_per_kg": 499.38,
         "diff_pct": 0.0,
         "note": "Geçmiş ort. farkı: +0.0%",
         "upcoming_verdict": "",
         "tier": "ZAYIF"
       },
       {
-        "id": "159:Getir:magnum_double_karadut__300:CASH_SINGLE",
+        "id": "164:Getir:magnum_double_karadut__300:CASH_SINGLE",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Magnum Double Karadut 3 x 100 ml",
@@ -9610,7 +9956,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "160:Getir:magnum_beyaz__300:CASH_SINGLE",
+        "id": "165:Getir:magnum_beyaz__300:CASH_SINGLE",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Magnum Beyaz 3 x 100 ml",
@@ -9638,7 +9984,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "161:GetirBüyük:magnum_double_karadut__300:CASH_SINGLE",
+        "id": "166:GetirBüyük:magnum_double_karadut__300:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Magnum Double Karadut 3 x 100 ml",
@@ -9666,7 +10012,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "162:GetirBüyük:magnum_beyaz__300:CASH_SINGLE",
+        "id": "167:GetirBüyük:magnum_beyaz__300:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Magnum Beyaz 3 x 100 ml",
@@ -9694,35 +10040,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "163:A101:milka_cilekli_yogurtlu_cikolata__100:CASH_SINGLE",
-        "market": "A101",
-        "source": "A101 Uygulama (Android)",
-        "product_name": "Milka Çilekli Yoğurtlu Çikolata 100 G",
-        "brand": "Milka",
-        "effective_unit_price": 89.0,
-        "checkout_price": 89.0,
-        "regular_price": 169.0,
-        "gram_or_ml": 100.0,
-        "unit_kind": "g",
-        "tl_per_kg_or_l": 890.0,
-        "discount_pct_own": 47.3,
-        "condition_type": "CASH_SINGLE",
-        "condition_label_tr": "Tekli Peşin",
-        "condition_text": "",
-        "status": "ACTIVE",
-        "valid_from": null,
-        "valid_to": null,
-        "url": "a101-app://search?q=milka%20lu",
-        "cheapest_rival_market": "ŞOK",
-        "cheapest_rival_unit_price": 89.0,
-        "cheapest_rival_tl_per_kg": 890.0,
-        "diff_pct": 0.0,
-        "note": "",
-        "upcoming_verdict": "",
-        "tier": "ZAYIF"
-      },
-      {
-        "id": "164:Getir:algida_milka_oreo__246:CASH_SINGLE",
+        "id": "168:Getir:algida_milka_oreo__246:CASH_SINGLE",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Algida Milka Oreo Paketi 3 x 82 ml",
@@ -9750,7 +10068,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "165:GetirBüyük:algida_milka_oreo__246:CASH_SINGLE",
+        "id": "169:GetirBüyük:algida_milka_oreo__246:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Algida Milka Oreo Paketi 3 x 82 ml",
@@ -9778,7 +10096,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "166:GetirBüyük:algida_max_buz_parmak__500:CASH_SINGLE",
+        "id": "170:GetirBüyük:algida_max_buz_parmak__500:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Algida Max Buz Parmak 10 x 50 ml",
@@ -9806,7 +10124,35 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "167:ŞOK:doritos_nacho_misir_cipsi__218:CASH_SINGLE",
+        "id": "171:GetirBüyük:algida_volcano__249:CASH_SINGLE",
+        "market": "GetirBüyük",
+        "source": "GetirBüyük Uygulama (Android)",
+        "product_name": "Algida Volcano Paketi 3 x 83 ml",
+        "brand": "Algida",
+        "effective_unit_price": 136.99,
+        "checkout_price": 136.99,
+        "regular_price": 148.5,
+        "gram_or_ml": 249.0,
+        "unit_kind": "ml",
+        "tl_per_kg_or_l": 550.16,
+        "discount_pct_own": 7.8,
+        "condition_type": "CASH_SINGLE",
+        "condition_label_tr": "Tekli Peşin",
+        "condition_text": "",
+        "status": "ACTIVE",
+        "valid_from": null,
+        "valid_to": null,
+        "url": "getirbuyuk-app://search?q=algida%20frigola",
+        "cheapest_rival_market": "Akakçe (Web)",
+        "cheapest_rival_unit_price": 136.99,
+        "cheapest_rival_tl_per_kg": 550.16,
+        "diff_pct": 0.0,
+        "note": "",
+        "upcoming_verdict": "",
+        "tier": "ZAYIF"
+      },
+      {
+        "id": "172:ŞOK:doritos_nacho_misir_cipsi__218:CASH_SINGLE",
         "market": "ŞOK",
         "source": "sokmarket.com.tr",
         "product_name": "Doritos Nacho Mısır Cipsi 218 g",
@@ -9834,7 +10180,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "168:ŞOK:doritos_taco_boy__218:CASH_SINGLE",
+        "id": "173:ŞOK:doritos_taco_boy__218:CASH_SINGLE",
         "market": "ŞOK",
         "source": "sokmarket.com.tr",
         "product_name": "Doritos Taco Mega Boy 218 g",
@@ -9862,35 +10208,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "169:Migros:haribo_starmix__80:CARD_REQUIRED",
-        "market": "Migros",
-        "source": "migros.com.tr",
-        "product_name": "Haribo Starmix 80 G",
-        "brand": "Haribo",
-        "effective_unit_price": 39.95,
-        "checkout_price": 39.95,
-        "regular_price": 51.45,
-        "gram_or_ml": 80.0,
-        "unit_kind": "g",
-        "tl_per_kg_or_l": 499.38,
-        "discount_pct_own": 22.4,
-        "condition_type": "CARD_REQUIRED",
-        "condition_label_tr": "Kart Şartlı · Money ile",
-        "condition_text": "Money ile",
-        "status": "ACTIVE",
-        "valid_from": null,
-        "valid_to": null,
-        "url": "https://www.migros.com.tr/haribo-starmix-80-g-p-6ce970",
-        "cheapest_rival_market": "A101",
-        "cheapest_rival_unit_price": 65.0,
-        "cheapest_rival_tl_per_kg": 500.0,
-        "diff_pct": -0.1,
-        "note": "Geçmiş ort. farkı: +0.0%",
-        "upcoming_verdict": "",
-        "tier": "ZAYIF"
-      },
-      {
-        "id": "170:GetirBüyük:mars_snickers__159:CASH_SINGLE",
+        "id": "174:GetirBüyük:mars_snickers__159:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Mars Snickers 3 x 53 ml",
@@ -9918,7 +10236,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "171:A101:milka_oreolu_cikolata__100:CASH_SINGLE",
+        "id": "175:A101:milka_oreolu_cikolata__100:CASH_SINGLE",
         "market": "A101",
         "source": "A101 Uygulama (Android)",
         "product_name": "Milka Oreolu Çikolata 100 G",
@@ -9936,7 +10254,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "a101-app://search?q=milka%20snowballs",
+        "url": "a101-app://search?q=milka%20lu",
         "cheapest_rival_market": "Migros",
         "cheapest_rival_unit_price": 89.9,
         "cheapest_rival_tl_per_kg": 899.0,
@@ -9946,35 +10264,35 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "172:BİM:eti_hosbes_gofret__142:CASH_SINGLE",
+        "id": "176:BİM:cerezza_sut_misir_cesnili_cerezi__117:CASH_SINGLE",
         "market": "BİM",
         "source": "indirimcipanda.com",
-        "product_name": "Eti Hoşbeş Gofret Çeşitleri 142 g",
-        "brand": "Eti",
-        "effective_unit_price": 45.0,
-        "checkout_price": 45.0,
+        "product_name": "Çerezza Süt Mısır Çeşnili Mısır Çerezi 117 g",
+        "brand": "Çerezza",
+        "effective_unit_price": 52.5,
+        "checkout_price": 52.5,
         "regular_price": null,
-        "gram_or_ml": 142.0,
+        "gram_or_ml": 117.0,
         "unit_kind": "g",
-        "tl_per_kg_or_l": 316.9,
+        "tl_per_kg_or_l": 448.72,
         "discount_pct_own": null,
         "condition_type": "CASH_SINGLE",
         "condition_label_tr": "Tekli Peşin",
         "condition_text": "",
         "status": "ACTIVE",
-        "valid_from": "2026-12-18",
+        "valid_from": "2026-12-15",
         "valid_to": "2026-12-21",
-        "url": "https://indirimcipanda.com/brosur/bim-indirimli-urunler-18-21-aralik-2026",
+        "url": "https://indirimcipanda.com/brosur/bim-indirim-brosuru-15-21-aralik-2026",
         "cheapest_rival_market": "Akakçe (Web)",
-        "cheapest_rival_unit_price": 45.73,
-        "cheapest_rival_tl_per_kg": 322.04,
-        "diff_pct": -1.6,
+        "cheapest_rival_unit_price": 54.0,
+        "cheapest_rival_tl_per_kg": 461.54,
+        "diff_pct": -2.8,
         "note": "Geçmiş ort. farkı: +0.0%",
         "upcoming_verdict": "",
         "tier": "ZAYIF"
       },
       {
-        "id": "173:GetirBüyük:marmarabirlik_kuru_sele_luks__815:MULTI_BUY",
+        "id": "177:GetirBüyük:marmarabirlik_kuru_sele_luks__815:MULTI_BUY",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Marmarabirlik Kuru Sele Lüks 815 g",
@@ -10002,7 +10320,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "174:Migros:raffaello_15_li_cikolata__150:CASH_SINGLE",
+        "id": "178:Migros:raffaello_15_li_cikolata__150:CASH_SINGLE",
         "market": "Migros",
         "source": "indirimcipanda.com",
         "product_name": "Raffaello 15'li Çikolata 150 g",
@@ -10030,7 +10348,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "175:GetirBüyük:marmarabirlik_kuru_sele_luks__unk:MULTI_BUY",
+        "id": "179:GetirBüyük:marmarabirlik_kuru_sele_luks__unk:MULTI_BUY",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Marmarabirlik Kuru Sele Lüks",
@@ -10058,7 +10376,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "176:Getir:doritos_taco_baharatli__218:MULTI_BUY",
+        "id": "180:Getir:doritos_taco_baharatli__218:MULTI_BUY",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Doritos Taco Baharatlı 218 g",
@@ -10076,7 +10394,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "getir-app://search?q=doritos%20shots",
+        "url": "getir-app://search?q=doritos%20taco",
         "cheapest_rival_market": "GetirBüyük",
         "cheapest_rival_unit_price": 135.5,
         "cheapest_rival_tl_per_kg": 366.22,
@@ -10086,7 +10404,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "177:Getir:maras_usulu_cikolatali__unk:MULTI_BUY",
+        "id": "181:Getir:maras_usulu_cikolatali__unk:MULTI_BUY",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Maraş Usulü Çikolatalı",
@@ -10114,7 +10432,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "178:GetirBüyük:cappy_karisik__2000:CASH_SINGLE",
+        "id": "182:GetirBüyük:cappy_karisik__2000:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Cappy Karışık 2 x 1 L",
@@ -10142,7 +10460,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "179:Getir:polo_original__34:MULTI_BUY",
+        "id": "183:Getir:polo_original__34:MULTI_BUY",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Polo Original 34 g",
@@ -10160,7 +10478,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "getir-app://search?q=polo%20naneli",
+        "url": "getir-app://search?q=polo%20original",
         "cheapest_rival_market": "GetirBüyük",
         "cheapest_rival_unit_price": 25.2,
         "cheapest_rival_tl_per_kg": 741.18,
@@ -10170,7 +10488,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "180:GetirBüyük:doritos_taco_baharatli_misir_cipsi__370:CASH_SINGLE",
+        "id": "184:GetirBüyük:doritos_taco_baharatli_misir_cipsi__370:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Doritos Taco Baharatlı Mısır Cipsi 2 x 185 g",
@@ -10198,35 +10516,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "181:BİM:cerezza_sut_misir_cesnili_cerezi__117:CASH_SINGLE",
-        "market": "BİM",
-        "source": "indirimcipanda.com",
-        "product_name": "Çerezza Süt Mısır Çeşnili Mısır Çerezi 117 g",
-        "brand": "Çerezza",
-        "effective_unit_price": 52.5,
-        "checkout_price": 52.5,
-        "regular_price": null,
-        "gram_or_ml": 117.0,
-        "unit_kind": "g",
-        "tl_per_kg_or_l": 448.72,
-        "discount_pct_own": null,
-        "condition_type": "CASH_SINGLE",
-        "condition_label_tr": "Tekli Peşin",
-        "condition_text": "",
-        "status": "ACTIVE",
-        "valid_from": "2026-12-15",
-        "valid_to": "2026-12-21",
-        "url": "https://indirimcipanda.com/brosur/bim-indirim-brosuru-15-21-aralik-2026",
-        "cheapest_rival_market": "Akakçe (Web)",
-        "cheapest_rival_unit_price": 55.99,
-        "cheapest_rival_tl_per_kg": 478.55,
-        "diff_pct": -6.2,
-        "note": "Geçmiş ort. farkı: +0.0%",
-        "upcoming_verdict": "",
-        "tier": "ZAYIF"
-      },
-      {
-        "id": "182:GetirBüyük:polo_original__102:CASH_SINGLE",
+        "id": "185:GetirBüyük:polo_original__102:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Polo Original 3 x 34 g",
@@ -10244,7 +10534,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "getirbuyuk-app://search?q=polo%20naneli",
+        "url": "getirbuyuk-app://search?q=polo%20original",
         "cheapest_rival_market": "Getir",
         "cheapest_rival_unit_price": 159.99,
         "cheapest_rival_tl_per_kg": 941.12,
@@ -10254,7 +10544,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "183:GetirBüyük:marmarabirlik_kuru_sele_elit__815:MULTI_BUY",
+        "id": "186:GetirBüyük:marmarabirlik_kuru_sele_elit__815:MULTI_BUY",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Marmarabirlik Kuru Sele Elit 815 g",
@@ -10282,7 +10572,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "184:GetirBüyük:cipso_tirtikli_yogurt_parti_boy__160:MULTI_BUY",
+        "id": "187:GetirBüyük:cipso_tirtikli_yogurt_parti_boy__160:MULTI_BUY",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Cipso Tırtıklı Yoğurt Parti Boy 160 g",
@@ -10310,7 +10600,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "185:Tarım Kredi Koop:biscolata_stix_sutlu__40:CASH_SINGLE",
+        "id": "188:Tarım Kredi Koop:biscolata_stix_sutlu__40:CASH_SINGLE",
         "market": "Tarım Kredi Koop",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Biscolata Stix Sütlü",
@@ -10338,7 +10628,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "186:GetirBüyük:marmarabirlik_kuru_sele_elit__unk:MULTI_BUY",
+        "id": "189:GetirBüyük:marmarabirlik_kuru_sele_elit__unk:MULTI_BUY",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Marmarabirlik Kuru Sele Elit",
@@ -10366,7 +10656,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "187:GetirBüyük:patos_rolls_acili__185:MULTI_BUY",
+        "id": "190:GetirBüyük:patos_rolls_acili__185:MULTI_BUY",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Patos Rolls Acılı 185 g",
@@ -10394,7 +10684,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "188:Getir:nutmaster_seker_ilavesiz_fistik__340:MULTI_BUY",
+        "id": "191:Getir:nutmaster_seker_ilavesiz_fistik__340:MULTI_BUY",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Nutmaster Şeker İlavesiz Fıstık 340 g",
@@ -10422,7 +10712,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "189:Migros:migros_ekstra_sutlu_cikolata_kapli_atistirmalik__190:CASH_SINGLE",
+        "id": "192:Migros:migros_ekstra_sutlu_cikolata_kapli_atistirmalik__190:CASH_SINGLE",
         "market": "Migros",
         "source": "indirimcipanda.com",
         "product_name": "Migros Ekstra Sütlü Çikolata Kaplı Atıştırmalık Dondurma 190 Ml",
@@ -10450,7 +10740,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "190:GetirBüyük:nutymax_antep_fistikli__44:MULTI_BUY",
+        "id": "193:GetirBüyük:nutymax_antep_fistikli__44:MULTI_BUY",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Nutymax Antep Fıstıklı 44 g",
@@ -10478,7 +10768,35 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "191:GetirBüyük:eti_topkek_findikli_kakaolu_kek__175:CASH_SINGLE",
+        "id": "194:Getir:lay_klasik__193:MULTI_BUY",
+        "market": "Getir",
+        "source": "Getir Uygulama (Android)",
+        "product_name": "Lay's Klasik 193 g",
+        "brand": "Lay's",
+        "effective_unit_price": 77.67,
+        "checkout_price": 116.5,
+        "regular_price": null,
+        "gram_or_ml": 193.0,
+        "unit_kind": "g",
+        "tl_per_kg_or_l": 402.44,
+        "discount_pct_own": null,
+        "condition_type": "MULTI_BUY",
+        "condition_label_tr": "Çoklu Alım (3 ad.) · 3 al 2 öde",
+        "condition_text": "3 al 2 öde",
+        "status": "ACTIVE",
+        "valid_from": null,
+        "valid_to": null,
+        "url": "getir-app://search?q=lays%20truf",
+        "cheapest_rival_market": "ŞOK",
+        "cheapest_rival_unit_price": 84.9,
+        "cheapest_rival_tl_per_kg": 439.9,
+        "diff_pct": -8.5,
+        "note": "",
+        "upcoming_verdict": "",
+        "tier": "ZAYIF"
+      },
+      {
+        "id": "195:GetirBüyük:eti_topkek_findikli_kakaolu_kek__175:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Eti Topkek Fındıklı Kakaolu Kek 5 x 35 g",
@@ -10506,7 +10824,35 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "192:GetirBüyük:patos_nacho_parti__185:MULTI_BUY",
+        "id": "196:Getir:golf_marasim_81_sutlu_sade__500:MULTI_BUY",
+        "market": "Getir",
+        "source": "Getir Uygulama (Android)",
+        "product_name": "Golf Maraşım %81 Sütlü Sade 500 ml",
+        "brand": "Golf",
+        "effective_unit_price": 149.99,
+        "checkout_price": 224.99,
+        "regular_price": null,
+        "gram_or_ml": 500.0,
+        "unit_kind": "ml",
+        "tl_per_kg_or_l": 299.98,
+        "discount_pct_own": null,
+        "condition_type": "MULTI_BUY",
+        "condition_label_tr": "Çoklu Alım (3 ad.) · 3 al 2 öde",
+        "condition_text": "3 al 2 öde",
+        "status": "ACTIVE",
+        "valid_from": null,
+        "valid_to": null,
+        "url": "getir-app://search?q=mara%20peak",
+        "cheapest_rival_market": "ŞOK",
+        "cheapest_rival_unit_price": 164.9,
+        "cheapest_rival_tl_per_kg": 329.8,
+        "diff_pct": -9.0,
+        "note": "",
+        "upcoming_verdict": "",
+        "tier": "ZAYIF"
+      },
+      {
+        "id": "197:GetirBüyük:patos_nacho_parti__185:MULTI_BUY",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Patos Nacho Parti 185 g",
@@ -10534,7 +10880,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "193:Migros:nutymax_gofret_cikolata_kapli_findikli__44:MULTI_BUY",
+        "id": "198:Migros:nutymax_gofret_cikolata_kapli_findikli__44:MULTI_BUY",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Nutymax Gofret Çikolata Kaplı Fındıklı 44 G",
@@ -10562,7 +10908,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "194:GetirBüyük:cipso_tube_sade__160:MULTI_BUY",
+        "id": "199:GetirBüyük:cipso_tube_sade__160:MULTI_BUY",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Cipso Tube Sade 160 g",
@@ -10590,35 +10936,7 @@
         "tier": "ZAYIF"
       },
       {
-        "id": "195:ŞOK:lay_yogurt_mevsim_yesillikli_patates_cipsi__125:CASH_SINGLE",
-        "market": "ŞOK",
-        "source": "sokmarket.com.tr",
-        "product_name": "Lay's Yoğurt Mevsim Yeşillikli Patates Cipsi 125 g",
-        "brand": "Lay's",
-        "effective_unit_price": 55.9,
-        "checkout_price": 55.9,
-        "regular_price": 75.0,
-        "gram_or_ml": 125.0,
-        "unit_kind": "g",
-        "tl_per_kg_or_l": 447.2,
-        "discount_pct_own": 25.5,
-        "condition_type": "CASH_SINGLE",
-        "condition_label_tr": "Tekli Peşin",
-        "condition_text": "",
-        "status": "ACTIVE",
-        "valid_from": null,
-        "valid_to": null,
-        "url": "https://www.sokmarket.com.tr/lay-s-yogurt-mevsim-yesillikli-patates-cipsi-125-g-p-417612",
-        "cheapest_rival_market": "A101",
-        "cheapest_rival_unit_price": 54.5,
-        "cheapest_rival_tl_per_kg": 495.45,
-        "diff_pct": -9.7,
-        "note": "Geçmiş ort. farkı: -20.4%",
-        "upcoming_verdict": "",
-        "tier": "ZAYIF"
-      },
-      {
-        "id": "196:BİM:kent_tofita__47:CASH_SINGLE",
+        "id": "200:BİM:kent_tofita__47:CASH_SINGLE",
         "market": "BİM",
         "source": "indirimcipanda.com",
         "product_name": "Kent Tofita 47 g",
