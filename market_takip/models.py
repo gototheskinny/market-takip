@@ -95,7 +95,7 @@ class GetirCampaign:
 @dataclass
 class EvaluatedOffer:
     offer: Offer
-    tier: str  # EXTREME | NORMAL | ZAYIF | KARSILASTIRILAMADI
+    tier: str  # EXTREME | YETERSIZ | ZAYIF | KARSILASTIRILAMADI
     cheapest_rival_market: Optional[str] = None
     cheapest_rival_product: Optional[str] = None
     cheapest_rival_unit_price: Optional[float] = None
@@ -104,4 +104,10 @@ class EvaluatedOffer:
     diff_pct: Optional[float] = None  # negative = cheaper than rival
     history_avg_tl_per_kg: Optional[float] = None
     note: str = ""
-    upcoming_verdict: str = ""  # BEKLE | BEKLEME | TAKIP_ET
+    upcoming_verdict: str = ""  # BEKLE (EXTREME) | BEKLE (İNDİRİMLİ) | İLGİ ÇEKİCİ · TAKİP ET | MAKUL · TAKİP ET | TAKİP ET | FAHİŞ / BEKLEME
+    is_featured: bool = False
+    interest_tag: str = ""
+    history_min_tl_per_kg: Optional[float] = None
+    history_diff_pct: Optional[float] = None
+    is_historic_low: bool = False
+    history_source: str = ""

@@ -61,6 +61,34 @@ def _build_priority_deals(evaluated: dict[str, list[Any]]) -> list[Any]:
     )
 
 
+def _call_akakce_search(
+    queries: list[str],
+    http_client: PoliteHttpClient,
+    snack_filter: SnackFilter,
+    today: Any,
+    history_out: list[dict[str, Any]],
+) -> tuple[list[Any], list[tuple[str, int]]]:
+    try:
+        return search_akakce_for_queries(
+            queries,
+            http_client,
+            snack_filter,
+            today=today,
+            history_out=history_out,
+        )
+    except TypeError:
+        return search_akakce_for_queries(queries, http_client, snack_filter, today=today)
+
+
+def _save_akakce_history(db: MarketDB, rows: list[dict[str, Any]]) -> int:
+    if not rows:
+        return 0
+    save_fn = getattr(db, "save_external_price_history", None)
+    if callable(save_fn):
+        return int(save_fn(rows) or 0)
+    return 0
+
+
 def _merge_extra_offers(
     all_offers: list[Any],
     extra_offers: list[Any],
@@ -506,6 +534,7 @@ def main(argv: list[str] | None = None) -> int:
                         yn_queries.append(q)
 
                 web_verify_jobs: list[tuple[str, str, Callable[[], tuple[list[Any], list[tuple[str, int]]]]]] = []
+                ak_history: list[dict[str, Any]] = []
                 if mf_queries:
                     web_verify_jobs.append(
                         (
@@ -519,7 +548,9 @@ def main(argv: list[str] | None = None) -> int:
                         (
                             "Akakçe (Web)",
                             f"Akakçe ({len(ak_queries)})",
-                            lambda qs=ak_queries: search_akakce_for_queries(qs, http_client, snack_filter, today=today),
+                            lambda qs=ak_queries, h_out=ak_history: _call_akakce_search(
+                                qs, http_client, snack_filter, today=today, history_out=h_out
+                            ),
                         )
                     )
                 if yn_queries:
@@ -557,9 +588,12 @@ def main(argv: list[str] | None = None) -> int:
                             if v_offers:
                                 stage1_offers.extend(v_offers)
 
-                    all_offers, evaluated, _ = _merge_extra_offers(
+                    hist_saved = _save_akakce_history(db, ak_history)
+                    all_offers, evaluated, changed = _merge_extra_offers(
                         all_offers, stage1_offers, db, cfg, today, evaluated
                     )
+                    if hist_saved > 0 and not changed:
+                        evaluated = evaluate_offers(all_offers, cfg, db=db, today=today)
 
             # --- Stage 2: Phone apps LAST (sequential: A101 -> Getir -> GetirBüyük) ---
             a1cfg = _app_cfg(cfg)
@@ -919,6 +953,7 @@ def main(argv: list[str] | None = None) -> int:
                         yn3_queries.append(q)
 
                 stage3_jobs: list[tuple[str, str, Callable[[], tuple[list[Any], list[tuple[str, int]]]]]] = []
+                ak3_history: list[dict[str, Any]] = []
                 if mf3_queries:
                     stage3_jobs.append(
                         (
@@ -932,7 +967,9 @@ def main(argv: list[str] | None = None) -> int:
                         (
                             "Akakçe (Web)",
                             f"Akakçe ({len(ak3_queries)})",
-                            lambda qs=ak3_queries: search_akakce_for_queries(qs, http_client, snack_filter, today=today),
+                            lambda qs=ak3_queries, h_out=ak3_history: _call_akakce_search(
+                                qs, http_client, snack_filter, today=today, history_out=h_out
+                            ),
                         )
                     )
                 if yn3_queries:
@@ -972,9 +1009,12 @@ def main(argv: list[str] | None = None) -> int:
                             if v_offers:
                                 stage3_offers.extend(v_offers)
 
-                    all_offers, evaluated, _ = _merge_extra_offers(
+                    hist3_saved = _save_akakce_history(db, ak3_history)
+                    all_offers, evaluated, changed3 = _merge_extra_offers(
                         all_offers, stage3_offers, db, cfg, today, evaluated
                     )
+                    if hist3_saved > 0 and not changed3:
+                        evaluated = evaluate_offers(all_offers, cfg, db=db, today=today)
         elif args.report_only:
             saved_a1 = db.load_app_stats("a101_app", max_age_hours=36)
             if saved_a1:
@@ -1029,7 +1069,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.notify or os.environ.get("GITHUB_ACTIONS") == "true":
             notif = send_extreme_notifications(evaluated, db, http_client)
             if notif.get("sent"):
-                print(f"Bildirim: {notif['sent']} yeni Extreme fırsat gönderildi")
+                print(f"Bildirim: {notif['sent']} yeni Sana Özel / Gelecek Extreme fırsat gönderildi")
 
         total_sec = time.monotonic() - t_total
         print("\n=== ÖZET ===")

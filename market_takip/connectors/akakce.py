@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import re
 from datetime import date, datetime
-from typing import Optional
+from typing import Any, Optional
 from urllib.parse import quote_plus, urlparse
 
 from bs4 import BeautifulSoup
@@ -97,6 +97,8 @@ AKAKCE_NON_FOOD_KEYWORDS: tuple[str, ...] = (
 
 MIN_AKAKCE_TL_PER_KG = 140.0
 MAX_AKAKCE_TL_PER_KG = 3500.0
+AKAKCE_HISTORY_MARKET = "Akakçe (Geçmiş)"
+HISTORY_DATE_RE = re.compile(r"\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b")
 
 
 def _is_wholesale_box(title_fold: str, query_fold: str, href: str = "") -> bool:
@@ -185,12 +187,71 @@ def is_valid_akakce_offer(offer: Offer, snack_filter: SnackFilter) -> bool:
     return keep
 
 
+def _extract_akakce_history_table(
+    html: str,
+    normalized_key: str,
+    product_name: str,
+    gram_or_ml: Optional[float],
+    unit_kind: str = "g",
+) -> list[dict[str, Any]]:
+    """Parse Akakçe's `<table class="graph_table">` price history from a product detail page."""
+    if not html:
+        return []
+    soup = BeautifulSoup(html, "html.parser")
+    table = soup.select_one("table.graph_table")
+    if not table:
+        return []
+
+    tr_nodes = table.select("tbody tr")
+    if not tr_nodes:
+        tr_nodes = table.select("tr")
+
+    by_date: dict[str, dict[str, Any]] = {}
+    for tr in tr_nodes:
+        tds = tr.find_all("td")
+        if len(tds) < 2:
+            continue
+        raw_date = tds[0].get_text(" ", strip=True)
+        m_date = HISTORY_DATE_RE.search(raw_date)
+        if not m_date:
+            continue
+        try:
+            iso_date = date(int(m_date.group(3)), int(m_date.group(2)), int(m_date.group(1))).isoformat()
+        except ValueError:
+            continue
+
+        pt = tds[1].select_one("span.pt_v8, span.pt_v9") or tds[1]
+        raw_price = pt.get_text(" ", strip=True)
+        clean_p = re.sub(r"\s*([.,])\s*", r"\1", raw_price)
+        price = parse_price(clean_p)
+        if not price or price <= 0:
+            continue
+
+        tl_per_kg_or_l = round(price / (gram_or_ml / 1000.0), 2) if (gram_or_ml and gram_or_ml > 0) else None
+        row: dict[str, Any] = {
+            "obs_date": iso_date,
+            "market": AKAKCE_HISTORY_MARKET,
+            "normalized_key": normalized_key,
+            "product_name": product_name,
+            "effective_unit_price": price,
+            "tl_per_kg_or_l": tl_per_kg_or_l,
+            "condition_type": "CASH_SINGLE",
+        }
+        prev = by_date.get(iso_date)
+        if prev is None or price < prev["effective_unit_price"]:
+            by_date[iso_date] = row
+
+    return list(by_date.values())
+
+
 def search_akakce_for_queries(
     queries: list[str],
     http_client: PoliteHttpClient,
     snack_filter: SnackFilter,
     today: Optional[date] = None,
     max_per_query: int = 4,
+    history_out: Optional[list[dict[str, Any]]] = None,
+    max_history_pages: int = 12,
 ) -> tuple[list[Offer], list[tuple[str, int]]]:
     """Query akakce.com search results as a general Turkish internet price benchmark."""
     ref_today = today or datetime.now().date()
@@ -198,6 +259,9 @@ def search_akakce_for_queries(
     checked: list[tuple[str, int]] = []
     seen_queries: set[str] = set()
     seen_keys: set[str] = set()
+    seen_history_urls: set[str] = set()
+    history_blocked = False
+    history_pages_fetched = 0
 
     for raw_q in queries:
         q = raw_q.strip()
@@ -281,5 +345,32 @@ def search_akakce_for_queries(
 
         offers.extend(q_offers)
         checked.append((q, len(q_offers)))
+
+        if history_out is not None and not history_blocked and history_pages_fetched < max_history_pages:
+            for h_offer in q_offers:
+                h_url = (h_offer.url or "").strip()
+                if "fiyati," not in h_url:
+                    continue
+                if h_url in seen_history_urls:
+                    break
+                seen_history_urls.add(h_url)
+                try:
+                    detail_html = http_client.get_text(h_url)
+                except BlockedError:
+                    history_blocked = True
+                    break
+                except Exception:
+                    break
+                history_pages_fetched += 1
+                hist_rows = _extract_akakce_history_table(
+                    detail_html,
+                    normalized_key=h_offer.normalized_key,
+                    product_name=h_offer.product_name,
+                    gram_or_ml=h_offer.gram_or_ml,
+                    unit_kind=h_offer.unit_kind,
+                )
+                if hist_rows:
+                    history_out.extend(hist_rows)
+                break
 
     return offers, checked

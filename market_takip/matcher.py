@@ -10,6 +10,107 @@ from .normalizer import ascii_fold
 
 AGGREGATOR_MARKETS: frozenset[str] = frozenset({"Akakçe (Web)"})
 AGGREGATOR_OUTLIER_RATIO = 0.70
+UPCOMING_REASONABLE_MAX_DIFF_PCT = 15.0
+
+# Supermarket private-label brands that should not be promoted to "⭐ Sana Özel"
+STORE_OWN_BRANDS: frozenset[str] = frozenset(
+    {"migros", "bim", "a101", "sok", "tarim", "tarim kredi", "tarim kredi koop", "yunus"}
+)
+
+# Generic / lower-interest lines kept in standard tabs but excluded from "⭐ Sana Özel"
+FEATURED_EXCLUDE_PHRASES: tuple[str, ...] = (
+    " polo ",
+    " sert seker ",
+    " naneli seker ",
+    " cizmeci ",
+    " wafer master ",
+    " cipso ",
+    " bebeto ",
+    " aypop ",
+    " sayley ",
+    " serel ",
+    " patito ",
+    " cerezos ",
+    " cerezza ",
+    " master potato ",
+    " patos ",
+    " 7days ",
+)
+
+# Tier-3 premium / specialty / novelty treats
+PREMIUM_SNACK_PHRASES: tuple[str, ...] = (
+    " witor ",
+    " witors ",
+    " patiswiss ",
+    " elit ",
+    " maitre truffout ",
+    " la bottega ",
+    " ferrero ",
+    " raffaello ",
+    " nutella ",
+    " toblerone ",
+    " schogetten ",
+    " merci ",
+    " toffifee ",
+    " werther ",
+    " werthers ",
+    " kinder ",
+    " cikolata ruyasi ",
+    " osmanoglu damak tadi ",
+)
+
+# Tier-2 standout favorite snack brands / lines for "⭐ Sana Özel"
+FAVORITE_SNACK_PHRASES: tuple[str, ...] = (
+    " haribo ",
+    " snickers ",
+    " twix ",
+    " mars ",
+    " bounty ",
+    " tadelle ",
+    " solen ",
+    " nutymax ",
+    " luppo ",
+    " biscolata ",
+    " browni ",
+    " karam gurme ",
+    " canga ",
+    " fistik isi ",
+    " popkek ",
+    " bonte ",
+    " tambol ",
+    " gofrik ",
+    " kasik cikolata ",
+    " cikobon ",
+    " lorenz ",
+    " pringles ",
+    " lays ",
+    " ruffles ",
+    " doritos ",
+    " magnum ",
+    " cornetto ",
+    " alaska frigo ",
+    " nogger ",
+    " sarelle ",
+)
+
+# Tier-1 secondary interesting snacks (highlighted in Upcoming as "İLGİ ÇEKİCİ · TAKİP ET")
+INTERESTING_SNACK_PHRASES: tuple[str, ...] = (
+    " kahve dunyasi ",
+    " sour patch ",
+    " sourpatch ",
+    " jelibon ",
+    " ozmo ",
+    " artmac ",
+    " sambella ",
+    " paykek ",
+    " eti cin ",
+    " eti nero ",
+    " eti hosbes ",
+    " eti topkek ",
+    " eti tutku ",
+    " eti benimo ",
+    " frigola ",
+)
 
 NOISE_TOKENS = {
     "cikolata",
@@ -417,6 +518,77 @@ def _find_rivals(target: Offer, active_pool: list[Offer]) -> tuple[Optional[Offe
     return best_overall, best_cash
 
 
+def _norm_interest_text(offer: Offer) -> str:
+    folded = ascii_fold(f"{offer.brand} {offer.product_name}")
+    folded = re.sub(r"['’`]", "", folded)
+    folded = re.sub(r"[^a-z0-9]+", " ", folded).strip()
+    return f" {folded} "
+
+
+def _effective_promo_discount_pct(offer: Offer) -> Optional[float]:
+    """Compute effective own discount % from regular_price or MULTI_BUY/POINTS_CASHBACK reduction."""
+    if offer.discount_pct_own is not None:
+        return offer.discount_pct_own
+    if offer.condition_type in (ConditionType.MULTI_BUY, ConditionType.POINTS_CASHBACK):
+        if offer.checkout_price > 0 and offer.effective_unit_price < offer.checkout_price:
+            return round((offer.checkout_price - offer.effective_unit_price) / offer.checkout_price * 100.0, 1)
+    return None
+
+
+def _classify_snack_interest(offer: Offer) -> tuple[int, str]:
+    """Classify snack appeal for '⭐ Sana Özel' curation and Upcoming highlighting."""
+    if offer.extreme_only:
+        return 3, "⭐ Antep Fıstığı"
+
+    hay = _norm_interest_text(offer)
+    brand_folded = re.sub(r"[^a-z0-9]+", " ", ascii_fold(offer.brand)).strip()
+    name_folded = re.sub(r"[^a-z0-9]+", " ", ascii_fold(offer.product_name)).strip()
+
+    # Exclude supermarket store-own private labels (e.g. "Migros ...", "Tarım Kredi ...")
+    if brand_folded in STORE_OWN_BRANDS and (
+        name_folded.startswith(brand_folded) or name_folded.startswith("tarim kredi")
+    ):
+        return 0, ""
+
+    if any(p in hay for p in FEATURED_EXCLUDE_PHRASES):
+        return 0, ""
+
+    if any(p in hay for p in PREMIUM_SNACK_PHRASES):
+        return 3, "⭐ Özel Lezzet"
+
+    if any(p in hay for p in FAVORITE_SNACK_PHRASES):
+        return 2, "⭐ Sana Özel"
+
+    if any(p in hay for p in INTERESTING_SNACK_PHRASES):
+        return 1, "⭐ İlgi Çekici"
+
+    return 0, ""
+
+
+def _is_self_ecosystem_rival(offer: Offer, rival_market: Optional[str]) -> bool:
+    if not rival_market:
+        return False
+    return {offer.market, rival_market} == {"Getir", "GetirBüyük"}
+
+
+def _is_featured_candidate(ev: EvaluatedOffer, interest_score: int, extreme_pct: float) -> bool:
+    o = ev.offer
+    if o.status == OfferStatus.UPCOMING:
+        return False
+    if ev.tier != "EXTREME":
+        return False
+    if o.condition_type == ConditionType.POINTS_CASHBACK:
+        return False
+    if interest_score < 2:
+        return False
+    if _is_self_ecosystem_rival(o, ev.cheapest_rival_market) and (o.discount_pct_own or 0.0) < extreme_pct:
+        return False
+    if ev.diff_pct is not None:
+        return ev.diff_pct <= -extreme_pct
+    eff_disc = _effective_promo_discount_pct(o)
+    return eff_disc is not None and eff_disc >= extreme_pct
+
+
 def evaluate_offers(
     offers: list[Offer],
     cfg: dict[str, Any],
@@ -431,7 +603,8 @@ def evaluate_offers(
     active_pool = [o for o in offers if o.status != OfferStatus.UPCOMING]
 
     evaluated_active: list[EvaluatedOffer] = []
-    evaluated_upcoming: list[EvaluatedOffer] = []
+    featured_scored: list[tuple[int, EvaluatedOffer]] = []
+    upcoming_scored: list[tuple[int, EvaluatedOffer]] = []
 
     for o in offers:
         if o.market in AGGREGATOR_MARKETS:
@@ -449,7 +622,62 @@ def evaluate_offers(
         else:
             rival = rival_overall
 
-        hist_avg = db.get_history_avg(o.market, o.normalized_key, exclude_date=today) if db else None
+        hist_stats = (
+            db.get_history_stats(o.market, o.normalized_key, exclude_date=today, days=180)
+            if (db is not None and hasattr(db, "get_history_stats"))
+            else None
+        )
+        if (
+            db is not None
+            and hasattr(db, "get_history_stats")
+            and rival is not None
+            and rival.normalized_key
+            and rival.normalized_key != o.normalized_key
+            and (
+                hist_stats is None
+                or (
+                    int(hist_stats.get("days_count") or 0) < 5
+                    and "Akakçe" not in str(hist_stats.get("source_label") or "")
+                )
+            )
+        ):
+            weights_ok = (
+                (o.gram_or_ml is None and rival.gram_or_ml is None)
+                or (
+                    o.gram_or_ml is not None
+                    and rival.gram_or_ml is not None
+                    and min(o.gram_or_ml, rival.gram_or_ml) > 0
+                    and (max(o.gram_or_ml, rival.gram_or_ml) / min(o.gram_or_ml, rival.gram_or_ml)) <= 1.5
+                )
+            )
+            if weights_ok:
+                rival_stats = db.get_history_stats(o.market, rival.normalized_key, exclude_date=today, days=180)
+                if rival_stats is not None:
+                    if hist_stats is None or (
+                        "Akakçe" in str(rival_stats.get("source_label") or "")
+                        and int(rival_stats.get("days_count") or 0) > int(hist_stats.get("days_count") or 0)
+                    ):
+                        hist_stats = rival_stats
+
+        hist_avg: Optional[float] = None
+        hist_min: Optional[float] = None
+        hist_diff_pct: Optional[float] = None
+        is_historic_low = False
+        hist_source = ""
+        hist_days_count = 0
+        hist_span_days = 0
+
+        if hist_stats is not None:
+            hist_avg = hist_stats.get("avg_tl_per_kg")
+            hist_min = hist_stats.get("min_tl_per_kg")
+            hist_days_count = int(hist_stats.get("days_count") or 0)
+            hist_span_days = int(hist_stats.get("span_days") or 0)
+            hist_source = str(hist_stats.get("source_label") or "")
+        elif db is not None:
+            hist_avg = db.get_history_avg(o.market, o.normalized_key, exclude_date=today)
+            if hist_avg is not None:
+                hist_source = "DB Geçmişi"
+                hist_days_count = 1
 
         diff_pct: Optional[float] = None
         notes: list[str] = []
@@ -470,34 +698,64 @@ def evaluate_offers(
                 if diff_pct >= -5.0:
                     notes.append(f"Rakipte tekli peşin çoklu alım olmadan {rival.effective_unit_price:.2f} TL")
 
-        if hist_avg and o.tl_per_kg_or_l:
-            hist_diff = round((o.tl_per_kg_or_l - hist_avg) / hist_avg * 100.0, 1)
-            notes.append(f"Geçmiş ort. farkı: {hist_diff:+.1f}%")
+        if hist_avg and hist_avg > 0 and o.tl_per_kg_or_l:
+            hist_diff_pct = round((o.tl_per_kg_or_l - hist_avg) / hist_avg * 100.0, 1)
+            if hist_days_count >= 2:
+                if hist_diff_pct <= -25.0:
+                    is_historic_low = True
+                elif (
+                    hist_span_days >= 14
+                    and hist_min is not None
+                    and o.tl_per_kg_or_l <= hist_min * 1.02
+                    and hist_diff_pct <= -15.0
+                ):
+                    is_historic_low = True
+            if abs(hist_diff_pct) >= 1.0:
+                notes.append(f"Geçmiş ort. farkı: {hist_diff_pct:+.1f}%")
+        elif (
+            hist_stats is not None
+            and o.tl_per_kg_or_l is None
+            and hist_stats.get("avg_unit_price")
+            and float(hist_stats["avg_unit_price"]) > 0
+        ):
+            unit_avg = float(hist_stats["avg_unit_price"])
+            hist_diff_pct = round((o.effective_unit_price - unit_avg) / unit_avg * 100.0, 1)
+            if abs(hist_diff_pct) >= 1.0:
+                notes.append(f"Geçmiş ort. farkı: {hist_diff_pct:+.1f}%")
 
-        # Determine Tier
+        # Determine Tier (strict >= 30% rule for active EXTREME deals; 10-29.9% -> YETERSIZ)
         if o.is_snack_baseline and diff_pct is None:
             continue  # Pure regular-price baseline item with no rival data
 
+        eff_disc = _effective_promo_discount_pct(o)
         if diff_pct is not None:
-            if o.condition_type == ConditionType.POINTS_CASHBACK and rival and rival.condition_type == ConditionType.CASH_SINGLE and diff_pct >= -5.0:
+            if (
+                o.condition_type == ConditionType.POINTS_CASHBACK
+                and rival
+                and rival.condition_type == ConditionType.CASH_SINGLE
+                and diff_pct >= -5.0
+            ):
                 tier = "ZAYIF"
             elif diff_pct <= -extreme_pct:
                 tier = "EXTREME"
             elif diff_pct <= -normal_pct:
-                tier = "NORMAL"
+                tier = "YETERSIZ"
             else:
                 tier = "ZAYIF"
         else:
             # No rival found
-            if o.discount_pct_own is not None and o.discount_pct_own >= extreme_pct:
+            if eff_disc is not None and eff_disc >= extreme_pct:
                 tier = "EXTREME"
-                notes.append("Kendi İndirimi — Rakip Doğrulanamadı")
-            elif o.discount_pct_own is not None and o.discount_pct_own >= normal_pct:
-                tier = "NORMAL"
-                notes.append("Kendi İndirimi — Rakip Doğrulanamadı")
-            elif o.condition_type in (ConditionType.MULTI_BUY, ConditionType.POINTS_CASHBACK):
-                tier = "EXTREME"
-                notes.append("Çoklu/İade İndirimi — Rakip Doğrulanamadı")
+                if o.discount_pct_own is not None and o.discount_pct_own >= extreme_pct:
+                    notes.append("Kendi İndirimi — Rakip Doğrulanamadı")
+                else:
+                    notes.append(f"Çoklu/İade İndirimi (-%{eff_disc:.0f}) — Rakip Doğrulanamadı")
+            elif eff_disc is not None and eff_disc >= normal_pct:
+                tier = "YETERSIZ"
+                if o.discount_pct_own is not None and o.discount_pct_own >= normal_pct:
+                    notes.append("Kendi İndirimi (<%30) — Rakip Doğrulanamadı")
+                else:
+                    notes.append(f"Çoklu/İade İndirimi (-%{eff_disc:.0f}, <%30) — Rakip Doğrulanamadı")
             else:
                 tier = "KARSILASTIRILAMADI"
 
@@ -505,6 +763,8 @@ def evaluate_offers(
             continue
         if o.extreme_only and tier == "EXTREME":
             notes.append("Antep Fıstığı (Yalnızca Extreme+ kuralı)")
+
+        interest_score, interest_tag = _classify_snack_interest(o)
 
         ev = EvaluatedOffer(
             offer=o,
@@ -516,29 +776,89 @@ def evaluate_offers(
             cheapest_rival_condition=rival.condition_type if rival else None,
             diff_pct=diff_pct,
             history_avg_tl_per_kg=hist_avg,
+            history_min_tl_per_kg=hist_min,
+            history_diff_pct=hist_diff_pct,
+            is_historic_low=is_historic_low,
+            history_source=hist_source,
             note=" · ".join(notes),
         )
 
         if o.status == OfferStatus.UPCOMING:
-            if tier in ("EXTREME", "NORMAL"):
-                ev.upcoming_verdict = f"BEKLE ({tier})"
-            elif tier == "ZAYIF":
-                ev.upcoming_verdict = "BEKLEME (Bugün Daha Ucuz/Aynı)"
+            if diff_pct is not None:
+                if (
+                    o.condition_type == ConditionType.POINTS_CASHBACK
+                    and rival
+                    and rival.condition_type == ConditionType.CASH_SINGLE
+                    and diff_pct >= -5.0
+                ):
+                    ev.upcoming_verdict = "FAHİŞ / BEKLEME"
+                elif diff_pct <= -extreme_pct:
+                    ev.upcoming_verdict = "BEKLE (EXTREME)"
+                elif diff_pct <= -normal_pct:
+                    ev.upcoming_verdict = "BEKLE (İNDİRİMLİ)"
+                elif diff_pct <= UPCOMING_REASONABLE_MAX_DIFF_PCT:
+                    ev.upcoming_verdict = "MAKUL · TAKİP ET"
+                else:
+                    ev.upcoming_verdict = "FAHİŞ / BEKLEME"
             else:
-                ev.upcoming_verdict = "TAKİP ET"
-            evaluated_upcoming.append(ev)
+                if tier == "EXTREME":
+                    ev.upcoming_verdict = "BEKLE (EXTREME)"
+                elif tier == "YETERSIZ":
+                    ev.upcoming_verdict = "BEKLE (İNDİRİMLİ)"
+                elif interest_score >= 1:
+                    ev.upcoming_verdict = "İLGİ ÇEKİCİ · TAKİP ET"
+                else:
+                    ev.upcoming_verdict = "TAKİP ET"
+
+            if interest_score >= 1 and ev.upcoming_verdict != "FAHİŞ / BEKLEME":
+                ev.interest_tag = interest_tag
+            upcoming_scored.append((interest_score, ev))
         else:
             # Skip non-discounted baselines from deal report unless they are genuinely cheaper than a rival
-            if o.is_snack_baseline and tier not in ("EXTREME", "NORMAL"):
+            if o.is_snack_baseline and tier not in ("EXTREME", "YETERSIZ"):
                 continue
+            if _is_featured_candidate(ev, interest_score, extreme_pct):
+                ev.is_featured = True
+                ev.interest_tag = interest_tag
+                featured_scored.append((interest_score, ev))
             evaluated_active.append(ev)
 
-    sort_key = lambda x: (x.diff_pct if x.diff_pct is not None else -(x.offer.discount_pct_own or 0.0))
+    def sort_key(ev: EvaluatedOffer) -> float:
+        if ev.diff_pct is not None:
+            return ev.diff_pct
+        return -(_effective_promo_discount_pct(ev.offer) or 0.0)
+
+    def featured_sort_key(item: tuple[int, EvaluatedOffer]) -> tuple[float, float]:
+        score, ev = item
+        eff_mag = abs(ev.diff_pct) if ev.diff_pct is not None else (_effective_promo_discount_pct(ev.offer) or 0.0)
+        verified_bonus = 5.0 if ev.diff_pct is not None else 0.0
+        return (-(eff_mag + verified_bonus + score * 2.0), ev.offer.effective_unit_price)
+
+    verdict_rank = {
+        "BEKLE (EXTREME)": 0,
+        "BEKLE (İNDİRİMLİ)": 1,
+        "İLGİ ÇEKİCİ · TAKİP ET": 2,
+        "MAKUL · TAKİP ET": 3,
+        "TAKİP ET": 4,
+        "FAHİŞ / BEKLEME": 5,
+    }
+
+    def upcoming_sort_key(item: tuple[int, EvaluatedOffer]) -> tuple[int, float, int]:
+        score, ev = item
+        rank = verdict_rank.get(ev.upcoming_verdict, 4)
+        metric = ev.diff_pct if ev.diff_pct is not None else -(_effective_promo_discount_pct(ev.offer) or 0.0)
+        return (rank, metric, -score)
+
     return {
-        "ending_today": sorted([e for e in evaluated_active if e.offer.status == OfferStatus.ENDING_TODAY and e.tier in ("EXTREME", "NORMAL")], key=sort_key),
+        "featured": [ev for _, ev in sorted(featured_scored, key=featured_sort_key)],
+        "ending_today": sorted(
+            [e for e in evaluated_active if e.offer.status == OfferStatus.ENDING_TODAY and e.tier == "EXTREME"],
+            key=sort_key,
+        ),
         "extreme": sorted([e for e in evaluated_active if e.tier == "EXTREME"], key=sort_key),
-        "normal": sorted([e for e in evaluated_active if e.tier == "NORMAL"], key=sort_key),
+        "yetersiz": sorted([e for e in evaluated_active if e.tier == "YETERSIZ"], key=sort_key),
+        "normal": [],
         "zayif": sorted([e for e in evaluated_active if e.tier == "ZAYIF"], key=lambda x: -(x.diff_pct or 0.0)),
         "karsilastirilamadi": [e for e in evaluated_active if e.tier == "KARSILASTIRILAMADI"],
-        "upcoming": sorted(evaluated_upcoming, key=sort_key),
+        "upcoming": [ev for _, ev in sorted(upcoming_scored, key=upcoming_sort_key)],
     }

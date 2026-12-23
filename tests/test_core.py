@@ -13,7 +13,12 @@ from unittest.mock import patch
 import httpx
 
 from market_takip.config import _parse_simple_yaml, load_config
-from market_takip.connectors.akakce import _is_wholesale_box, search_akakce_for_queries
+from market_takip.connectors.akakce import (
+    _extract_akakce_history_table,
+    _is_wholesale_box,
+    search_akakce_for_queries,
+)
+from market_takip.connectors.base import BlockedError
 from market_takip.connectors.indirimcipanda import PANDA_BRANDS, _brochure_priority, _date_text_from_slug, _extract_brochure_posters
 from market_takip.connectors.marketfiyati import _canon_market
 from market_takip.connectors.yunus import (
@@ -25,7 +30,7 @@ from market_takip.connectors.yunus import (
     search_yunus_for_queries,
 )
 from market_takip.db import MarketDB
-from market_takip.filters import SnackFilter
+from market_takip.filters import SnackFilter, load_user_blocklist
 from market_takip.matcher import evaluate_offers
 from market_takip.models import ConditionType, GetirCampaign, MarketRunResult, OfferStatus
 from market_takip.normalizer import (
@@ -135,9 +140,8 @@ class TestFilters(unittest.TestCase):
             ("Eti Paykek Meyveli 200 g", "Eti", "ok"),
             ("Eti Fıstık İşi Antep Fıstıklı Bar Çikolata 50 g", "Eti", "ok"),
             ("Haribo Altın Ayıcık Yumuşak Şeker 130 g", "Haribo", "ok"),
-            ("Milka Çilekli Çikolata 300 g", "Milka", "ok"),
-            ("Milka Bonbon Oreo 86 g", "Milka", "ok"),
-            ("Milka Lu Bisküvili Çikolata 87 g", "Milka", "ok"),
+            ("Milka Çikolata Rüyası 100 g", "Milka", "ok"),
+            ("Milka Rüyası Çikolata 100 Gr", "Milka", "ok"),
             ("Şölen Nutymax Antep Fıstıklı 44 g", "Şölen", "ok"),
             ("Kahve Dünyası Tambol Bol Sütlü Çikolata 100 g", "Kahve Dünyası", "ok"),
             ("Kahve Dünyası Bonte Bisküvili Draje 160 g", "Kahve Dünyası", "ok"),
@@ -147,11 +151,90 @@ class TestFilters(unittest.TestCase):
             ("Master Nut Kabuklu Antep Fıstığı 70 G", "Master Nut", "ok_extreme_only"),
             ("Osmanoğlu Damak Tadı Fıstıklı Soğuk Baklava 400 g", "Osmanoğlu", "ok"),
             ("Lay's Yoğurt ve Mevsim Yeşillikli Patates Cipsi 125 g", "Lay's", "ok"),
+            # Stick / cone / mini-pack ice creams MUST be kept
+            ("Magnum Classic Dondurma 100 ml", "Magnum", "ok"),
+            ("Magnum Mini 6'lı 337.5 ml", "Magnum", "ok"),
+            ("Algida Cornetto Classico 2 Kaymak 2 Çilek 490 Ml", "Algida", "ok"),
+            ("Eti Alaska Frigo 60 ml", "Eti", "ok"),
+            ("Algida Nogger Sandwich 145 ml", "Algida", "ok"),
+            ("Algida Max Buz Parmak 10 x 50 ml", "Algida", "ok"),
+            ("Artmac Mini Kornet 150 g", "Artmac", "ok"),
+            ("Algida Viennetta Stick 100 ml", "Algida", "ok"),
+            # Word-boundary & non-ice-cream safety checks
+            ("Kent Tofita Çilek 47 g", "Kent", "ok"),
+            ("Haribo Chamallows Kutu 450 G", "Haribo", "ok"),
+            ("Bebeto Dondurma Yumuşak Şeker 1 Kg", "Bebeto", "ok"),
         ]
         for name, brand, exp_reason in kept:
             keep, reason = self.f.evaluate(name, brand, require_snack_keyword=True)
             self.assertTrue(keep, f"Should keep {name} (got reason={reason})")
             self.assertEqual(reason, exp_reason)
+
+    def test_new_strict_filter_rules(self) -> None:
+        cases = [
+            # Cereals, meyveli gevrek, Nesfit, granola, müsli, fit/diet/protein
+            ("Nesfit Kırmızı Meyveli Gevrek 200 G", "Nesfit", "excluded_category"),
+            ("Kellogg's Special K Sade 400 g", "Kellogg's", "excluded_category"),
+            ("Kellogg's Coco Pops Çikolatalı Mısır Gevreği 700 Gr", "Kellogg's", "excluded_category"),
+            ("Meyveli Müsli 350 g", "", "excluded_category"),
+            ("Çikolatalı Granola 300 g", "", "excluded_category"),
+            ("Kahvaltılık Meyveli Gevrek 400 g", "", "excluded_category"),
+            ("Eti Lifalif Yulaf Ezmesi 500 g", "Eti", "excluded_category"),
+            ("Eti Form Kepekli Bisküvi 45 g", "Eti", "excluded_category"),
+            ("Diyet Çikolata 80 g", "", "excluded_category"),
+            ("Şekersiz Sütlü Çikolata 80 g", "", "excluded_category"),
+            ("Şeker İlavesiz Gofret 40 g", "", "excluded_category"),
+            ("Light Çikolata 60 g", "", "excluded_category"),
+            ("Yüksek Proteinli Çikolatalı Pankek 200 g", "", "excluded_category"),
+            ("Aly Nachos Cips Glutensiz 425 G", "Aly", "excluded_category"),
+            ("Migros Ekstra Kinoa Patlaklı Bitter Çikolata 40 Gr", "Migros", "excluded_category"),
+            ("Chia Tohumlu Çikolata 60 g", "", "excluded_category"),
+            ("Karabuğday Cipsi 50 g", "", "excluded_category"),
+            ("Fit Kakaolu Gofret 40 g", "", "excluded_category"),
+            # Dr. Oetker
+            ("Dr. Oetker Creme Ole Muzlu 99 Gr", "Dr. Oetker", "excluded_brand"),
+            ("Dr Oetker Sade Kek Karışımı 450 g", "Dr Oetker", "excluded_brand"),
+            ("Oetker Pancake 134 g", "", "excluded_brand"),
+            # Milka: ONLY Çikolata Rüyası allowed
+            ("Milka Çilekli Çikolata 300 g", "Milka", "excluded_milka_variant"),
+            ("Milka Bonbon Oreo 86 g", "Milka", "excluded_milka_variant"),
+            ("Milka Lu Bisküvili Çikolata 87 g", "Milka", "excluded_milka_variant"),
+            ("Milka Milkinis Sütlü Krema Dolgulu Çikolata 87.5 Gr", "Milka", "excluded_milka_variant"),
+            ("Milka Lotus Biscoff Tablet Çikolata 90 g", "Milka", "excluded_milka_variant"),
+            ("Milka Beyaz Çikolata 80 Gr", "Milka", "excluded_milka_variant"),
+            ("Milka Snowballs 112 g", "Milka", "excluded_milka_variant"),
+            ("Milka Kakaolu Fındık Kreması 350 g", "Milka", "excluded_milka_variant"),
+            ("Algida Milka Stick Dondurma 82 Ml", "Algida", "excluded_milka_variant"),
+            ("Milka Çikolata Rüyası Dondurma 100 ml", "Milka", "excluded_milka_variant"),
+            # Large tub / container / family ice creams
+            ("Carte d'Or Classic 850 ml", "Carte d'Or", "excluded_tub_ice_cream"),
+            ("Carte d'Or Selection 750 ml", "Algida", "excluded_tub_ice_cream"),
+            ("Algida Maraş Usulü Sade 500 ml", "Algida", "excluded_tub_ice_cream"),
+            ("Algida Maraş Usulü 2 x 500 ml", "Algida", "excluded_tub_ice_cream"),
+            ("Algida Keyif Kakao Vanilya Çilek 1400 ml", "Algida", "excluded_tub_ice_cream"),
+            ("Golf Maraşım Sade 500 ml", "Golf", "excluded_tub_ice_cream"),
+            ("Golf Royal Gurme 850 ml", "Golf", "excluded_tub_ice_cream"),
+            ("Algida Viennetta Çikolata Vanilya 800 ml", "Algida", "excluded_tub_ice_cream"),
+            ("Migros Vanilyalı Dondurma 500 ml", "Migros", "excluded_tub_ice_cream"),
+            ("Dost Dondurma Aile Boyu 1 L", "Dost", "excluded_tub_ice_cream"),
+            ("Magnum Pint Classic 440 ml", "Magnum", "excluded_tub_ice_cream"),
+            ("Kutu Dondurma Çikolatalı 450 g", "", "excluded_tub_ice_cream"),
+            # Marmarabirlik & breakfast / pantry leaks
+            ("Marmarabirlik Gold Mega 1260 g", "Marmarabirlik", "not_snack"),
+            ("Marmara Birlik Kuru Sele Siyah Zeytin 400 g", "Marmara Birlik", "not_snack"),
+            ("Üstad Fındık Parçacıklı Süt Reçeli 270 g", "Üstad", "not_snack"),
+            ("Koska Tahin Helvası 500 g", "Koska", "not_snack"),
+            ("Tamek Çilek Reçeli 380 g", "Tamek", "not_snack"),
+            ("Penguen Vişne Reçeli 380 g", "Penguen", "not_snack"),
+            ("Serel Fıstıklı Helva 500 g", "Serel", "not_snack"),
+            ("Uzungil Fıstıklı Lokum 750 g", "Uzungil", "not_snack"),
+            ("İzmit Pişmaniye 250 g", "", "not_snack"),
+            ("Taşkale Dondurma Külahı 10'lu 36 g", "Taşkale", "not_snack"),
+        ]
+        for name, brand, exp_reason in cases:
+            keep, reason = self.f.evaluate(name, brand)
+            self.assertFalse(keep, f"Should reject {name} (got keep={keep}, reason={reason})")
+            self.assertEqual(reason, exp_reason, f"Wrong reason for {name}")
 
 
 class TestNormalizer(unittest.TestCase):
@@ -319,7 +402,267 @@ class TestMatcherAndVision(unittest.TestCase):
         self.assertEqual(len(res["extreme"]), 1)
         self.assertEqual(res["extreme"][0].offer.product_name, "By İzzet Antep Fıstığı 200 G")
         self.assertEqual(len(res["normal"]), 0)
+        self.assertEqual(len(res["yetersiz"]), 0)
         self.assertEqual(len(res["zayif"]), 0)
+        self.assertEqual(len(res["featured"]), 1)
+        self.assertTrue(res["featured"][0].is_featured)
+
+    def test_thirty_percent_cutoff_featured_yetersiz_and_exporter(self) -> None:
+        today = date(2026, 12, 23)
+        offers = [
+            # 1. Favorite snack >=30% cheaper than rival -> EXTREME + featured
+            finalize_offer(
+                market="BİM",
+                source="bim.com.tr",
+                product_name="Milka Çikolata Rüyası 100 g",
+                brand="Milka",
+                checkout_price=35.0,
+                regular_price=60.0,
+                today=today,
+            ),
+            finalize_offer(
+                market="Migros",
+                source="migros.com.tr",
+                product_name="Milka Çikolata Rüyası 100 g",
+                brand="Milka",
+                checkout_price=60.0,
+                today=today,
+                is_snack_baseline=True,
+            ),
+            # 2. Generic/weak brand >=30% cheaper than rival -> EXTREME, NOT featured
+            finalize_offer(
+                market="A101",
+                source="a101.com.tr",
+                product_name="Cipso Patates Cipsi 125 g",
+                brand="Cipso",
+                checkout_price=28.0,
+                today=today,
+            ),
+            finalize_offer(
+                market="Migros",
+                source="migros.com.tr",
+                product_name="Cipso Patates Cipsi 125 g",
+                brand="Cipso",
+                checkout_price=50.0,
+                today=today,
+                is_snack_baseline=True,
+            ),
+            # 3. 20% discount vs rival (<30%) -> YETERSIZ, NOT EXTREME, normal=[]
+            finalize_offer(
+                market="ŞOK",
+                source="sokmarket.com.tr",
+                product_name="Tadelle Sütlü Çikolata 30 g",
+                brand="Tadelle",
+                checkout_price=24.0,
+                today=today,
+            ),
+            finalize_offer(
+                market="Migros",
+                source="migros.com.tr",
+                product_name="Tadelle Sütlü Çikolata 30 g",
+                brand="Tadelle",
+                checkout_price=30.0,
+                today=today,
+                is_snack_baseline=True,
+            ),
+            # 4. 2.si %50 (25% effective, no rival) -> YETERSIZ
+            finalize_offer(
+                market="Migros",
+                source="migros.com.tr",
+                product_name="Şölen Nutymax Antep Fıstıklı 44 g",
+                brand="Şölen",
+                checkout_price=40.0,
+                condition_text="2.si %50",
+                today=today,
+            ),
+            # 5. 3 Al 2 Öde (33.3% effective, no rival) on Magnum Mini -> EXTREME + featured
+            finalize_offer(
+                market="Yunus Online",
+                source="yunusonline.com",
+                product_name="Magnum Mini Classic 345 ml",
+                brand="Magnum",
+                checkout_price=269.0,
+                condition_text="3 Al 2 Öde",
+                today=today,
+            ),
+            # 6. POINTS_CASHBACK >=30% without rival -> EXTREME, NOT featured
+            finalize_offer(
+                market="Migros",
+                source="migros.com.tr",
+                product_name="Snickers Bar Çikolata 50 g",
+                brand="Snickers",
+                checkout_price=40.0,
+                condition_text="2 Öde 1'i Money İade",
+                today=today,
+            ),
+            # 7. <10% discount vs rival -> ZAYIF
+            finalize_offer(
+                market="BİM",
+                source="bim.com.tr",
+                product_name="Eti Canga 45 g",
+                brand="Eti",
+                checkout_price=19.0,
+                today=today,
+            ),
+            finalize_offer(
+                market="A101",
+                source="a101.com.tr",
+                product_name="Eti Canga 45 g",
+                brand="Eti",
+                checkout_price=20.0,
+                today=today,
+                is_snack_baseline=True,
+            ),
+        ]
+        res = evaluate_offers(offers, self.cfg, db=self.db, today=today)
+        self.assertEqual(res["normal"], [])
+        extreme_names = {e.offer.product_name for e in res["extreme"]}
+        featured_names = {e.offer.product_name for e in res["featured"]}
+        yetersiz_names = {e.offer.product_name for e in res["yetersiz"]}
+        zayif_names = {e.offer.product_name for e in res["zayif"]}
+
+        self.assertEqual(
+            extreme_names,
+            {
+                "Milka Çikolata Rüyası 100 g",
+                "Cipso Patates Cipsi 125 g",
+                "Magnum Mini Classic 345 ml",
+                "Snickers Bar Çikolata 50 g",
+            },
+        )
+        self.assertEqual(featured_names, {"Milka Çikolata Rüyası 100 g", "Magnum Mini Classic 345 ml"})
+        self.assertTrue(all(e.is_featured and e.interest_tag for e in res["featured"]))
+        self.assertEqual(yetersiz_names, {"Tadelle Sütlü Çikolata 30 g", "Şölen Nutymax Antep Fıstıklı 44 g"})
+        self.assertTrue(all(e.tier == "YETERSIZ" for e in res["yetersiz"]))
+        self.assertIn("Eti Canga 45 g", zayif_names)
+
+        # Verify web_exporter schema & markdown reporter sections
+        out_json = Path(self.tmp.name) / "docs" / "data.json"
+        payload = export_web_data([], res, {"cache_hits": 0, "api_calls": 0, "errors": 0}, self.cfg, out_json)
+        self.assertEqual(payload["counts"]["featured"], 2)
+        self.assertEqual(payload["counts"]["extreme"], 4)
+        self.assertEqual(payload["counts"]["yetersiz"], 2)
+        self.assertEqual(payload["counts"]["normal"], 0)
+        self.assertEqual(len(payload["deals"]["featured"]), 2)
+        self.assertEqual(len(payload["deals"]["yetersiz"]), 2)
+        self.assertTrue(payload["deals"]["featured"][0]["is_featured"])
+        self.assertTrue(bool(payload["deals"]["featured"][0]["interest_tag"]))
+
+        md_path = Path(self.tmp.name) / "reports" / "r.md"
+        md = generate_markdown_report([], res, {}, self.cfg, md_path)
+        self.assertIn("## 1. ⭐ Sana Özel", md)
+        self.assertIn("## 5. Yetersiz İndirimler — <%30", md)
+        self.assertIn("## 7. Tuzak / Zayıf Fırsatlar", md)
+        self.assertLess(md.index("## 1. ⭐ Sana Özel"), md.index("## 5. Yetersiz İndirimler"))
+        self.assertLess(md.index("## 5. Yetersiz İndirimler"), md.index("## 7. Tuzak / Zayıf"))
+
+    def test_upcoming_non_overpriced_verdicts_and_ordering(self) -> None:
+        today = date(2026, 12, 23)
+        offers = [
+            # Upcoming EXTREME (-40% vs rival)
+            finalize_offer(
+                market="A101",
+                source="a101",
+                product_name="Schogetten Marshmallowlu Sütlü Çikolata 100 g",
+                brand="Schogetten",
+                checkout_price=60.0,
+                date_text="25-31 Aralık 2026",
+                today=today,
+            ),
+            finalize_offer(
+                market="Migros",
+                source="migros",
+                product_name="Schogetten Marshmallowlu Sütlü Çikolata 100 g",
+                brand="Schogetten",
+                checkout_price=100.0,
+                today=today,
+                is_snack_baseline=True,
+            ),
+            # Upcoming interesting snack with NO rival -> İLGİ ÇEKİCİ · TAKİP ET (must NOT be dropped!)
+            finalize_offer(
+                market="BİM",
+                source="bim",
+                product_name="Witor's Harry Potter Trüf Çikolata 150 g",
+                brand="Witor's",
+                checkout_price=169.0,
+                date_text="25 Aralık Cuma",
+                today=today,
+            ),
+            # Upcoming reasonable price (+5% vs rival, <= +15%) -> MAKUL · TAKİP ET (must NOT be dropped!)
+            finalize_offer(
+                market="A101",
+                source="a101",
+                product_name="Lay's Klasik Patates Cipsi 125 g",
+                brand="Lay's",
+                checkout_price=52.5,
+                date_text="25-31 Aralık 2026",
+                today=today,
+            ),
+            finalize_offer(
+                market="Migros",
+                source="migros",
+                product_name="Lay's Klasik Patates Cipsi 125 g",
+                brand="Lay's",
+                checkout_price=50.0,
+                today=today,
+                is_snack_baseline=True,
+            ),
+            # Upcoming grossly overpriced (+35% vs rival) -> FAHİŞ / BEKLEME sorted LAST
+            finalize_offer(
+                market="A101",
+                source="a101",
+                product_name="Ferrero Rocher Fındıklı Çikolata 200 g",
+                brand="Ferrero",
+                checkout_price=270.0,
+                date_text="25-31 Aralık 2026",
+                today=today,
+            ),
+            finalize_offer(
+                market="Migros",
+                source="migros",
+                product_name="Ferrero Rocher Fındıklı Çikolata 200 g",
+                brand="Ferrero",
+                checkout_price=200.0,
+                today=today,
+                is_snack_baseline=True,
+            ),
+        ]
+        res = evaluate_offers(offers, self.cfg, db=self.db, today=today)
+        verdicts = [(e.offer.product_name, e.upcoming_verdict) for e in res["upcoming"]]
+        self.assertEqual(
+            verdicts,
+            [
+                ("Schogetten Marshmallowlu Sütlü Çikolata 100 g", "BEKLE (EXTREME)"),
+                ("Witor's Harry Potter Trüf Çikolata 150 g", "İLGİ ÇEKİCİ · TAKİP ET"),
+                ("Lay's Klasik Patates Cipsi 125 g", "MAKUL · TAKİP ET"),
+                ("Ferrero Rocher Fındıklı Çikolata 200 g", "FAHİŞ / BEKLEME"),
+            ],
+        )
+
+    def test_scan_workflow_push_trigger_and_no_schedule(self) -> None:
+        import yaml
+
+        wf_path = Path(self.cfg["_project_root"]) / ".github" / "workflows" / "scan.yml"
+        wf = yaml.safe_load(wf_path.read_text(encoding="utf-8"))
+        self.assertIsInstance(wf, dict)
+        # YAML 1.1 parses unquoted 'on' as boolean True
+        on_cfg = wf.get("on") if "on" in wf else wf.get(True)
+        self.assertIsInstance(on_cfg, dict)
+        self.assertNotIn("schedule", on_cfg)
+        self.assertIn("push", on_cfg)
+        self.assertEqual(on_cfg["push"].get("branches"), ["main"])
+        self.assertEqual(on_cfg["push"].get("paths"), ["data/yunus_snapshot.json"])
+        self.assertIn("workflow_dispatch", on_cfg)
+        inputs = on_cfg["workflow_dispatch"].get("inputs", {})
+        for inp in ("force_brochures", "a101_only", "getir_only"):
+            self.assertIn(inp, inputs)
+        steps = wf["jobs"]["scan"]["steps"]
+        step_text = json.dumps(steps, ensure_ascii=False)
+        self.assertIn("tailscale/github-action", step_text)
+        self.assertIn("A101_REMOTE_URL", step_text)
+        self.assertIn("GETIR_REMOTE_URL", step_text)
+        self.assertIn("python -m market_takip.run", step_text)
+        self.assertIn("docs/data.json", step_text)
 
     def test_vision_no_key_and_cache_dedup(self) -> None:
         class DummyHttp:
@@ -1879,6 +2222,418 @@ class TestSanitizationAndPipeline(unittest.TestCase):
         self.assertTrue(captured_include["getir"])
         self.assertTrue(captured_include["getirbuyuk"])
         self.db = MarketDB(self.proj_dir / "data" / "market_takip.db")
+
+    def test_hybrid_price_history_and_historic_low_detection(self) -> None:
+        today = date(2026, 12, 23)
+        detail_html = """
+        <html><body>
+            <table class="graph_table">
+                <tbody>
+                    <tr><td>01.07.2026</td><td><span class="pt_v8">49<i>,95 TL</i></span></td></tr>
+                    <tr><td>01.08.2026</td><td><span class="pt_v8">52<i>,00 TL</i></span></td></tr>
+                    <tr><td>01.09.2026</td><td><span class="pt_v8">50<i>,00 TL</i></span></td></tr>
+                    <tr><td>01.10.2026</td><td><span class="pt_v8">48<i>,05 TL</i></span></td></tr>
+                    <tr><td>01.11.2026</td><td><span class="pt_v8">50<i>,00 TL</i></span></td></tr>
+                    <tr><td>01.11.2026</td><td><span class="pt_v8">55<i>,00 TL</i></span></td></tr>
+                    <tr><td>bad-date</td><td><span class="pt_v8">10<i>,00 TL</i></span></td></tr>
+                </tbody>
+            </table>
+        </body></html>
+        """
+        rows = _extract_akakce_history_table(
+            detail_html,
+            normalized_key="snickers_50g",
+            product_name="Snickers Sütlü Çikolata 50 gr",
+            gram_or_ml=50.0,
+            unit_kind="g",
+        )
+        # 5 valid unique dates (duplicate 01.11.2026 keeps lower 50.00 TL)
+        self.assertEqual(len(rows), 5)
+        by_d = {r["obs_date"]: r for r in rows}
+        self.assertEqual(by_d["2026-07-01"]["market"], "Akakçe (Geçmiş)")
+        self.assertEqual(by_d["2026-07-01"]["condition_type"], "CASH_SINGLE")
+        self.assertAlmostEqual(by_d["2026-07-01"]["effective_unit_price"], 49.95, places=2)
+        self.assertAlmostEqual(by_d["2026-07-01"]["tl_per_kg_or_l"], 999.0, places=2)
+        self.assertAlmostEqual(by_d["2026-11-01"]["effective_unit_price"], 50.0, places=2)
+
+        # Save to DB and verify get_history_stats ("6 Aylık Akakçe" -> "6 Aylık Akakçe + DB" -> "DB Geçmişi")
+        saved = self.db.save_external_price_history(rows)
+        self.assertEqual(saved, 5)
+        stats_ak = self.db.get_history_stats("BİM", "snickers_50g", exclude_date=today, days=180)
+        self.assertIsNotNone(stats_ak)
+        assert stats_ak is not None
+        self.assertEqual(stats_ak["source_label"], "6 Aylık Akakçe")
+        self.assertEqual(stats_ak["days_count"], 5)
+        self.assertGreaterEqual(stats_ak["span_days"], 120)
+        self.assertAlmostEqual(stats_ak["avg_tl_per_kg"], 1000.0, places=1)
+        self.assertAlmostEqual(stats_ak["min_tl_per_kg"], 961.0, places=1)
+
+        # Add 1 own-market observation -> blends to "6 Aylık Akakçe + DB"
+        self.db.save_external_price_history(
+            [
+                {
+                    "obs_date": "2026-12-10",
+                    "market": "BİM",
+                    "normalized_key": "snickers_50g",
+                    "product_name": "Snickers 50 g",
+                    "effective_unit_price": 50.0,
+                    "tl_per_kg_or_l": 1000.0,
+                    "condition_type": "CASH_SINGLE",
+                }
+            ]
+        )
+        stats_blend = self.db.get_history_stats("BİM", "snickers_50g", exclude_date=today, days=180)
+        assert stats_blend is not None
+        self.assertEqual(stats_blend["source_label"], "6 Aylık Akakçe + DB")
+        self.assertEqual(stats_blend["days_count"], 6)
+
+        # Add 4 more own-market days (total 5) -> switches to own-market "DB Geçmişi"
+        self.db.save_external_price_history(
+            [
+                {
+                    "obs_date": f"2026-12-1{i}",
+                    "market": "BİM",
+                    "normalized_key": "snickers_50g",
+                    "product_name": "Snickers 50 g",
+                    "effective_unit_price": 45.0,
+                    "tl_per_kg_or_l": 900.0,
+                    "condition_type": "CASH_SINGLE",
+                }
+                for i in range(1, 5)
+            ]
+        )
+        stats_own = self.db.get_history_stats("BİM", "snickers_50g", exclude_date=today, days=180)
+        assert stats_own is not None
+        self.assertEqual(stats_own["source_label"], "DB Geçmişi")
+        self.assertEqual(stats_own["days_count"], 5)
+
+        # Matcher is_historic_low checks on a fresh SKU with 6-month Akakçe history (avg=1000 TL/kg, min=900 TL/kg)
+        o_dip = finalize_offer(
+            market="BİM",
+            source="bim.com.tr",
+            product_name="Haribo Altın Ayıcık Yumuşak Şeker 100 g",
+            brand="Haribo",
+            checkout_price=70.0,  # 700 TL/kg (-30% vs 1000 avg -> historic low True)
+            regular_price=105.0,
+            today=today,
+        )
+        o_not_dip = finalize_offer(
+            market="Migros",
+            source="migros.com.tr",
+            product_name="Haribo Altın Ayıcık Yumuşak Şeker 100 g",
+            brand="Haribo",
+            checkout_price=90.0,  # 900 TL/kg (-10% vs 1000 avg -> historic low False)
+            today=today,
+        )
+        o_near_zero_diff = finalize_offer(
+            market="ŞOK",
+            source="sokmarket.com.tr",
+            product_name="Haribo Altın Ayıcık Yumuşak Şeker 100 g",
+            brand="Haribo",
+            checkout_price=100.0,  # 1000 TL/kg (+0.0% -> note must NOT contain noise)
+            today=today,
+        )
+        self.db.save_external_price_history(
+            [
+                {
+                    "obs_date": "2026-08-01",
+                    "market": "Akakçe (Geçmiş)",
+                    "normalized_key": o_dip.normalized_key,
+                    "product_name": o_dip.product_name,
+                    "effective_unit_price": 110.0,
+                    "tl_per_kg_or_l": 1100.0,
+                    "condition_type": "CASH_SINGLE",
+                },
+                {
+                    "obs_date": "2026-10-01",
+                    "market": "Akakçe (Geçmiş)",
+                    "normalized_key": o_dip.normalized_key,
+                    "product_name": o_dip.product_name,
+                    "effective_unit_price": 100.0,
+                    "tl_per_kg_or_l": 1000.0,
+                    "condition_type": "CASH_SINGLE",
+                },
+                {
+                    "obs_date": "2026-11-15",
+                    "market": "Akakçe (Geçmiş)",
+                    "normalized_key": o_dip.normalized_key,
+                    "product_name": o_dip.product_name,
+                    "effective_unit_price": 90.0,
+                    "tl_per_kg_or_l": 900.0,
+                    "condition_type": "CASH_SINGLE",
+                },
+            ]
+        )
+        res = evaluate_offers([o_dip, o_not_dip, o_near_zero_diff], self.cfg, db=self.db, today=today)
+        all_evs = res["extreme"] + res["yetersiz"] + res["zayif"] + res["karsilastirilamadi"]
+        ev_bim = next(e for e in all_evs if e.offer.market == "BİM")
+        ev_mig = next(e for e in all_evs if e.offer.market == "Migros")
+        ev_sok = next(e for e in all_evs if e.offer.market == "ŞOK")
+
+        self.assertTrue(ev_bim.is_historic_low)
+        self.assertAlmostEqual(ev_bim.history_avg_tl_per_kg, 1000.0, places=1)
+        self.assertAlmostEqual(ev_bim.history_min_tl_per_kg, 900.0, places=1)
+        self.assertAlmostEqual(ev_bim.history_diff_pct, -30.0, places=1)
+        self.assertEqual(ev_bim.history_source, "6 Aylık Akakçe")
+
+        self.assertFalse(ev_mig.is_historic_low)
+        self.assertAlmostEqual(ev_mig.history_diff_pct, -10.0, places=1)
+
+        self.assertFalse(ev_sok.is_historic_low)
+        self.assertNotIn("Geçmiş ort. farkı", ev_sok.note)
+
+        # Also verify search_akakce_for_queries(..., history_out=..., max_history_pages=1)
+        search_html = """
+        <html><body><ul class="pl_v9">
+            <li>
+                <a href="/cikolata/en-ucuz-snickers-50-gr-fiyati,5103996.html"><h3>Snickers Sütlü Çikolata 50 gr</h3></a>
+                <span class="pt_v9">44 , 50 TL</span>
+            </li>
+            <li>
+                <a href="/cikolata/en-ucuz-snickers-other-50-gr-fiyati,5103997.html"><h3>Snickers Beyaz Çikolata 50 gr</h3></a>
+                <span class="pt_v9">49 , 50 TL</span>
+            </li>
+        </ul></body></html>
+        """
+
+        class DummyAkakceHistHttp:
+            def __init__(self) -> None:
+                self.urls: list[str] = []
+
+            def get_text(self, url: str) -> str:
+                self.urls.append(url)
+                if "/arama/" in url:
+                    return search_html
+                if "fiyati,5103996" in url:
+                    return detail_html
+                raise BlockedError("should not exceed max_history_pages")
+
+        ak_http = DummyAkakceHistHttp()
+        hist_out: list[dict] = []
+        ak_offers, _ = search_akakce_for_queries(
+            ["snickers 50 gr", "snickers beyaz 50 gr"],
+            ak_http,
+            SnackFilter(self.cfg),
+            today=today,
+            history_out=hist_out,
+            max_history_pages=1,
+        )
+        self.assertGreaterEqual(len(ak_offers), 1)
+        self.assertEqual(len(hist_out), 5)
+        self.assertEqual(sum(1 for u in ak_http.urls if "fiyati," in u), 1)
+
+        # Verify web_exporter & reporter serialize new history fields + Tarihi Dip badge
+        out_json = self.proj_dir / "docs" / "data.json"
+        payload = export_web_data([], res, {}, self.cfg, out_json)
+        self.assertIn("user_blocklist", payload)
+        bim_ser = next(
+            d
+            for bucket in ("featured", "extreme", "yetersiz", "zayif")
+            for d in payload["deals"][bucket]
+            if d["market"] == "BİM"
+        )
+        self.assertTrue(bim_ser["is_historic_low"])
+        self.assertAlmostEqual(bim_ser["history_avg_tl_per_kg"], 1000.0, places=1)
+        self.assertAlmostEqual(bim_ser["history_min_tl_per_kg"], 900.0, places=1)
+        self.assertAlmostEqual(bim_ser["history_diff_pct"], -30.0, places=1)
+        self.assertEqual(bim_ser["history_source"], "6 Aylık Akakçe")
+
+        md = generate_markdown_report([], res, {}, self.cfg, self.proj_dir / "reports" / "hist.md")
+        self.assertIn("📉 Tarihi Dip", md)
+
+    def test_focused_notifications_only_featured_and_upcoming_extreme(self) -> None:
+        today = date(2026, 12, 23)
+        offers = [
+            # 1. Featured active deal (Milka Çikolata Rüyası >= 30% cheaper) -> MUST alert
+            finalize_offer(
+                market="BİM",
+                source="bim.com.tr",
+                product_name="Milka Çikolata Rüyası 100 g",
+                brand="Milka",
+                checkout_price=35.0,
+                regular_price=60.0,
+                today=today,
+            ),
+            finalize_offer(
+                market="Migros",
+                source="migros.com.tr",
+                product_name="Milka Çikolata Rüyası 100 g",
+                brand="Milka",
+                checkout_price=60.0,
+                today=today,
+                is_snack_baseline=True,
+            ),
+            # 2. Non-featured EXTREME deal (Cipso >= 30% cheaper) -> MUST NOT alert
+            finalize_offer(
+                market="A101",
+                source="a101.com.tr",
+                product_name="Cipso Patates Cipsi 125 g",
+                brand="Cipso",
+                checkout_price=28.0,
+                today=today,
+            ),
+            finalize_offer(
+                market="Migros",
+                source="migros.com.tr",
+                product_name="Cipso Patates Cipsi 125 g",
+                brand="Cipso",
+                checkout_price=50.0,
+                today=today,
+                is_snack_baseline=True,
+            ),
+            # 3. Upcoming BEKLE (EXTREME) -> MUST alert
+            finalize_offer(
+                market="ŞOK",
+                source="sokmarket.com.tr",
+                product_name="Haribo Altın Ayıcık 130 g",
+                brand="Haribo",
+                checkout_price=32.5,
+                date_text="25-31 Aralık 2026",
+                today=today,
+            ),
+            finalize_offer(
+                market="Migros",
+                source="migros.com.tr",
+                product_name="Haribo Altın Ayıcık 130 g",
+                brand="Haribo",
+                checkout_price=65.0,
+                today=today,
+                is_snack_baseline=True,
+            ),
+            # 4. Upcoming BEKLE (İNDİRİMLİ) (-20% vs rival) -> MUST NOT alert
+            finalize_offer(
+                market="A101",
+                source="a101.com.tr",
+                product_name="Tadelle Sütlü Çikolata 30 g",
+                brand="Tadelle",
+                checkout_price=24.0,
+                date_text="25-31 Aralık 2026",
+                today=today,
+            ),
+            finalize_offer(
+                market="Migros",
+                source="migros.com.tr",
+                product_name="Tadelle Sütlü Çikolata 30 g",
+                brand="Tadelle",
+                checkout_price=30.0,
+                today=today,
+                is_snack_baseline=True,
+            ),
+        ]
+        res = evaluate_offers(offers, self.cfg, db=self.db, today=today)
+        self.assertEqual(len(res["featured"]), 1)
+        self.assertEqual(len(res["extreme"]), 2)  # Milka + Cipso
+        self.assertEqual(
+            [e.upcoming_verdict for e in res["upcoming"]],
+            ["BEKLE (EXTREME)", "BEKLE (İNDİRİMLİ)"],
+        )
+        res["featured"][0].is_historic_low = True
+
+        class DummyNotifyClient:
+            def __init__(self) -> None:
+                self.posts: list[tuple[str, dict]] = []
+
+            def post(self, url: str, json: dict, timeout: float = 10.0):
+                self.posts.append((url, json))
+                return SimpleNamespace(status_code=200)
+
+        http = SimpleNamespace(_client=DummyNotifyClient())
+        with patch.dict(os.environ, {"NTFY_TOPIC": "focus-topic-123"}, clear=True):
+            out = send_extreme_notifications(res, self.db, http)
+
+        self.assertEqual(out["sent"], 2)
+        self.assertEqual(out["errors"], 0)
+        self.assertEqual(len(http._client.posts), 1)
+        payload = http._client.posts[0][1]
+        self.assertEqual(payload["title"], "⭐ Sana Özel Fırsat (2)")
+        msg = payload["message"]
+        self.assertIn("⭐ BİM: Milka Çikolata Rüyası 100 g", msg)
+        self.assertIn("📉 Tarihi Dip", msg)
+        self.assertIn("📅 GELECEK: (25.12) ŞOK: Haribo Altın Ayıcık 130 g", msg)
+        self.assertNotIn("Cipso", msg)
+        self.assertNotIn("Tadelle", msg)
+
+        # Upcoming-only extreme notification uses calendar title and skips non-featured extreme
+        res_upcoming_only = {
+            "featured": [],
+            "extreme": [e for e in res["extreme"] if e.offer.brand == "Cipso"],
+            "upcoming": [res["upcoming"][1]],  # Only BEKLE (İNDİRİMLİ)
+        }
+        with patch.dict(os.environ, {"NTFY_TOPIC": "focus-topic-123"}, clear=True):
+            out_skip = send_extreme_notifications(res_upcoming_only, self.db, http)
+        self.assertEqual(out_skip["sent"], 0)
+        self.assertEqual(out_skip["skipped"], "no_new_deals")
+
+    def test_user_blocklist_dynamic_loading_and_deploy_preservation(self) -> None:
+        from scripts.deploy_github import collect_project_files, merge_user_blocklist_bytes
+
+        # 1. Safe fallback on missing or corrupt user_blocklist.json
+        self.assertEqual(load_user_blocklist(self.proj_dir), {"blocked_brands": [], "blocked_keywords": []})
+        bl_path = self.proj_dir / "data" / "user_blocklist.json"
+        bl_path.write_text("{corrupt-json", encoding="utf-8")
+        self.assertEqual(load_user_blocklist(self.proj_dir), {"blocked_brands": [], "blocked_keywords": []})
+
+        # 2. Dynamic loading from <project_root>/data/user_blocklist.json without touching config.yaml
+        bl_path.write_text(
+            json.dumps(
+                {
+                    "version": 1,
+                    "blocked_brands": ["Haribo", "  haribo  ", "Lay's"],
+                    "blocked_keywords": ["vişneli", "karamel"],
+                },
+                ensure_ascii=False,
+            ),
+            encoding="utf-8",
+        )
+        loaded_bl = load_user_blocklist(self.proj_dir)
+        self.assertEqual(loaded_bl["blocked_brands"], ["Haribo", "Lay's"])
+        self.assertEqual(loaded_bl["blocked_keywords"], ["vişneli", "karamel"])
+
+        sf = SnackFilter(self.cfg)
+        self.assertEqual(sf.evaluate("Haribo Altın Ayıcık 130 g", "Haribo"), (False, "user_blocked_brand"))
+        self.assertEqual(sf.evaluate("Lays Klasik Patates Cipsi 125 g", "Lays"), (False, "user_blocked_brand"))
+        self.assertEqual(sf.evaluate("Eti Browni Vişneli Kek 50 g", "Eti"), (False, "user_blocked_keyword"))
+        self.assertEqual(sf.evaluate("Snickers Bar Çikolata 50 g", "Snickers"), (True, "ok"))
+
+        # Test override via cfg["_user_blocklist"]
+        sf_override = SnackFilter({**self.cfg, "_user_blocklist": {"blocked_brands": ["Şölen"], "blocked_keywords": []}})
+        self.assertEqual(sf_override.evaluate("Şölen Nutymax 44 g", "Şölen"), (False, "user_blocked_brand"))
+        self.assertEqual(sf_override.evaluate("Haribo Altın Ayıcık 130 g", "Haribo"), (True, "ok"))
+
+        # 3. Real repo deploy_github collector includes data/user_blocklist.json & sw.js v6
+        real_root = Path(load_config()["_project_root"])
+        collected = {p for p, _ in collect_project_files(real_root)}
+        self.assertIn("data/user_blocklist.json", collected)
+        sw_text = (real_root / "docs" / "sw.js").read_text(encoding="utf-8")
+        self.assertIn("cankiri-firsat-shell-v6", sw_text)
+
+        # 4. merge_user_blocklist_bytes preserves remote phone blocks on PC deploys
+        empty_local = json.dumps({"version": 1, "blocked_brands": [], "blocked_keywords": []}).encode("utf-8")
+        remote_phone = json.dumps(
+            {"version": 1, "blocked_brands": ["Şölen"], "blocked_keywords": ["naneli"]},
+            ensure_ascii=False,
+        ).encode("utf-8")
+        merged_bytes, action, b_cnt, k_cnt = merge_user_blocklist_bytes(empty_local, remote_phone)
+        self.assertEqual(action, "keep_remote")
+        self.assertIsNone(merged_bytes)
+        self.assertEqual((b_cnt, k_cnt), (1, 1))
+
+        local_extra = json.dumps(
+            {"version": 1, "blocked_brands": ["şölen", "Haribo"], "blocked_keywords": ["vişneli"]},
+            ensure_ascii=False,
+        ).encode("utf-8")
+        merged_bytes2, action2, b_cnt2, k_cnt2 = merge_user_blocklist_bytes(local_extra, remote_phone)
+        self.assertEqual(action2, "merged")
+        self.assertIsNotNone(merged_bytes2)
+        assert merged_bytes2 is not None
+        merged_doc = json.loads(merged_bytes2.decode("utf-8"))
+        self.assertEqual(merged_doc["blocked_brands"], ["Şölen", "Haribo"])
+        self.assertEqual(merged_doc["blocked_keywords"], ["naneli", "vişneli"])
+        self.assertEqual((b_cnt2, k_cnt2), (2, 2))
+
+        merged_bytes3, action3, _, _ = merge_user_blocklist_bytes(local_extra, empty_local)
+        self.assertEqual(action3, "keep_local")
+        self.assertIsNone(merged_bytes3)
 
 
 if __name__ == "__main__":

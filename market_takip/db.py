@@ -59,6 +59,8 @@ class MarketDB:
                 condition_type TEXT NOT NULL,
                 UNIQUE(obs_date, market, normalized_key, condition_type)
             );
+            CREATE INDEX IF NOT EXISTS idx_price_history_norm_date
+                ON price_history(normalized_key, obs_date);
 
             CREATE TABLE IF NOT EXISTS processed_posters (
                 poster_url TEXT PRIMARY KEY,
@@ -322,6 +324,196 @@ class MarketDB:
                 )
             )
         return out
+
+    def save_external_price_history(self, rows: list[dict[str, Any]]) -> int:
+        if not rows:
+            return 0
+        cur = self.conn.cursor()
+        saved = 0
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            obs_date = str(row.get("obs_date") or "").strip()
+            market = str(row.get("market") or "Akakçe (Geçmiş)").strip()
+            normalized_key = str(row.get("normalized_key") or "").strip()
+            product_name = str(row.get("product_name") or "").strip()
+            condition_type = str(row.get("condition_type") or ConditionType.CASH_SINGLE.value).strip()
+            raw_price = row.get("effective_unit_price")
+            raw_kg = row.get("tl_per_kg_or_l")
+            if not obs_date or not market or not normalized_key or raw_price is None:
+                continue
+            try:
+                eff_price = round(float(raw_price), 2)
+            except (TypeError, ValueError):
+                continue
+            if eff_price <= 0:
+                continue
+            tl_per_kg: Optional[float] = None
+            if raw_kg is not None:
+                try:
+                    kg_val = float(raw_kg)
+                    if kg_val > 0:
+                        tl_per_kg = round(kg_val, 2)
+                except (TypeError, ValueError):
+                    tl_per_kg = None
+            cur.execute(
+                """
+                INSERT INTO price_history (
+                    obs_date, market, normalized_key, product_name,
+                    effective_unit_price, tl_per_kg_or_l, condition_type
+                ) VALUES (?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(obs_date, market, normalized_key, condition_type) DO UPDATE SET
+                    product_name=excluded.product_name,
+                    effective_unit_price=excluded.effective_unit_price,
+                    tl_per_kg_or_l=excluded.tl_per_kg_or_l
+                """,
+                (
+                    obs_date,
+                    market,
+                    normalized_key,
+                    product_name,
+                    eff_price,
+                    tl_per_kg,
+                    condition_type,
+                ),
+            )
+            saved += 1
+        if saved:
+            self.conn.commit()
+        return saved
+
+    def get_history_stats(
+        self,
+        market: str,
+        normalized_key: str,
+        exclude_date: Optional[date] = None,
+        days: int = 180,
+    ) -> Optional[dict[str, Any]]:
+        if not normalized_key:
+            return None
+        ref_date = exclude_date or datetime.now().date()
+        cutoff = (ref_date - timedelta(days=max(1, int(days)))).isoformat()
+
+        if exclude_date is not None:
+            rows = self.conn.execute(
+                """
+                SELECT obs_date, market, effective_unit_price, tl_per_kg_or_l
+                FROM price_history
+                WHERE normalized_key = ? AND obs_date >= ? AND obs_date != ?
+                """,
+                (normalized_key, cutoff, exclude_date.isoformat()),
+            ).fetchall()
+        else:
+            rows = self.conn.execute(
+                """
+                SELECT obs_date, market, effective_unit_price, tl_per_kg_or_l
+                FROM price_history
+                WHERE normalized_key = ? AND obs_date >= ?
+                """,
+                (normalized_key, cutoff),
+            ).fetchall()
+
+        if not rows:
+            return None
+
+        akakce_hist_market = "Akakçe (Geçmiş)"
+
+        def _build_series(col: str) -> Optional[tuple[float, float, int, int, str]]:
+            own_daily: dict[str, float] = {}
+            akakce_daily: dict[str, float] = {}
+            other_daily: dict[str, float] = {}
+
+            for r in rows:
+                val = r[col]
+                if val is None:
+                    continue
+                fval = float(val)
+                if fval <= 0:
+                    continue
+                d_str = str(r["obs_date"])
+                r_mkt = str(r["market"])
+                if r_mkt == market:
+                    prev = own_daily.get(d_str)
+                    if prev is None or fval < prev:
+                        own_daily[d_str] = fval
+                elif r_mkt == akakce_hist_market:
+                    prev = akakce_daily.get(d_str)
+                    if prev is None or fval < prev:
+                        akakce_daily[d_str] = fval
+                else:
+                    prev = other_daily.get(d_str)
+                    if prev is None or fval < prev:
+                        other_daily[d_str] = fval
+
+            if len(own_daily) >= 5:
+                daily = own_daily
+                source_label = "DB Geçmişi"
+            else:
+                daily = dict(own_daily)
+                used_db = bool(own_daily)
+                used_akakce = False
+                if akakce_daily:
+                    used_akakce = True
+                    for d_str, fval in akakce_daily.items():
+                        prev = daily.get(d_str)
+                        if prev is None or fval < prev:
+                            daily[d_str] = fval
+                if len(daily) < 5 and other_daily:
+                    used_db = True
+                    for d_str, fval in other_daily.items():
+                        prev = daily.get(d_str)
+                        if prev is None or fval < prev:
+                            daily[d_str] = fval
+
+                if used_akakce and used_db:
+                    source_label = "6 Aylık Akakçe + DB"
+                elif used_akakce:
+                    source_label = "6 Aylık Akakçe"
+                else:
+                    source_label = "DB Geçmişi"
+
+            n_dates = len(daily)
+            if n_dates < 2:
+                return None
+
+            vals = list(daily.values())
+            avg_val = sum(vals) / n_dates
+            min_val = min(vals)
+
+            parsed_dates: list[date] = []
+            for d_str in daily:
+                try:
+                    parsed_dates.append(date.fromisoformat(d_str))
+                except ValueError:
+                    continue
+            span_days = (max(parsed_dates) - min(parsed_dates)).days if len(parsed_dates) >= 2 else 0
+            return round(avg_val, 2), round(min_val, 2), n_dates, span_days, source_label
+
+        kg_stats = _build_series("tl_per_kg_or_l")
+        if kg_stats is not None:
+            avg_kg, min_kg, n_dates, span_days, source_label = kg_stats
+            return {
+                "avg_tl_per_kg": avg_kg,
+                "min_tl_per_kg": min_kg,
+                "days_count": n_dates,
+                "span_days": span_days,
+                "source_label": source_label,
+            }
+
+        unit_stats = _build_series("effective_unit_price")
+        if unit_stats is not None:
+            avg_u, min_u, n_dates, span_days, source_label = unit_stats
+            return {
+                "avg_tl_per_kg": None,
+                "min_tl_per_kg": None,
+                "avg_unit_price": avg_u,
+                "min_unit_price": min_u,
+                "days_count": n_dates,
+                "span_days": span_days,
+                "source_label": source_label,
+            }
+
+        return None
 
     def get_history_avg(self, market: str, normalized_key: str, exclude_date: Optional[date] = None) -> Optional[float]:
         ex = (exclude_date or datetime.now().date()).isoformat()

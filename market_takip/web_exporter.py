@@ -5,6 +5,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+from .filters import load_user_blocklist
 from .models import EvaluatedOffer, GetirCampaign, MarketRunResult
 from .normalizer import sanitize_public_address
 
@@ -35,9 +36,16 @@ def _serialize_offer(ev: EvaluatedOffer, idx: int) -> dict[str, Any]:
         "cheapest_rival_unit_price": ev.cheapest_rival_unit_price,
         "cheapest_rival_tl_per_kg": ev.cheapest_rival_tl_per_kg,
         "diff_pct": ev.diff_pct,
+        "history_avg_tl_per_kg": ev.history_avg_tl_per_kg,
+        "history_min_tl_per_kg": getattr(ev, "history_min_tl_per_kg", None),
+        "history_diff_pct": getattr(ev, "history_diff_pct", None),
+        "is_historic_low": bool(getattr(ev, "is_historic_low", False)),
+        "history_source": str(getattr(ev, "history_source", "") or ""),
         "note": ev.note,
         "upcoming_verdict": ev.upcoming_verdict,
         "tier": ev.tier,
+        "is_featured": bool(getattr(ev, "is_featured", False)),
+        "interest_tag": str(getattr(ev, "interest_tag", "") or ""),
     }
 
 
@@ -119,8 +127,10 @@ def export_web_data(
         for k, v in extra_filtered.items():
             total_filtered[k] = total_filtered.get(k, 0) + v
 
+    featured = evaluated.get("featured", [])
     ending_today = evaluated.get("ending_today", [])
     extreme = evaluated.get("extreme", [])
+    yetersiz = evaluated.get("yetersiz", [])
     normal = evaluated.get("normal", [])
     upcoming = evaluated.get("upcoming", [])
     other = evaluated.get("karsilastirilamadi", [])[:50]
@@ -131,8 +141,10 @@ def export_web_data(
         "generated_label": now.strftime("%d.%m.%Y %H:%M"),
         "location": f"{city} {district}",
         "counts": {
+            "featured": len(featured),
             "ending_today": len(ending_today),
             "extreme": len(extreme),
+            "yetersiz": len(yetersiz),
             "normal": len(normal),
             "upcoming": len(upcoming),
             "other": len(other),
@@ -173,10 +185,13 @@ def export_web_data(
             address_fallback=f"{city} {district}",
         ),
         "getir_campaigns": [_serialize_campaign(c, address_fallback=f"{city} {district}") for c in (getir_campaigns or [])],
+        "user_blocklist": load_user_blocklist(cfg.get("_project_root")),
         "filtered": dict(sorted(total_filtered.items())),
         "deals": {
+            "featured": [_serialize_offer(ev, i) for i, ev in enumerate(featured)],
             "ending_today": [_serialize_offer(ev, i) for i, ev in enumerate(ending_today)],
             "extreme": [_serialize_offer(ev, i) for i, ev in enumerate(extreme)],
+            "yetersiz": [_serialize_offer(ev, i) for i, ev in enumerate(yetersiz)],
             "normal": [_serialize_offer(ev, i) for i, ev in enumerate(normal)],
             "upcoming": [_serialize_offer(ev, i) for i, ev in enumerate(upcoming)],
             "other": [_serialize_offer(ev, i) for i, ev in enumerate(other)],

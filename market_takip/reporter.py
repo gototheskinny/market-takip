@@ -43,7 +43,19 @@ def _fmt_diff(e: EvaluatedOffer) -> str:
         return f"**{e.diff_pct:+.1f}%**"
     if e.offer.discount_pct_own is not None:
         return f"-{e.offer.discount_pct_own:.1f}% *(kendi)*"
+    if e.offer.checkout_price > 0 and e.offer.effective_unit_price < e.offer.checkout_price:
+        eff_pct = (e.offer.checkout_price - e.offer.effective_unit_price) / e.offer.checkout_price * 100.0
+        return f"-{eff_pct:.1f}% *(çoklu)*"
     return "—"
+
+
+def _fmt_note(e: EvaluatedOffer) -> str:
+    parts: list[str] = []
+    if e.note:
+        parts.append(e.note)
+    if getattr(e, "is_historic_low", False) and "Tarihi Dip" not in (e.note or ""):
+        parts.append("📉 Tarihi Dip")
+    return " · ".join(parts)
 
 
 def generate_markdown_report(
@@ -60,85 +72,100 @@ def generate_markdown_report(
     city = cfg.get("location", {}).get("city", "Çankırı")
     district = cfg.get("location", {}).get("district", "Merkez")
 
+    featured = evaluated.get("featured", [])
+    ending_today = evaluated.get("ending_today", [])
+    extreme = evaluated.get("extreme", [])
+    yetersiz = evaluated.get("yetersiz") if "yetersiz" in evaluated else evaluated.get("normal", [])
+    upcoming = evaluated.get("upcoming", [])
+    other_active = evaluated.get("karsilastirilamadi", [])
+    zayif = evaluated.get("zayif", [])
+
     lines: list[str] = [
         f"# {city} {district} — Atıştırmalık Fırsat Raporu ({now_str})",
         "",
-        "**Filtreler:** Ülker/Yıldız boykot · Nestlé, Torku, Daphne hariç · Protein/meyve/kuruyemiş bar, kuru meyve/pestil, nohut/protein cipsi, sakız, kurabiye, Eti tablet çikolata, Antep fıstığı dışı kuruyemiş, sade dışı Tambol, Bonte/Antep/Fındık dışı draje, quark/meyveli yoğurt/puding/sütlü tatlı ve ucuz fason/düz bisküvi hariç. *(Antep fıstığı yalnızca Extreme+ indirimde gösterilir.)*",
+        "**Kural:** Aktif fırsatlar için **≥%30 gerçek indirim** şartı uygulanır; %10–%29 arası **Yetersiz (<%30)** bölümünde, <%10 veya rakipten pahalı/tuzak ürünler **Tuzak / Zayıf** bölümünde ayrı listelenir. İlgi çekici gelecek aktüeller aşırı pahalı olmadıkça korunur.",
         "",
-        "## 1. Market Çalışma Durumu (Ayrı Ayrı Kontrol)",
+        f"## 1. ⭐ Sana Özel — Öne Çıkan Fırsatlar ({len(featured)})",
         "",
-        "| Market / Kaynak | Durum | Ham | Kalan | Süre | Not |",
-        "|---|---|---:|---:|---:|---|",
     ]
-    total_filtered: dict[str, int] = {}
-    for r in run_results:
-        lines.append(
-            f"| {r.market} *({r.source})* | **{r.status}** | {r.raw_count} | {r.kept_count} | {r.duration_sec:.1f}s | {r.note} |"
-        )
-        for k, v in r.filtered_counts.items():
-            total_filtered[k] = total_filtered.get(k, 0) + v
-    if extra_filtered:
-        for k, v in extra_filtered.items():
-            total_filtered[k] = total_filtered.get(k, 0) + v
+    if featured:
+        lines.extend([
+            "| Etiket | Ürün | Market | Fiyat | Şart & Tarih | En Ucuz Rakip | Fark |",
+            "|---|---|---|---:|---|---|---:|",
+        ])
+        for e in featured[:30]:
+            tag = getattr(e, "interest_tag", "") or "⭐ Sana Özel"
+            if getattr(e, "is_historic_low", False):
+                tag = f"{tag} · 📉 Tarihi Dip"
+            lines.append(
+                f"| {tag} | {e.offer.product_name} | {e.offer.market} | {_fmt_price(e)} | {e.offer.condition_label_tr} · {_fmt_dates(e)} | {_fmt_rival(e)} | {_fmt_diff(e)} |"
+            )
+    else:
+        lines.append("Şu an öne çıkan Sana Özel fırsat tespit edilmedi.")
 
     # Ending Today
-    lines.extend(["", f"## 2. Acil: Bugün Biten Fırsatlar ({len(evaluated['ending_today'])})", ""])
-    if evaluated["ending_today"]:
+    lines.extend(["", f"## 2. Acil: Bugün Biten ≥%30 Fırsatlar ({len(ending_today)})", ""])
+    if ending_today:
         lines.extend([
             "| Ürün | Market | Fiyat | Şart | En Ucuz Rakip | Fark |",
             "|---|---|---:|---|---|---:|",
         ])
-        for e in evaluated["ending_today"][:20]:
+        for e in ending_today[:20]:
+            cond_lbl = e.offer.condition_label_tr
+            if getattr(e, "is_historic_low", False):
+                cond_lbl = f"{cond_lbl} · 📉 Tarihi Dip"
             lines.append(
-                f"| {e.offer.product_name} | {e.offer.market} | {_fmt_price(e)} | {e.offer.condition_label_tr} | {_fmt_rival(e)} | {_fmt_diff(e)} |"
+                f"| {e.offer.product_name} | {e.offer.market} | {_fmt_price(e)} | {cond_lbl} | {_fmt_rival(e)} | {_fmt_diff(e)} |"
             )
     else:
-        lines.append("Bugün sona eren özel kampanya tespit edilmedi.")
+        lines.append("Bugün sona eren ≥%30 özel kampanya tespit edilmedi.")
 
     # Active Extreme
-    lines.extend(["", f"## 3. Aktif Extreme Fırsatlar — ≥%30 ({len(evaluated['extreme'])})", ""])
-    if evaluated["extreme"]:
+    lines.extend(["", f"## 3. Tüm Aktif Extreme Fırsatlar — ≥%30 ({len(extreme)})", ""])
+    if extreme:
         lines.extend([
             "| Ürün | Market | Fiyat | Şart & Tarih | En Ucuz Rakip | Fark | Not |",
             "|---|---|---:|---|---|---:|---|",
         ])
-        for e in evaluated["extreme"][:40]:
+        for e in extreme[:40]:
             lines.append(
-                f"| {e.offer.product_name} | {e.offer.market} | {_fmt_price(e)} | {e.offer.condition_label_tr} · {_fmt_dates(e)} | {_fmt_rival(e)} | {_fmt_diff(e)} | {e.note} |"
+                f"| {e.offer.product_name} | {e.offer.market} | {_fmt_price(e)} | {e.offer.condition_label_tr} · {_fmt_dates(e)} | {_fmt_rival(e)} | {_fmt_diff(e)} | {_fmt_note(e)} |"
             )
     else:
-        lines.append("Aktif Extreme fırsat bulunamadı.")
-
-    # Active Normal
-    lines.extend(["", f"## 4. Aktif Normal Fırsatlar — %10–%29 ({len(evaluated['normal'])})", ""])
-    if evaluated["normal"]:
-        lines.extend([
-            "| Ürün | Market | Fiyat | Şart & Tarih | En Ucuz Rakip | Fark | Not |",
-            "|---|---|---:|---|---|---:|---|",
-        ])
-        for e in evaluated["normal"][:40]:
-            lines.append(
-                f"| {e.offer.product_name} | {e.offer.market} | {_fmt_price(e)} | {e.offer.condition_label_tr} · {_fmt_dates(e)} | {_fmt_rival(e)} | {_fmt_diff(e)} | {e.note} |"
-            )
-    else:
-        lines.append("Aktif Normal fırsat bulunamadı.")
+        lines.append("Aktif Extreme (≥%30) fırsat bulunamadı.")
 
     # Upcoming
-    lines.extend(["", f"## 5. Gelecek Aktüeller — Beklemeye Değer mi? ({len(evaluated['upcoming'])})", ""])
-    if evaluated["upcoming"]:
+    lines.extend(["", f"## 4. Gelecek Aktüeller — Beklemeye Değer mi? ({len(upcoming)})", ""])
+    if upcoming:
         lines.extend([
             "| Ürün | Market | Gelecek Fiyat | Tarih | Bugünkü En Ucuz | Fark | Karar |",
             "|---|---|---:|---|---|---:|---|",
         ])
-        for e in evaluated["upcoming"][:40]:
+        for e in upcoming[:40]:
+            verdict_txt = f"**{e.upcoming_verdict}**"
+            if getattr(e, "is_historic_low", False):
+                verdict_txt = f"{verdict_txt} · 📉 Tarihi Dip"
             lines.append(
-                f"| {e.offer.product_name} | {e.offer.market} | {_fmt_price(e)} | {_fmt_dates(e)} | {_fmt_rival(e)} | {_fmt_diff(e)} | **{e.upcoming_verdict}** |"
+                f"| {e.offer.product_name} | {e.offer.market} | {_fmt_price(e)} | {_fmt_dates(e)} | {_fmt_rival(e)} | {_fmt_diff(e)} | {verdict_txt} |"
             )
     else:
         lines.append("Gelecek tarihli atıştırmalık aktüeli bulunamadı (veya afişler Gemini Vision anahtarı bekliyor).")
 
+    # Insufficient (<30%, 10%-29.9%)
+    lines.extend(["", f"## 5. Yetersiz İndirimler — <%30 (%10–%29) ({len(yetersiz)})", ""])
+    if yetersiz:
+        lines.extend([
+            "| Ürün | Market | Fiyat | Şart & Tarih | En Ucuz Rakip | Fark | Not |",
+            "|---|---|---:|---|---|---:|---|",
+        ])
+        for e in yetersiz[:40]:
+            lines.append(
+                f"| {e.offer.product_name} | {e.offer.market} | {_fmt_price(e)} | {e.offer.condition_label_tr} · {_fmt_dates(e)} | {_fmt_rival(e)} | {_fmt_diff(e)} | {_fmt_note(e)} |"
+            )
+    else:
+        lines.append("Yetersiz (<%30) aralıkta aktif ürün bulunamadı.")
+
     # Other active brochure/campaign offers without a matched rival
-    other_active = evaluated.get("karsilastirilamadi", [])
     lines.extend(["", f"## 6. Diğer Aktif Broşür / Kampanya Ürünleri — Rakip Eşleşmesi Yok ({len(other_active)})", ""])
     if other_active:
         lines.extend([
@@ -153,14 +180,34 @@ def generate_markdown_report(
         lines.append("Rakip eşleşmesi olmayan aktif kampanya ürünü yok.")
 
     # Weak / Traps
-    lines.extend(["", f"## 7. Zayıf / Tuzak Fırsatlar ({len(evaluated['zayif'])})", ""])
-    if evaluated["zayif"]:
-        for e in evaluated["zayif"][:25]:
+    lines.extend(["", f"## 7. Tuzak / Zayıf Fırsatlar — <%10 veya Rakipten Pahalı ({len(zayif)})", ""])
+    if zayif:
+        for e in zayif[:25]:
+            note_txt = _fmt_note(e)
             lines.append(
-                f"- **{e.offer.product_name}** ({e.offer.market}: {e.offer.effective_unit_price:.2f} TL) vs {_fmt_rival(e)} ({_fmt_diff(e)}) {f'— {e.note}' if e.note else ''}"
+                f"- **{e.offer.product_name}** ({e.offer.market}: {e.offer.effective_unit_price:.2f} TL) vs {_fmt_rival(e)} ({_fmt_diff(e)}) {f'— {note_txt}' if note_txt else ''}"
             )
     else:
-        lines.append("Zayıf/tuzak ürün yok.")
+        lines.append("Tuzak/zayıf ürün yok.")
+
+    # Market Run Status
+    lines.extend([
+        "",
+        "## 8. Market Çalışma Durumu (Ayrı Ayrı Kontrol)",
+        "",
+        "| Market / Kaynak | Durum | Ham | Kalan | Süre | Not |",
+        "|---|---|---:|---:|---:|---|",
+    ])
+    total_filtered: dict[str, int] = {}
+    for r in run_results:
+        lines.append(
+            f"| {r.market} *({r.source})* | **{r.status}** | {r.raw_count} | {r.kept_count} | {r.duration_sec:.1f}s | {r.note} |"
+        )
+        for k, v in r.filtered_counts.items():
+            total_filtered[k] = total_filtered.get(k, 0) + v
+    if extra_filtered:
+        for k, v in extra_filtered.items():
+            total_filtered[k] = total_filtered.get(k, 0) + v
 
     # Summary & Vision
     svc_stats_map = (getir_app_stats or {}).get("services") or {}
@@ -200,7 +247,7 @@ def generate_markdown_report(
 
     lines.extend([
         "",
-        "## 8. Filtre ve Vision (Afiş Okuma) Özeti",
+        "## 9. Filtre ve Vision (Afiş Okuma) Özeti",
         f"- **Elenen ürün sayıları:** " + (", ".join(f"`{k}`: {v}" for k, v in sorted(total_filtered.items())) or "0"),
         f"- **Gemini Vision (`{cfg.get('gemini', {}).get('model', 'gemini-4-hydrogen')}`):** "
         f"Önbellekten={vision_stats.get('cache_hits', 0)}, "

@@ -4,6 +4,7 @@ import argparse
 import base64
 import ctypes
 import getpass
+import json
 import os
 import re
 import ssl
@@ -273,6 +274,73 @@ def resolve_github_token(root: Path, token_path: Path = DEFAULT_TOKEN_FILE) -> t
     return "", ""
 
 
+def _tr_lower_key(s: str) -> str:
+    return s.replace("I", "ı").replace("İ", "i").lower()
+
+
+def _parse_blocklist_json(raw: bytes | None) -> tuple[int, list[str], list[str]]:
+    if not raw:
+        return 1, [], []
+    obj = json.loads(raw.decode("utf-8"))
+    if not isinstance(obj, dict):
+        return 1, [], []
+    ver = int(obj.get("version") or 1)
+
+    def _clean(items: Any) -> list[str]:
+        if not isinstance(items, list):
+            return []
+        out: list[str] = []
+        seen: set[str] = set()
+        for it in items:
+            if not isinstance(it, str):
+                continue
+            s = it.strip()
+            if not s:
+                continue
+            k = _tr_lower_key(s)
+            if k not in seen:
+                seen.add(k)
+                out.append(s)
+        return out
+
+    return ver, _clean(obj.get("blocked_brands")), _clean(obj.get("blocked_keywords"))
+
+
+def merge_user_blocklist_bytes(local_raw: bytes | None, remote_raw: bytes) -> tuple[bytes | None, str, int, int]:
+    """
+    Preserve remote user_blocklist.json entries (blocked from phone via PWA) during PC deploys.
+    Returns (merged_bytes_or_none, action, brand_count, keyword_count) where action is:
+      - 'keep_remote': remote has entries missing locally and local adds nothing new
+      - 'merged': remote and local both contribute distinct entries -> upload merged JSON
+      - 'keep_local': remote has no entries missing from local -> upload local as-is
+    """
+    r_ver, r_brands, r_keywords = _parse_blocklist_json(remote_raw)
+    l_ver, l_brands, l_keywords = _parse_blocklist_json(local_raw)
+
+    l_brand_keys = {_tr_lower_key(x) for x in l_brands}
+    l_kw_keys = {_tr_lower_key(x) for x in l_keywords}
+    r_brand_keys = {_tr_lower_key(x) for x in r_brands}
+    r_kw_keys = {_tr_lower_key(x) for x in r_keywords}
+
+    remote_has_extra = bool((r_brand_keys - l_brand_keys) or (r_kw_keys - l_kw_keys))
+    if not remote_has_extra:
+        return None, "keep_local", len(l_brands), len(l_keywords)
+
+    local_has_extra = bool((l_brand_keys - r_brand_keys) or (l_kw_keys - r_kw_keys))
+    if not local_has_extra:
+        return None, "keep_remote", len(r_brands), len(r_keywords)
+
+    merged_brands = list(r_brands) + [x for x in l_brands if _tr_lower_key(x) not in r_brand_keys]
+    merged_keywords = list(r_keywords) + [x for x in l_keywords if _tr_lower_key(x) not in r_kw_keys]
+    payload = {
+        "version": max(r_ver, l_ver, 1),
+        "blocked_brands": merged_brands,
+        "blocked_keywords": merged_keywords,
+    }
+    merged_bytes = (json.dumps(payload, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    return merged_bytes, "merged", len(merged_brands), len(merged_keywords)
+
+
 def _gh_headers(token: str) -> dict[str, str]:
     return {
         "Authorization": f"Bearer {token}",
@@ -326,6 +394,7 @@ def deploy(repo_name: str, token: str, root: Path, private: bool = False) -> int
         parent_sha = ref_resp.json()["object"]["sha"] if ref_resp.status_code == 200 else None
 
         preserve_remote_snapshot: dict[str, str] | None = None
+        preserve_remote_blocklist: dict[str, str] | None = None
         if parent_sha:
             snap_resp = client.get(f"{repo_url}/contents/data/yunus_snapshot.json?ref={default_branch}")
             if snap_resp.status_code == 200:
@@ -333,15 +402,14 @@ def deploy(repo_name: str, token: str, root: Path, private: bool = False) -> int
                     snap_json = snap_resp.json()
                     remote_sha = str(snap_json.get("sha") or "")
                     remote_raw = base64.b64decode((snap_json.get("content") or "").encode("ascii"))
-                    import json as _json
                     from datetime import datetime as _dt
 
-                    remote_meta = _json.loads(remote_raw.decode("utf-8"))
+                    remote_meta = json.loads(remote_raw.decode("utf-8"))
                     remote_ts = _dt.fromisoformat(str(remote_meta.get("generated_at_utc") or "").replace("Z", "+00:00"))
                     local_match = [b for p, b in files if p == "data/yunus_snapshot.json"]
                     keep_remote = not local_match
                     if local_match:
-                        local_meta = _json.loads(local_match[0].decode("utf-8"))
+                        local_meta = json.loads(local_match[0].decode("utf-8"))
                         local_ts = _dt.fromisoformat(str(local_meta.get("generated_at_utc") or "").replace("Z", "+00:00"))
                         keep_remote = remote_ts > local_ts
                     if keep_remote and remote_sha:
@@ -353,6 +421,31 @@ def deploy(repo_name: str, token: str, root: Path, private: bool = False) -> int
                             "sha": remote_sha,
                         }
                         print("[3/6] Uzak repodaki daha güncel data/yunus_snapshot.json korunuyor.")
+                except Exception:
+                    pass
+
+            bl_resp = client.get(f"{repo_url}/contents/data/user_blocklist.json?ref={default_branch}")
+            if bl_resp.status_code == 200:
+                try:
+                    bl_json = bl_resp.json()
+                    remote_bl_sha = str(bl_json.get("sha") or "")
+                    remote_bl_raw = base64.b64decode((bl_json.get("content") or "").encode("ascii"))
+                    local_bl_match = [b for p, b in files if p == "data/user_blocklist.json"]
+                    local_bl_raw = local_bl_match[0] if local_bl_match else None
+                    merged_bytes, bl_action, b_cnt, k_cnt = merge_user_blocklist_bytes(local_bl_raw, remote_bl_raw)
+                    if bl_action == "keep_remote" and remote_bl_sha:
+                        files = [(p, b) for p, b in files if p != "data/user_blocklist.json"]
+                        preserve_remote_blocklist = {
+                            "path": "data/user_blocklist.json",
+                            "mode": "100644",
+                            "type": "blob",
+                            "sha": remote_bl_sha,
+                        }
+                        print(f"[3/6] Uzak repodaki data/user_blocklist.json korunuyor ({b_cnt} marka, {k_cnt} kelime).")
+                    elif bl_action == "merged" and merged_bytes is not None:
+                        files = [(p, b) for p, b in files if p != "data/user_blocklist.json"]
+                        files.append(("data/user_blocklist.json", merged_bytes))
+                        print(f"[3/6] Uzak ve yerel data/user_blocklist.json birleştirildi ({b_cnt} marka, {k_cnt} kelime).")
                 except Exception:
                     pass
 
@@ -377,6 +470,8 @@ def deploy(repo_name: str, token: str, root: Path, private: bool = False) -> int
         tree_entries: list[dict[str, str]] = []
         if preserve_remote_snapshot is not None:
             tree_entries.append(preserve_remote_snapshot)
+        if preserve_remote_blocklist is not None:
+            tree_entries.append(preserve_remote_blocklist)
         with ThreadPoolExecutor(max_workers=8) as pool:
             futs = [pool.submit(_upload_blob, it) for it in files]
             for fut in as_completed(futs):
