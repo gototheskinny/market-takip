@@ -1,5 +1,7 @@
 {
   "version": 1,
-  "blocked_brands": [],
+  "blocked_brands": [
+    "Elit"
+  ],
   "blocked_keywords": []
 }
