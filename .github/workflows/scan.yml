@@ -6,6 +6,10 @@ on:
       - main
     paths:
       - 'data/yunus_snapshot.json'
+  schedule:
+    # 08:45 ve 17:45 TRT (UTC+3): telefon 08:15/17:15 push'u kaçırırsa yedek tarama
+    - cron: '45 5 * * *'
+    - cron: '45 14 * * *'
   workflow_dispatch:
     inputs:
       force_brochures:
@@ -42,13 +46,37 @@ jobs:
       TAILSCALE_ENABLED: ${{ secrets.TS_OAUTH_CLIENT_ID != '' && secrets.TS_OAUTH_SECRET != '' }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 20
+
+      - name: Yakın zamanlı tarama kontrolü (yedek zamanlayıcı koruması)
+        id: scan_guard
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            LAST_TS=$(git log -1 --format=%ct -- docs/data.json 2>/dev/null || true)
+            NOW_TS=$(date +%s)
+            if [ -n "$LAST_TS" ] && [ "$LAST_TS" -gt 0 ] 2>/dev/null; then
+              AGE=$((NOW_TS - LAST_TS))
+              echo "Son docs/data.json güncellemesi ${AGE} sn önce."
+              if [ "$AGE" -lt 9000 ]; then
+                echo "Son 2.5 saat içinde tarama zaten yapılmış; yedek zamanlayıcı taraması atlanıyor."
+                echo "SKIP_SCAN=true" >> "$GITHUB_ENV"
+                echo "skip=true" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+            fi
+          fi
+          echo "SKIP_SCAN=false" >> "$GITHUB_ENV"
+          echo "skip=false" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-python@v5
+        if: env.SKIP_SCAN != 'true'
         with:
           python-version: '3.12'
           cache: 'pip'
 
       - name: SQLite önbelleğini geri yükle
+        if: env.SKIP_SCAN != 'true'
         uses: actions/cache@v4
         with:
           path: data/market_takip.db
@@ -56,6 +84,7 @@ jobs:
           restore-keys: market-db-
 
       - name: Python bağımlılıkları ve Chromium kur
+        if: env.SKIP_SCAN != 'true'
         run: |
           pip install -r requirements.txt
           if [ "${{ inputs.a101_only }}" != "true" ] && [ "${{ inputs.getir_only }}" != "true" ]; then
@@ -63,7 +92,7 @@ jobs:
           fi
 
       - name: Tailscale özel ağına bağlan (A101 & Getir telefonu için)
-        if: env.TAILSCALE_ENABLED == 'true'
+        if: env.SKIP_SCAN != 'true' && env.TAILSCALE_ENABLED == 'true'
         uses: tailscale/github-action@v3
         with:
           oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
@@ -71,6 +100,7 @@ jobs:
           tags: tag:ci
 
       - name: Market taramasını çalıştır
+        if: env.SKIP_SCAN != 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
@@ -95,6 +125,7 @@ jobs:
           python -m market_takip.run $FLAGS
 
       - name: Güncel JSON verisini yayınla
+        if: env.SKIP_SCAN != 'true'
         run: |
           git config user.name "market-takip-bot"
           git config user.email "actions@users.noreply.github.com"
@@ -106,7 +137,7 @@ jobs:
           fi
 
       - name: Günlük raporu sakla
-        if: always()
+        if: always() && env.SKIP_SCAN != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: gunluk-rapor-${{ github.run_number }}

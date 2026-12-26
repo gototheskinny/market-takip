@@ -639,7 +639,7 @@ class TestMatcherAndVision(unittest.TestCase):
             ],
         )
 
-    def test_scan_workflow_push_trigger_and_no_schedule(self) -> None:
+    def test_scan_workflow_push_and_fallback_schedule_guard(self) -> None:
         import yaml
 
         wf_path = Path(self.cfg["_project_root"]) / ".github" / "workflows" / "scan.yml"
@@ -648,21 +648,51 @@ class TestMatcherAndVision(unittest.TestCase):
         # YAML 1.1 parses unquoted 'on' as boolean True
         on_cfg = wf.get("on") if "on" in wf else wf.get(True)
         self.assertIsInstance(on_cfg, dict)
-        self.assertNotIn("schedule", on_cfg)
+        # Push trigger on data/yunus_snapshot.json
         self.assertIn("push", on_cfg)
         self.assertEqual(on_cfg["push"].get("branches"), ["main"])
         self.assertEqual(on_cfg["push"].get("paths"), ["data/yunus_snapshot.json"])
+        # Fallback schedule (08:45 & 17:45 TRT = 05:45 & 14:45 UTC)
+        self.assertIn("schedule", on_cfg)
+        crons = [item.get("cron") for item in on_cfg["schedule"] if isinstance(item, dict)]
+        self.assertIn("45 5 * * *", crons)
+        self.assertIn("45 14 * * *", crons)
+        # workflow_dispatch inputs preserved
         self.assertIn("workflow_dispatch", on_cfg)
         inputs = on_cfg["workflow_dispatch"].get("inputs", {})
         for inp in ("force_brochures", "a101_only", "getir_only"):
             self.assertIn(inp, inputs)
         steps = wf["jobs"]["scan"]["steps"]
+        # Checkout has fetch-depth >= 10 for git log guard
+        checkout_step = steps[0]
+        self.assertGreaterEqual(int(checkout_step.get("with", {}).get("fetch-depth", 0)), 10)
+        # Recent-scan skip guard exists before heavy setup steps
+        guard_steps = [s for s in steps if s.get("id") == "scan_guard"]
+        self.assertEqual(len(guard_steps), 1)
+        guard_run = str(guard_steps[0].get("run") or "")
+        self.assertIn("docs/data.json", guard_run)
+        self.assertIn("SKIP_SCAN=true", guard_run)
+        # All subsequent steps respect SKIP_SCAN != 'true'
+        guard_idx = steps.index(guard_steps[0])
+        for st in steps[guard_idx + 1 :]:
+            self.assertIn("env.SKIP_SCAN != 'true'", str(st.get("if") or ""))
         step_text = json.dumps(steps, ensure_ascii=False)
-        self.assertIn("tailscale/github-action", step_text)
-        self.assertIn("A101_REMOTE_URL", step_text)
-        self.assertIn("GETIR_REMOTE_URL", step_text)
-        self.assertIn("python -m market_takip.run", step_text)
-        self.assertIn("docs/data.json", step_text)
+        for token in (
+            "tailscale/github-action",
+            "TS_OAUTH_CLIENT_ID",
+            "TS_OAUTH_SECRET",
+            "GEMINI_API_KEY",
+            "NTFY_TOPIC",
+            "TELEGRAM_BOT_TOKEN",
+            "TELEGRAM_CHAT_ID",
+            "A101_REMOTE_URL",
+            "A101_REMOTE_TOKEN",
+            "GETIR_REMOTE_URL",
+            "GETIR_REMOTE_TOKEN",
+            "python -m market_takip.run",
+            "docs/data.json",
+        ):
+            self.assertIn(token, step_text)
 
     def test_vision_no_key_and_cache_dedup(self) -> None:
         class DummyHttp:
@@ -2600,12 +2630,16 @@ class TestSanitizationAndPipeline(unittest.TestCase):
         self.assertEqual(sf_override.evaluate("Şölen Nutymax 44 g", "Şölen"), (False, "user_blocked_brand"))
         self.assertEqual(sf_override.evaluate("Haribo Altın Ayıcık 130 g", "Haribo"), (True, "ok"))
 
-        # 3. Real repo deploy_github collector includes data/user_blocklist.json & sw.js v6
+        # 3. Real repo deploy_github collector includes data/user_blocklist.json & sw.js v7 + UI Migros Hemen
         real_root = Path(load_config()["_project_root"])
         collected = {p for p, _ in collect_project_files(real_root)}
         self.assertIn("data/user_blocklist.json", collected)
         sw_text = (real_root / "docs" / "sw.js").read_text(encoding="utf-8")
-        self.assertIn("cankiri-firsat-shell-v6", sw_text)
+        self.assertIn("cankiri-firsat-shell-v7", sw_text)
+        html_text = (real_root / "docs" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('"Migros Hemen"', html_text)
+        self.assertIn(".m-migroshemen", html_text)
+        self.assertIn("#000000", html_text)
 
         # 4. merge_user_blocklist_bytes preserves remote phone blocks on PC deploys
         empty_local = json.dumps({"version": 1, "blocked_brands": [], "blocked_keywords": []}).encode("utf-8")
@@ -2634,6 +2668,464 @@ class TestSanitizationAndPipeline(unittest.TestCase):
         merged_bytes3, action3, _, _ = merge_user_blocklist_bytes(local_extra, empty_local)
         self.assertEqual(action3, "keep_local")
         self.assertIsNone(merged_bytes3)
+
+
+class TestMigrosRestAndNonFoodFilters(unittest.TestCase):
+    def setUp(self) -> None:
+        self.cfg = load_config()
+        self.tmp = tempfile.TemporaryDirectory()
+        self.proj_dir = Path(self.tmp.name)
+        (self.proj_dir / "data").mkdir(parents=True, exist_ok=True)
+        (self.proj_dir / "docs").mkdir(parents=True, exist_ok=True)
+        (self.proj_dir / "reports").mkdir(parents=True, exist_ok=True)
+        self.cfg = {**self.cfg, "_project_root": str(self.proj_dir), "_user_blocklist": {"blocked_brands": [], "blocked_keywords": []}}
+        self.sf = SnackFilter(self.cfg)
+
+    def tearDown(self) -> None:
+        self.tmp.cleanup()
+
+    def test_non_food_kolonya_and_hygiene_rejected_while_elit_chocolate_kept(self) -> None:
+        import yaml
+
+        # _parse_simple_yaml must match yaml.safe_load on real config.yaml
+        real_cfg_text = (Path(load_config()["_project_root"]) / "config.yaml").read_text(encoding="utf-8")
+        self.assertEqual(_parse_simple_yaml(real_cfg_text), yaml.safe_load(real_cfg_text))
+
+        # Non-food / personal care / hygiene / cleaning MUST be rejected even on snack brands like Elit
+        rejected = [
+            ("Elit Limon Kolonyası 1 Lt", "Elit", ""),
+            ("Elit Limon Kolonyası 400 ml", "Elit", ""),
+            ("Eyüp Sabri Tuncer Klasik Limon Kolonyası 400 ml", "Eyüp Sabri Tuncer", ""),
+            ("Dove Nemlendirici Duş Jeli 500 ml", "Dove", ""),
+            ("Head & Shoulders Şampuanı 400 ml", "Head & Shoulders", ""),
+            ("Fairy Bulaşık Deterjanı 1 L", "Fairy", ""),
+            ("Domestos Çamaşır Suyu 750 ml", "Domestos", ""),
+            ("Yumoş Extra Yumuşatıcı 1440 ml", "Yumoş", ""),
+            ("Selpak Tuvalet Kağıdı 16'lı", "Selpak", ""),
+            ("Papia Kağıt Havlu 6'lı", "Papia", ""),
+            ("Colgate Diş Macunu 75 ml", "Colgate", ""),
+            ("Sleepy Islak Mendil 90'lı", "Sleepy", ""),
+            ("Prima Bebek Bezi 4 Beden", "Prima", ""),
+            ("Koroplast Çöp Poşeti Orta Boy", "Koroplast", ""),
+            ("Elit Özel Seri 100 ml", "Elit", "Kişisel Bakım · Parfüm & Deodorant"),
+        ]
+        for name, brand, cat in rejected:
+            keep, reason = self.sf.evaluate(name, brand, cat)
+            self.assertFalse(keep, f"Should reject non-food item: {name} (cat={cat})")
+            self.assertEqual(reason, "excluded_category", f"Unexpected reason for {name}: {reason}")
+
+        # Real Elit chocolate MUST be allowed (when not in user blocklist)
+        for name in (
+            "Elit Bitter Çikolata 80 g",
+            "Elit Sütlü Çikolata 100 g",
+            "Elit Gourmet Antep Fıstıklı Çikolata 90 g",
+        ):
+            keep1, reason1 = self.sf.evaluate(name, "Elit", "Atıştırmalık · Çikolata")
+            keep2, reason2 = self.sf.evaluate(name, "Elit", "Atıştırmalık · Çikolata", require_snack_keyword=True)
+            self.assertTrue(keep1, f"Should keep {name}, got {reason1}")
+            self.assertTrue(keep2, f"Should keep {name} (req_snack), got {reason2}")
+
+    def test_migros_sanal_and_hemen_rest_parsing_and_robots_compliance(self) -> None:
+        from market_takip.connectors.migros import (
+            MIGROS_HEMEN_FEEDS,
+            MIGROS_SANAL_FEEDS,
+            MIGROS_SANAL_SEARCH_URL,
+            MIGROS_HEMEN_SEARCH_URL,
+            run_migros,
+            run_migros_hemen,
+            search_migros_for_queries,
+        )
+
+        # Robots.txt compliance: no /arama paths anywhere
+        all_urls = [u for _, u, _, _, _ in (MIGROS_SANAL_FEEDS + MIGROS_HEMEN_FEEDS)] + [
+            MIGROS_SANAL_SEARCH_URL,
+            MIGROS_HEMEN_SEARCH_URL,
+        ]
+        for u in all_urls:
+            self.assertNotIn("/arama", u)
+            self.assertIn("/rest/", u)
+
+        sanal_items = [
+            {
+                "status": "IN_SALE",
+                "name": "Snickers Sütlü Çikolata 50 G",
+                "brand": {"name": "Snickers"},
+                "prettyName": "snickers-sutlu-cikolata-50-g-p-101",
+                "regularPrice": 4990,
+                "shownPrice": 3490,
+                "discountRate": 30,
+                "loyaltyPromotionId": 12345,
+                "category": {"name": "Çikolata"},
+                "crmDiscountTags": [],
+                "badges": [{"name": "PRICE_PROMOTED", "value": "İndirim"}],
+            },
+            {
+                "status": "IN_SALE",
+                "name": "Haribo Altın Ayıcık Yumuşak Şeker 130 G",
+                "brand": {"name": "Haribo"},
+                "prettyName": "haribo-altin-ayicik-130-g-p-102",
+                "regularPrice": 11990,
+                "shownPrice": 11990,
+                "crmDiscountTags": [{"tag": "50 TL SEPETTE 69,9 TL"}],
+                "badges": [],
+            },
+            {
+                "status": "IN_SALE",
+                "name": "Eti Browni Intense Çikolata Kaplı Kek 50 G",
+                "brand": {"name": "Eti"},
+                "prettyName": "eti-browni-intense-50-g-p-103",
+                "regularPrice": 3000,
+                "shownPrice": 3000,
+                "crmDiscountTags": [{"tag": "Sepette 1 adet hediye"}],
+                "badges": [{"name": "CROSS_PROMOTED", "value": "Birlikte Al"}],
+            },
+            {
+                "status": "OUT_OF_STOCK",
+                "name": "Twix Xtra Çikolata 75 G",
+                "brand": {"name": "Twix"},
+                "prettyName": "twix-xtra-75-g-p-104",
+                "regularPrice": 5000,
+                "shownPrice": 3000,
+            },
+            {
+                "status": "IN_SALE",
+                "name": "Elit Limon Kolonyası 400 ml",
+                "brand": {"name": "Elit"},
+                "prettyName": "elit-limon-kolonyasi-400-ml-p-105",
+                "regularPrice": 9990,
+                "shownPrice": 6990,
+                "category": {"name": "Kolonya"},
+            },
+        ]
+
+        hemen_items = [
+            {
+                "status": "IN_SALE",
+                "name": "Magnum Classic Dondurma 100 ml",
+                "brand": {"name": "Magnum"},
+                "prettyName": "magnum-classic-100-ml-p-201",
+                "regularPrice": 8000,
+                "shownPrice": 8000,
+                "crmDiscountTags": [{"tag": "3 Al 2 Öde"}],
+                "badges": [{"name": "CROSS_PROMOTED", "value": "3 Al 2 Öde"}],
+            },
+            {
+                "status": "IN_SALE",
+                "name": "Şölen Nutymax Antep Fıstıklı 44 g",
+                "brand": {"name": "Şölen"},
+                "prettyName": "solen-nutymax-44-g-p-202",
+                "regularPrice": 4000,
+                "shownPrice": 4000,
+                "badges": [{"name": "CROSS_PROMOTED", "value": "2.si %50"}],
+            },
+        ]
+
+        class DummyMigrosHttp:
+            def __init__(self) -> None:
+                self.urls: list[str] = []
+
+            def get_text(self, url: str, **kwargs) -> str:
+                self.urls.append(url)
+                if "/rest/hemen/search/screens/products" in url:
+                    items = [hemen_items[0]]
+                elif "/rest/search/screens/products" in url:
+                    items = [sanal_items[0]]
+                elif "/rest/hemen/" in url:
+                    items = hemen_items if "sayfa=1" in url else []
+                else:
+                    items = sanal_items if "sayfa=1" in url else []
+                return json.dumps(
+                    {
+                        "successful": True,
+                        "data": {
+                            "searchInfo": {
+                                "pageCount": 1,
+                                "hitCount": len(items),
+                                "storeProductInfos": items,
+                            }
+                        },
+                    }
+                )
+
+        http = DummyMigrosHttp()
+        today = date(2026, 12, 26)
+        sanal_res = run_migros(self.cfg, self.sf, today=today, http_client=http)
+        hemen_res = run_migros_hemen(self.cfg, self.sf, today=today, http_client=http)
+
+        self.assertEqual(sanal_res.status, "OK")
+        self.assertEqual(sanal_res.market, "Migros")
+        self.assertEqual(len(sanal_res.offers), 3)
+        by_brand = {o.brand: o for o in sanal_res.offers}
+        self.assertNotIn("Twix", by_brand)  # OUT_OF_STOCK skipped
+        self.assertNotIn("Elit", by_brand)  # Kolonya rejected
+
+        snk = by_brand["Snickers"]
+        self.assertAlmostEqual(snk.checkout_price, 34.90, places=2)
+        self.assertAlmostEqual(snk.regular_price or 0.0, 49.90, places=2)
+        self.assertEqual(snk.condition_type, ConditionType.CARD_REQUIRED)
+        self.assertEqual(snk.url, "https://www.migros.com.tr/snickers-sutlu-cikolata-50-g-p-101")
+
+        har = by_brand["Haribo"]
+        self.assertAlmostEqual(har.checkout_price, 69.90, places=2)
+        self.assertAlmostEqual(har.regular_price or 0.0, 119.90, places=2)
+        self.assertEqual(har.condition_type, ConditionType.BASKET_THRESHOLD)
+
+        brw = by_brand["Eti"]
+        self.assertEqual(brw.condition_type, ConditionType.MULTI_BUY)
+        self.assertAlmostEqual(brw.effective_unit_price, 15.00, places=2)
+
+        self.assertEqual(hemen_res.status, "OK")
+        self.assertEqual(hemen_res.market, "Migros Hemen")
+        self.assertEqual(len(hemen_res.offers), 2)
+        h_by_brand = {o.brand: o for o in hemen_res.offers}
+        self.assertEqual(h_by_brand["Magnum"].condition_type, ConditionType.MULTI_BUY)
+        self.assertAlmostEqual(h_by_brand["Magnum"].effective_unit_price, 53.33, places=2)
+        self.assertEqual(h_by_brand["Magnum"].url, "https://www.migros.com.tr/hemen/magnum-classic-100-ml-p-201")
+        self.assertEqual(h_by_brand["Şölen"].condition_type, ConditionType.MULTI_BUY)
+        self.assertAlmostEqual(h_by_brand["Şölen"].effective_unit_price, 30.00, places=2)
+
+        # Targeted search queries both Sanal and Hemen
+        found, checked = search_migros_for_queries(["snickers"], http, self.sf, today=today)
+        self.assertEqual(checked, [("snickers", 2)])
+        self.assertEqual({o.market for o in found}, {"Migros", "Migros Hemen"})
+        self.assertTrue(all("/arama" not in u for u in http.urls))
+
+    def test_migros_snapshot_roundtrip_staleness_and_run_fallback(self) -> None:
+        from market_takip import run as run_mod
+        from market_takip.connectors.migros import load_migros_snapshot, save_migros_snapshot
+
+        today = datetime.now().date()
+        o_sanal = finalize_offer(
+            market="Migros",
+            source="migros.com.tr",
+            product_name="Snickers Bar Çikolata 50 g",
+            brand="Snickers",
+            checkout_price=34.90,
+            regular_price=49.90,
+            condition_text="Money ile",
+            today=today,
+        )
+        o_hemen = finalize_offer(
+            market="Migros Hemen",
+            source="migros.com.tr/hemen",
+            product_name="Magnum Classic Dondurma 100 ml",
+            brand="Magnum",
+            checkout_price=65.00,
+            regular_price=95.00,
+            today=today,
+        )
+        o_extra = finalize_offer(
+            market="Migros Hemen",
+            source="migros.com.tr/hemen (arama)",
+            product_name="Haribo Altın Ayıcık Yumuşak Şeker 130 g",
+            brand="Haribo",
+            checkout_price=45.00,
+            regular_price=75.00,
+            today=today,
+        )
+        sanal_res = MarketRunResult(market="Migros", source="migros.com.tr", status="OK", offers=[o_sanal], raw_count=1, kept_count=1, note="sanal")
+        hemen_res = MarketRunResult(market="Migros Hemen", source="migros.com.tr/hemen", status="OK", offers=[o_hemen], raw_count=1, kept_count=1, note="hemen")
+
+        snap_path = self.proj_dir / "data" / "migros_snapshot.json"
+        save_migros_snapshot(snap_path, sanal_res, hemen_res, extra_offers=[o_extra], verified_queries=[("haribo altin", 1)])
+
+        loaded = load_migros_snapshot(snap_path, max_age_hours=36.0, today=today)
+        self.assertIsNotNone(loaded)
+        assert loaded is not None
+        self.assertEqual(loaded["sanal"].market, "Migros")
+        self.assertEqual(len(loaded["sanal"].offers), 1)
+        self.assertEqual(loaded["hemen"].market, "Migros Hemen")
+        self.assertEqual(len(loaded["hemen"].offers), 1)
+        self.assertEqual(len(loaded["extra_offers"]), 1)
+        self.assertEqual(loaded["verified_queries"], [("haribo altin", 1)])
+
+        # Stale snapshot returns None
+        stale_path = self.proj_dir / "data" / "migros_stale.json"
+        raw_doc = json.loads(snap_path.read_text(encoding="utf-8"))
+        raw_doc["generated_at_utc"] = (datetime.now(timezone.utc) - timedelta(hours=40)).isoformat(timespec="seconds")
+        stale_path.write_text(json.dumps(raw_doc), encoding="utf-8")
+        self.assertIsNone(load_migros_snapshot(stale_path, max_age_hours=36.0, today=today))
+
+        # Corrupt / missing snapshot returns None
+        corrupt_path = self.proj_dir / "data" / "migros_corrupt.json"
+        corrupt_path.write_text("{not-json", encoding="utf-8")
+        self.assertIsNone(load_migros_snapshot(corrupt_path))
+        self.assertIsNone(load_migros_snapshot(self.proj_dir / "data" / "missing.json"))
+
+        # run.py falls back to data/migros_snapshot.json when live Migros & Migros Hemen are BLOCKED
+        blocked_sanal = MarketRunResult(market="Migros", source="migros.com.tr", status="BLOCKED", offers=[], note="HTTP 403")
+        blocked_hemen = MarketRunResult(market="Migros Hemen", source="migros.com.tr/hemen", status="BLOCKED", offers=[], note="HTTP 403")
+        test_cfg = {
+            **self.cfg,
+            "a101_app": {**self.cfg.get("a101_app", {}), "enabled": False},
+            "getir_app": {**self.cfg.get("getir_app", {}), "enabled": False},
+        }
+        with (
+            patch.object(run_mod, "load_config", return_value=test_cfg),
+            patch.object(run_mod, "run_migros", return_value=blocked_sanal),
+            patch.object(run_mod, "run_migros_hemen", return_value=blocked_hemen),
+            patch.object(run_mod, "search_migros_for_queries") as mock_search_mg,
+        ):
+            rc = run_mod.main(["--markets", "migros,migros_hemen", "--no-browser", "--no-vision", "--no-verify"])
+        self.assertEqual(rc, 0)
+        mock_search_mg.assert_not_called()
+        out_data = json.loads((self.proj_dir / "docs" / "data.json").read_text(encoding="utf-8"))
+        markets_by_name = {m["market"]: m for m in out_data["markets"]}
+        self.assertEqual(markets_by_name["Migros"]["status"], "OK")
+        self.assertIn("TR snapshot", markets_by_name["Migros"]["source"])
+        self.assertEqual(markets_by_name["Migros Hemen"]["status"], "OK")
+        self.assertIn("TR snapshot", markets_by_name["Migros Hemen"]["source"])
+
+    def test_sync_yunus_migros_hook_fault_isolation_and_push_ordering(self) -> None:
+        from scripts import sync_yunus
+
+        today = date(2026, 12, 26)
+        o_yn = finalize_offer(
+            market="Yunus Online",
+            source="yunusonline.com",
+            product_name="Haribo Altın Ayıcık Yumuşak Şeker 130 g",
+            brand="Haribo",
+            checkout_price=59.90,
+            today=today,
+        )
+        o_mg = finalize_offer(
+            market="Migros",
+            source="migros.com.tr",
+            product_name="Snickers Bar Çikolata 50 g",
+            brand="Snickers",
+            checkout_price=34.90,
+            regular_price=49.90,
+            today=today,
+        )
+        yn_res = MarketRunResult(market="Yunus Online", source="yunusonline.com", status="OK", offers=[o_yn], raw_count=1, kept_count=1)
+        mg_res = MarketRunResult(market="Migros", source="migros.com.tr", status="OK", offers=[o_mg], raw_count=1, kept_count=1)
+
+        # 1. Fault isolation: Migros failure never raises or aborts collect_migros_snapshot
+        with (
+            patch.object(sync_yunus, "run_migros", side_effect=RuntimeError("boom sanal")),
+            patch.object(sync_yunus, "run_migros_hemen", side_effect=RuntimeError("boom hemen")),
+        ):
+            res_none = sync_yunus.collect_migros_snapshot(
+                self.cfg,
+                SimpleNamespace(),  # type: ignore[arg-type]
+                self.sf,
+                self.proj_dir / "data" / "migros_fail.json",
+                no_verify=True,
+            )
+        self.assertIsNone(res_none)
+        self.assertFalse((self.proj_dir / "data" / "migros_fail.json").exists())
+
+        # 2. Push ordering: data/migros_snapshot.json (trigger_scan=False) pushed BEFORE data/yunus_snapshot.json
+        pushed: list[tuple[str, bool]] = []
+
+        def fake_push(*, remote_path, trigger_scan, **kwargs):
+            pushed.append((remote_path, bool(trigger_scan)))
+            return {"commit_sha": "abc12345", "scan_triggered": bool(trigger_scan)}
+
+        yn_out = self.proj_dir / "data" / "yunus_snapshot.json"
+        mg_out = self.proj_dir / "data" / "migros_snapshot.json"
+        with (
+            patch.dict(os.environ, {"GITHUB_TOKEN": "dummy-token"}, clear=False),
+            patch.object(sync_yunus, "load_config", return_value=self.cfg),
+            patch.object(sync_yunus, "run_yunus", return_value=yn_res),
+            patch.object(sync_yunus, "run_migros", return_value=mg_res),
+            patch.object(sync_yunus, "run_migros_hemen", return_value=MarketRunResult(market="Migros Hemen", source="migros.com.tr/hemen", status="OK", offers=[])),
+            patch.object(sync_yunus, "push_snapshot_to_github", side_effect=fake_push),
+        ):
+            rc = sync_yunus.main(
+                [
+                    "--push",
+                    "--trigger-scan",
+                    "--no-verify",
+                    "--output",
+                    str(yn_out),
+                    "--migros-output",
+                    str(mg_out),
+                    "--env-file",
+                    str(self.proj_dir / "no_env"),
+                ]
+            )
+        self.assertEqual(rc, 0)
+        self.assertTrue(yn_out.exists())
+        self.assertTrue(mg_out.exists())
+        self.assertEqual(
+            pushed,
+            [
+                ("data/migros_snapshot.json", False),
+                ("data/yunus_snapshot.json", True),
+            ],
+        )
+
+    def test_deploy_github_preserves_newer_remote_migros_snapshot(self) -> None:
+        import base64
+        from scripts import deploy_github
+
+        # Create a minimal fake project with an older local migros_snapshot.json and one regular file
+        (self.proj_dir / "README.md").write_text("hello", encoding="utf-8")
+        local_snap = {"version": 1, "generated_at_utc": "2026-12-25T10:00:00+00:00", "sanal": None, "hemen": None, "extra_offers": []}
+        remote_snap = {"version": 1, "generated_at_utc": "2026-12-26T12:00:00+00:00", "sanal": {"offers": []}, "hemen": None, "extra_offers": []}
+        (self.proj_dir / "data" / "migros_snapshot.json").write_text(json.dumps(local_snap), encoding="utf-8")
+
+        remote_b64 = base64.b64encode(json.dumps(remote_snap).encode("utf-8")).decode("ascii")
+        captured_tree: list[dict[str, str]] = []
+        uploaded_blobs: list[str] = []
+
+        class FakeResp:
+            def __init__(self, status_code: int, payload: Any = None) -> None:
+                self.status_code = status_code
+                self._payload = payload or {}
+                self.text = json.dumps(self._payload)
+
+            def json(self) -> Any:
+                return self._payload
+
+        class FakeGhClient:
+            def __init__(self, *a, **kw) -> None:
+                pass
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+            def get(self, url: str):
+                if url.endswith("/user"):
+                    return FakeResp(200, {"login": "tester"})
+                if url.endswith("/repos/tester/market-takip"):
+                    return FakeResp(200, {"default_branch": "main"})
+                if url.endswith("/git/ref/heads/main"):
+                    return FakeResp(200, {"object": {"sha": "parentsha123"}})
+                if "/contents/data/migros_snapshot.json" in url:
+                    return FakeResp(200, {"sha": "remote_migros_sha_999", "content": remote_b64})
+                return FakeResp(404)
+
+            def post(self, url: str, json: Any = None):
+                if url.endswith("/git/blobs"):
+                    raw = base64.b64decode(json["content"].encode("ascii")).decode("utf-8", errors="ignore")
+                    uploaded_blobs.append(raw)
+                    return FakeResp(201, {"sha": f"blob_{len(uploaded_blobs)}"})
+                if url.endswith("/git/trees"):
+                    captured_tree.extend(json["tree"])
+                    return FakeResp(201, {"sha": "treesha123"})
+                if url.endswith("/git/commits"):
+                    return FakeResp(201, {"sha": "commitsha123"})
+                if url.endswith("/pages"):
+                    return FakeResp(409)
+                if "/dispatches" in url:
+                    return FakeResp(204)
+                return FakeResp(200)
+
+            def patch(self, url: str, json: Any = None):
+                return FakeResp(200)
+
+        with patch.object(deploy_github.httpx, "Client", FakeGhClient):
+            rc = deploy_github.deploy("market-takip", "fake-token", self.proj_dir)
+        self.assertEqual(rc, 0)
+        by_path = {e["path"]: e["sha"] for e in captured_tree}
+        self.assertEqual(by_path.get("data/migros_snapshot.json"), "remote_migros_sha_999")
+        # Older local migros_snapshot.json must NOT have been uploaded as a blob
+        self.assertFalse(any("2026-12-25T10:00:00" in b for b in uploaded_blobs))
 
 
 if __name__ == "__main__":

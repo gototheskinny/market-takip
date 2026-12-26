@@ -31,7 +31,13 @@ from .connectors.base import PoliteHttpClient
 from .connectors.bim import run_bim
 from .connectors.indirimcipanda import run_indirimcipanda
 from .connectors.marketfiyati import run_marketfiyati, search_marketfiyati_for_queries
-from .connectors.migros import run_migros
+from .connectors.migros import (
+    load_migros_snapshot,
+    run_migros,
+    run_migros_hemen,
+    save_migros_snapshot,
+    search_migros_for_queries,
+)
 from .connectors.sok import run_sok
 from .connectors.yunus import (
     build_yunus_query,
@@ -281,7 +287,7 @@ def main(argv: list[str] | None = None) -> int:
         sys.stderr.reconfigure(encoding="utf-8")
 
     parser = argparse.ArgumentParser(description="Çankırı Merkez Atıştırmalık Fırsat Takipçisi")
-    parser.add_argument("--markets", default="all", help="all veya virgülle ayrılmış: bim,indirimcipanda,yunus,marketfiyati,migros,sok,a101")
+    parser.add_argument("--markets", default="all", help="all veya virgülle ayrılmış: bim,indirimcipanda,yunus,migros,migros_hemen,marketfiyati,sok,a101")
     parser.add_argument("--no-browser", action="store_true", help="Sadece hızlı HTTP kaynaklarını çalıştır (Playwright'ı atla)")
     parser.add_argument("--no-vision", action="store_true", help="Gemini Vision afiş okumasını atla")
     parser.add_argument("--report-only", action="store_true", help="Veri çekmeden mevcut SQLite verisinden rapor üret")
@@ -343,6 +349,15 @@ def main(argv: list[str] | None = None) -> int:
     yunus_live_res: MarketRunResult | None = None
     yn_extra_offers: list[Any] = []
     yn_checked: list[tuple[str, int]] = []
+    migros_snapshot_path = root / "data" / "migros_snapshot.json"
+    migros_sanal_ok = False
+    migros_hemen_ok = False
+    migros_sanal_live_res: MarketRunResult | None = None
+    migros_hemen_live_res: MarketRunResult | None = None
+    migros_extra_offers: list[Any] = []
+    migros_checked: list[tuple[str, int]] = []
+    migros_snap_cache: dict[str, Any] | None = None
+    migros_snap_loaded = False
     precomputed_blocks: list[tuple[int, list[MarketRunResult]]] = []
     run_all = False
 
@@ -398,15 +413,32 @@ def main(argv: list[str] | None = None) -> int:
                 else:
                     tasks.append((3, "yunus", "Yunus Online (yunusonline.com)", lambda: run_yunus(cfg, http_client, snack_filter, today=today)))
 
+            if run_all or "migros" in selected:
+                tasks.append(
+                    (
+                        5,
+                        "migros",
+                        "Migros (migros.com.tr)",
+                        lambda: run_migros(cfg, snack_filter, today=today, http_client=http_client),
+                    )
+                )
+            if run_all or "migros_hemen" in selected or "migros-hemen" in selected or "hemen" in selected:
+                tasks.append(
+                    (
+                        6,
+                        "migros_hemen",
+                        "Migros Hemen (migros.com.tr/hemen)",
+                        lambda: run_migros_hemen(cfg, snack_filter, today=today, http_client=http_client),
+                    )
+                )
+
             if not args.no_browser:
                 if run_all or "marketfiyati" in selected:
                     tasks.append((4, "marketfiyati", "Market Fiyatı (Çankırı Merkez)", lambda: run_marketfiyati(cfg, snack_filter, today=today)))
-                if run_all or "migros" in selected:
-                    tasks.append((5, "migros", "Migros (migros.com.tr)", lambda: run_migros(cfg, snack_filter, today=today)))
                 if run_all or "sok" in selected:
-                    tasks.append((6, "sok", "ŞOK (sokmarket.com.tr)", lambda: run_sok(cfg, snack_filter, today=today)))
+                    tasks.append((7, "sok", "ŞOK (sokmarket.com.tr)", lambda: run_sok(cfg, snack_filter, today=today)))
                 if "a101" in selected:
-                    tasks.append((7, "a101", "A101 (a101.com.tr)", lambda: run_a101(cfg, snack_filter, today=today)))
+                    tasks.append((8, "a101", "A101 (a101.com.tr)", lambda: run_a101(cfg, snack_filter, today=today)))
 
             ordered_blocks: list[tuple[int, list[MarketRunResult]]] = list(precomputed_blocks)
             if tasks:
@@ -414,7 +446,7 @@ def main(argv: list[str] | None = None) -> int:
                     "Paralel tarama başlatılıyor: " + ", ".join(label for _, _, label, _ in tasks),
                     flush=True,
                 )
-                with ThreadPoolExecutor(max_workers=min(7, len(tasks))) as pool:
+                with ThreadPoolExecutor(max_workers=min(8, len(tasks))) as pool:
                     fut_map = {
                         pool.submit(fn): (order, key, label)
                         for order, key, label, fn in tasks
@@ -461,6 +493,38 @@ def main(argv: list[str] | None = None) -> int:
                                 yunus_ok = res.status == "OK"
                                 if res.status == "OK" and res.offers:
                                     yunus_live_res = res
+                            elif key in ("migros", "migros_hemen"):
+                                is_hemen = key == "migros_hemen"
+                                if res.status == "OK" and res.offers:
+                                    if is_hemen:
+                                        migros_hemen_ok = True
+                                        migros_hemen_live_res = res
+                                    else:
+                                        migros_sanal_ok = True
+                                        migros_sanal_live_res = res
+                                else:
+                                    if not migros_snap_loaded:
+                                        migros_snap_cache = load_migros_snapshot(
+                                            migros_snapshot_path,
+                                            max_age_hours=36.0,
+                                            today=today,
+                                        )
+                                        migros_snap_loaded = True
+                                    if migros_snap_cache is not None:
+                                        snap_sec = migros_snap_cache.get("hemen" if is_hemen else "sanal")
+                                        if snap_sec is not None and snap_sec.offers:
+                                            res = snap_sec
+                                            target_mkt = "Migros Hemen" if is_hemen else "Migros"
+                                            snap_extra = [
+                                                o
+                                                for o in (migros_snap_cache.get("extra_offers") or [])
+                                                if o.market == target_mkt
+                                            ]
+                                            if snap_extra:
+                                                db.upsert_offers(snap_extra, obs_date=today)
+                                            snap_vqs = migros_snap_cache.get("verified_queries") or []
+                                            if snap_vqs:
+                                                db.save_searched_queries("Migros", snap_vqs)
                             db.upsert_offers(res.offers, obs_date=today)
                             db.log_market_run(res)
                             ordered_blocks.append((order, [res]))
@@ -504,17 +568,20 @@ def main(argv: list[str] | None = None) -> int:
             seen_mf: set[str] = set()
             seen_ak: set[str] = set()
             seen_yn: set[str] = set()
+            seen_mg: set[str] = set()
 
             # --- Stage 1: Web verification in parallel ---
             if not args.no_verify and not args.a101_only and not args.getir_only:
                 seen_mf = db.load_searched_queries("marketfiyati.org.tr", max_age_hours=24)
                 seen_ak = db.load_searched_queries("Akakçe (Web)", max_age_hours=24)
                 seen_yn = db.load_searched_queries("Yunus Online", max_age_hours=24)
+                seen_mg = db.load_searched_queries("Migros", max_age_hours=24)
 
                 stage1_deals = _build_priority_deals(evaluated)
                 mf_queries: list[str] = []
                 ak_queries: list[str] = []
                 yn_queries: list[str] = []
+                mg_queries: list[str] = []
                 for e in stage1_deals:
                     q = build_yunus_query(e.offer.brand, e.offer.product_name)
                     if not q:
@@ -532,6 +599,14 @@ def main(argv: list[str] | None = None) -> int:
                         and len(yn_queries) < 30
                     ):
                         yn_queries.append(q)
+                    if (
+                        (migros_sanal_ok or migros_hemen_ok)
+                        and e.offer.market not in ("Migros", "Migros Hemen")
+                        and q not in seen_mg
+                        and q not in mg_queries
+                        and len(mg_queries) < 30
+                    ):
+                        mg_queries.append(q)
 
                 web_verify_jobs: list[tuple[str, str, Callable[[], tuple[list[Any], list[tuple[str, int]]]]]] = []
                 ak_history: list[dict[str, Any]] = []
@@ -561,6 +636,21 @@ def main(argv: list[str] | None = None) -> int:
                             lambda qs=yn_queries: search_yunus_for_queries(qs, http_client, snack_filter, today=today),
                         )
                     )
+                if mg_queries:
+                    web_verify_jobs.append(
+                        (
+                            "Migros",
+                            f"Migros+Hemen ({len(mg_queries)})",
+                            lambda qs=mg_queries: search_migros_for_queries(
+                                qs,
+                                http_client,
+                                snack_filter,
+                                today=today,
+                                include_hemen=migros_hemen_ok,
+                                include_sanal=migros_sanal_ok,
+                            ),
+                        )
+                    )
 
                 if web_verify_jobs:
                     print(
@@ -585,6 +675,12 @@ def main(argv: list[str] | None = None) -> int:
                                     yn_extra_offers.extend(v_offers)
                                 if checked:
                                     yn_checked.extend(checked)
+                            elif mkey == "Migros":
+                                seen_mg.update(checked_qs)
+                                if v_offers:
+                                    migros_extra_offers.extend(v_offers)
+                                if checked:
+                                    migros_checked.extend(checked)
                             if v_offers:
                                 stage1_offers.extend(v_offers)
 
@@ -929,12 +1025,13 @@ def main(argv: list[str] | None = None) -> int:
                     all_offers, stage2_offers, db, cfg, today, evaluated
                 )
 
-            # --- Stage 3: Post-phone web verification (Market Fiyatı + Akakçe + Yunus) ---
+            # --- Stage 3: Post-phone web verification (Market Fiyatı + Akakçe + Yunus + Migros/Hemen) ---
             if not args.no_verify and not args.a101_only and not args.getir_only:
                 stage3_deals = _build_priority_deals(evaluated)
                 mf3_queries: list[str] = []
                 ak3_queries: list[str] = []
                 yn3_queries: list[str] = []
+                mg3_queries: list[str] = []
                 for e in stage3_deals:
                     q = build_yunus_query(e.offer.brand, e.offer.product_name)
                     if not q:
@@ -951,6 +1048,14 @@ def main(argv: list[str] | None = None) -> int:
                         and len(yn3_queries) < 25
                     ):
                         yn3_queries.append(q)
+                    if (
+                        (migros_sanal_ok or migros_hemen_ok)
+                        and e.offer.market not in ("Migros", "Migros Hemen")
+                        and q not in seen_mg
+                        and q not in mg3_queries
+                        and len(mg3_queries) < 25
+                    ):
+                        mg3_queries.append(q)
 
                 stage3_jobs: list[tuple[str, str, Callable[[], tuple[list[Any], list[tuple[str, int]]]]]] = []
                 ak3_history: list[dict[str, Any]] = []
@@ -980,6 +1085,21 @@ def main(argv: list[str] | None = None) -> int:
                             lambda qs=yn3_queries: search_yunus_for_queries(qs, http_client, snack_filter, today=today),
                         )
                     )
+                if mg3_queries:
+                    stage3_jobs.append(
+                        (
+                            "Migros",
+                            f"Migros+Hemen ({len(mg3_queries)})",
+                            lambda qs=mg3_queries: search_migros_for_queries(
+                                qs,
+                                http_client,
+                                snack_filter,
+                                today=today,
+                                include_hemen=migros_hemen_ok,
+                                include_sanal=migros_sanal_ok,
+                            ),
+                        )
+                    )
 
                 if stage3_jobs:
                     print(
@@ -1006,6 +1126,12 @@ def main(argv: list[str] | None = None) -> int:
                                     yn_extra_offers.extend(v_offers)
                                 if checked:
                                     yn_checked.extend(checked)
+                            elif mkey == "Migros":
+                                seen_mg.update(checked_qs)
+                                if v_offers:
+                                    migros_extra_offers.extend(v_offers)
+                                if checked:
+                                    migros_checked.extend(checked)
                             if v_offers:
                                 stage3_offers.extend(v_offers)
 
@@ -1040,6 +1166,27 @@ def main(argv: list[str] | None = None) -> int:
                 yunus_live_res,
                 extra_offers=yn_extra_offers,
                 verified_queries=yn_checked,
+            )
+
+        if (
+            (migros_sanal_live_res is not None or migros_hemen_live_res is not None)
+            and os.environ.get("GITHUB_ACTIONS") != "true"
+        ):
+            save_sanal = migros_sanal_live_res
+            save_hemen = migros_hemen_live_res
+            if save_sanal is None or save_hemen is None:
+                prev_snap = load_migros_snapshot(migros_snapshot_path, max_age_hours=36.0, today=today)
+                if prev_snap is not None:
+                    if save_sanal is None:
+                        save_sanal = prev_snap.get("sanal")
+                    if save_hemen is None:
+                        save_hemen = prev_snap.get("hemen")
+            save_migros_snapshot(
+                migros_snapshot_path,
+                save_sanal,
+                save_hemen,
+                extra_offers=migros_extra_offers,
+                verified_queries=migros_checked,
             )
 
         report_path = root / "reports" / f"rapor_{today.isoformat()}.md"

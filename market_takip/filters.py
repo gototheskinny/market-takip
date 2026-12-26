@@ -63,6 +63,77 @@ def _expand_user_blocklist_variants(entries: list[str]) -> list[str]:
 _BOUND_L = r"(?<![a-z0-9çğıöşü])"
 _BOUND_R = r"(?![a-z0-9çğıöşü])"
 
+NON_FOOD_HYGIENE_KEYWORDS: tuple[str, ...] = (
+    "kolonya",
+    "kolonyası",
+    "parfüm",
+    "deodorant",
+    "şampuan",
+    "duş jeli",
+    "sıvı sabun",
+    "sabun",
+    "deterjan",
+    "yumuşatıcı",
+    "çamaşır suyu",
+    "bulaşık",
+    "diş macunu",
+    "diş fırçası",
+    "ıslak mendil",
+    "peçete",
+    "tuvalet kağıdı",
+    "havlu kağıt",
+    "kağıt havlu",
+    "oda kokusu",
+    "temizlik",
+    "temizleyici",
+    "bebek bezi",
+    "hijyenik ped",
+    "çöp poşeti",
+)
+
+# Stem matcher catches Turkish possessive/plural inflections (e.g. kolonyası, sabunu, deterjanı, şampuanı)
+_RX_NON_FOOD_STEMS_ASC = re.compile(
+    rf"{_BOUND_L}(?:"
+    r"kolonya[a-z0-9]*|"
+    r"parfum[a-z0-9]*|"
+    r"deodorant[a-z0-9]*|"
+    r"sampuan[a-z0-9]*|"
+    r"dus\s+jel[a-z0-9]*|"
+    r"sivi\s+sabun[a-z0-9]*|"
+    r"sabun[a-z0-9]*|"
+    r"deterjan[a-z0-9]*|"
+    r"yumusatici[a-z0-9]*|"
+    r"camasir\s+suy[a-z0-9]*|"
+    r"bulasik[a-z0-9]*|"
+    r"dis\s+macun[a-z0-9]*|"
+    r"dis\s+firca[a-z0-9]*|"
+    r"islak\s+mendil[a-z0-9]*|"
+    r"pecete[a-z0-9]*|"
+    r"tuvalet\s+kagi[a-z0-9]*|"
+    r"havlu\s+kagi[a-z0-9]*|"
+    r"kagit\s+havlu[a-z0-9]*|"
+    r"oda\s+koku[a-z0-9]*|"
+    r"temizlik[a-z0-9]*|"
+    r"temizleyici[a-z0-9]*|"
+    r"bebek\s+bez[a-z0-9]*|"
+    r"hijyenik\s+ped[a-z0-9]*|"
+    r"cop\s+poset[a-z0-9]*"
+    rf"){_BOUND_R}"
+)
+
+_RX_NON_FOOD_CATEGORY_ASC = re.compile(
+    rf"{_BOUND_L}(?:"
+    r"kisisel\s+bakim|"
+    r"ev\s+bakim|"
+    r"temizlik|"
+    r"kozmetik|"
+    r"kagit\s+urunleri|"
+    r"bebek\s+bakim|"
+    r"evcil\s+hayvan|"
+    r"petshop"
+    rf"){_BOUND_R}"
+)
+
 
 @lru_cache(maxsize=4096)
 def _compile_token_regex(pat: str) -> re.Pattern[str]:
@@ -281,14 +352,25 @@ class SnackFilter:
             [p for p in self.excluded_brands if p not in ("torku", "banada", "premia")]
         )
         self._rx_junk = _compile_union_regex(self.excluded_junk)
-        self._rx_category = _compile_union_regex(self.excluded_category_items)
+        self._rx_category = _compile_union_regex(list(self.excluded_category_items) + list(NON_FOOD_HYGIENE_KEYWORDS))
         self._rx_nut_seeds = _compile_union_regex(self.excluded_nut_seeds)
         self._rx_snack = _compile_union_regex(self.snack_keywords)
 
-    def evaluate(self, product_name: str, brand: str = "", require_snack_keyword: bool = False) -> tuple[bool, str]:
+    def evaluate(
+        self,
+        product_name: str,
+        brand: str = "",
+        category: str | bool = "",
+        *,
+        require_snack_keyword: bool = False,
+    ) -> tuple[bool, str]:
+        if isinstance(category, bool):
+            require_snack_keyword = category
+            category = ""
         full = f"{brand} {product_name}".strip()
         h_tr = tr_lower(full)
         h_asc = ascii_fold(full)
+        cat_asc = ascii_fold(category) if category else ""
 
         # 0. Self-managed user blocklist (data/user_blocklist.json)
         if _matches_union(self._rx_user_brands, h_tr, h_asc):
@@ -344,8 +426,19 @@ class SnackFilter:
                 return False, "excluded_milka_variant"
 
         # 6. Excluded categories: cereals/Nesfit/Kellogg's/granola/fit/diet/protein/fruit/nut bars,
-        #    dried fruit/pestil, chickpea/protein chips, gums, cookies, quark/yogurt/puding/sütlü tatlı
-        if _matches_union(self._rx_category, h_tr, h_asc):
+        #    dried fruit/pestil, chickpea/protein chips, gums, cookies, quark/yogurt/puding/sütlü tatlı,
+        #    plus non-food / personal care / hygiene / cleaning items (ALWAYS rejected even for snack brands)
+        if (
+            _matches_union(self._rx_category, h_tr, h_asc)
+            or bool(_RX_NON_FOOD_STEMS_ASC.search(h_asc))
+            or (
+                bool(cat_asc)
+                and (
+                    bool(_RX_NON_FOOD_STEMS_ASC.search(cat_asc))
+                    or bool(_RX_NON_FOOD_CATEGORY_ASC.search(cat_asc))
+                )
+            )
+        ):
             return False, "excluded_category"
 
         # 7. Eti chocolate tablets ONLY (keep Eti gofret, Browni, kek, Canga, Paykek, Alaska Frigo, Fıstık İşi)

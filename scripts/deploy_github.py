@@ -393,36 +393,39 @@ def deploy(repo_name: str, token: str, root: Path, private: bool = False) -> int
         ref_resp = client.get(f"{repo_url}/git/ref/heads/{default_branch}")
         parent_sha = ref_resp.json()["object"]["sha"] if ref_resp.status_code == 200 else None
 
-        preserve_remote_snapshot: dict[str, str] | None = None
+        preserved_remote_snapshots: list[dict[str, str]] = []
         preserve_remote_blocklist: dict[str, str] | None = None
         if parent_sha:
-            snap_resp = client.get(f"{repo_url}/contents/data/yunus_snapshot.json?ref={default_branch}")
-            if snap_resp.status_code == 200:
-                try:
-                    snap_json = snap_resp.json()
-                    remote_sha = str(snap_json.get("sha") or "")
-                    remote_raw = base64.b64decode((snap_json.get("content") or "").encode("ascii"))
-                    from datetime import datetime as _dt
+            for snap_rel in ("data/yunus_snapshot.json", "data/migros_snapshot.json"):
+                snap_resp = client.get(f"{repo_url}/contents/{snap_rel}?ref={default_branch}")
+                if snap_resp.status_code == 200:
+                    try:
+                        snap_json = snap_resp.json()
+                        remote_sha = str(snap_json.get("sha") or "")
+                        remote_raw = base64.b64decode((snap_json.get("content") or "").encode("ascii"))
+                        from datetime import datetime as _dt
 
-                    remote_meta = json.loads(remote_raw.decode("utf-8"))
-                    remote_ts = _dt.fromisoformat(str(remote_meta.get("generated_at_utc") or "").replace("Z", "+00:00"))
-                    local_match = [b for p, b in files if p == "data/yunus_snapshot.json"]
-                    keep_remote = not local_match
-                    if local_match:
-                        local_meta = json.loads(local_match[0].decode("utf-8"))
-                        local_ts = _dt.fromisoformat(str(local_meta.get("generated_at_utc") or "").replace("Z", "+00:00"))
-                        keep_remote = remote_ts > local_ts
-                    if keep_remote and remote_sha:
-                        files = [(p, b) for p, b in files if p != "data/yunus_snapshot.json"]
-                        preserve_remote_snapshot = {
-                            "path": "data/yunus_snapshot.json",
-                            "mode": "100644",
-                            "type": "blob",
-                            "sha": remote_sha,
-                        }
-                        print("[3/6] Uzak repodaki daha güncel data/yunus_snapshot.json korunuyor.")
-                except Exception:
-                    pass
+                        remote_meta = json.loads(remote_raw.decode("utf-8"))
+                        remote_ts = _dt.fromisoformat(str(remote_meta.get("generated_at_utc") or "").replace("Z", "+00:00"))
+                        local_match = [b for p, b in files if p == snap_rel]
+                        keep_remote = not local_match
+                        if local_match:
+                            local_meta = json.loads(local_match[0].decode("utf-8"))
+                            local_ts = _dt.fromisoformat(str(local_meta.get("generated_at_utc") or "").replace("Z", "+00:00"))
+                            keep_remote = remote_ts > local_ts
+                        if keep_remote and remote_sha:
+                            files = [(p, b) for p, b in files if p != snap_rel]
+                            preserved_remote_snapshots.append(
+                                {
+                                    "path": snap_rel,
+                                    "mode": "100644",
+                                    "type": "blob",
+                                    "sha": remote_sha,
+                                }
+                            )
+                            print(f"[3/6] Uzak repodaki daha güncel {snap_rel} korunuyor.")
+                    except Exception:
+                        pass
 
             bl_resp = client.get(f"{repo_url}/contents/data/user_blocklist.json?ref={default_branch}")
             if bl_resp.status_code == 200:
@@ -468,8 +471,7 @@ def deploy(repo_name: str, token: str, root: Path, private: bool = False) -> int
             }
 
         tree_entries: list[dict[str, str]] = []
-        if preserve_remote_snapshot is not None:
-            tree_entries.append(preserve_remote_snapshot)
+        tree_entries.extend(preserved_remote_snapshots)
         if preserve_remote_blocklist is not None:
             tree_entries.append(preserve_remote_blocklist)
         with ThreadPoolExecutor(max_workers=8) as pool:

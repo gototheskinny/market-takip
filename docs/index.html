@@ -246,6 +246,7 @@
     }
     .m-bim { background: #dc2626; color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.45); }
     .m-migros { background: rgba(249, 115, 22, 0.2); color: #fdba74; border: 1px solid rgba(249, 115, 22, 0.35); }
+    .m-migroshemen { background: #c2410c; color: #ffffff; border: 1px solid #fb923c; }
     .m-sok { background: rgba(234, 179, 8, 0.2); color: #fde047; border: 1px solid rgba(234, 179, 8, 0.35); }
     .m-a101 { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
     .m-yunus { background: rgba(236, 72, 153, 0.18); color: #f9a8d4; border: 1px solid rgba(236, 72, 153, 0.35); }
@@ -594,7 +595,7 @@
       const BLOCKLIST_REPO_PATH = "data/user_blocklist.json";
       const REPO_KEY = "mkt_gh_repo_v1";
       const PAT_KEY = "mkt_gh_pat_v1";
-      const MARKETS = ["Tümü", "BİM", "ŞOK", "Migros", "A101", "Getir", "GetirBüyük", "Yunus Online", "Tarım Kredi Koop"];
+      const MARKETS = ["Tümü", "BİM", "ŞOK", "Migros", "Migros Hemen", "A101", "Getir", "GetirBüyük", "Yunus Online", "Tarım Kredi Koop"];
 
       let appData = null;
       let activeTab = "featured";
@@ -1144,8 +1145,10 @@
 
       function marketClass(m) {
         const low = trLower(m);
+        const fold = trFold(m);
         if (low.includes("bim") || low.includes("bım")) return "m-bim";
-        if (low.includes("migros")) return "m-migros";
+        if (fold.includes("migros hemen") || fold.includes("migroshemen") || fold.includes("migros-hemen") || fold.includes("migros_hemen")) return "m-migroshemen";
+        if (fold.includes("migros")) return "m-migros";
         if (low.includes("şok") || low.includes("sok")) return "m-sok";
         if (low.includes("a101")) return "m-a101";
         if (low.includes("yunus")) return "m-yunus";

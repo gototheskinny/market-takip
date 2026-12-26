@@ -43,7 +43,7 @@ PYTHON_BIN="$(command -v python)"
 "$PYTHON_BIN" "$REPO_DIR/scripts/sync_yunus.py" --push
 
 echo "[5/5] Günlük 08:15 ve 17:15 zamanlanmış eşitleme kuruluyor..."
-CRON_LINE="15 8,17 * * * cd "$REPO_DIR" && "$PYTHON_BIN" scripts/sync_yunus.py --push >> "$HOME/yunus_sync.log" 2>&1"
+CRON_LINE="15 8,17 * * * cd \"$REPO_DIR\" && \"$PYTHON_BIN\" scripts/sync_yunus.py --push >> \"$HOME/yunus_sync.log\" 2>&1"
 EXISTING_CRON=$(crontab -l 2>/dev/null || true)
 FILTERED_CRON=$(printf '%s\n' "$EXISTING_CRON" | grep -v "scripts/sync_yunus.py" || true)
 {
@@ -61,3 +61,8 @@ chmod +x "$HOME/.termux/boot/start-yunus-cron.sh"
 
 pgrep -x crond >/dev/null || crond
 echo "Kurulum tamamlandı! Log dosyası: $HOME/yunus_sync.log"
+if [ -f /data/adb/service.d/90-market-takip-cron.sh ]; then
+  echo "Bilgi: Root/Magisk boot servisi mevcut (/data/adb/service.d/90-market-takip-cron.sh) — her açılışta crond ve Doze istisnası otomatik korunur."
+else
+  echo "Not (Root/Magisk cihazlar): Termux:Boot olmadan her açılışta crond başlatmak için /data/adb/service.d/90-market-takip-cron.sh kurulu olmalıdır."
+fi
