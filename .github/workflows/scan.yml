@@ -129,11 +129,32 @@ jobs:
         run: |
           git config user.name "market-takip-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add docs/data.json
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: update deals data"
-            git pull --rebase origin main
-            git push origin main
+          if ! git diff --quiet -- docs/data.json; then
+            cp docs/data.json /tmp/new_data.json
+            git checkout -- docs/data.json
+            PUSHED=false
+            for attempt in 1 2 3; do
+              git fetch origin main
+              git reset --hard origin/main
+              cp /tmp/new_data.json docs/data.json
+              git add docs/data.json
+              if git diff --cached --quiet; then
+                PUSHED=true
+                break
+              fi
+              git commit -m "chore: update deals data"
+              if git push origin main; then
+                PUSHED=true
+                break
+              fi
+              echo "Push yarışı oluştu (deneme ${attempt}/3), yeniden deneniyor..."
+              sleep 3
+            done
+            rm -f /tmp/new_data.json
+            if [ "$PUSHED" != "true" ]; then
+              echo "HATA: docs/data.json 3 denemede de yayınlanamadı."
+              exit 1
+            fi
           fi
 
       - name: Günlük raporu sakla

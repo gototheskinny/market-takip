@@ -693,6 +693,13 @@ class TestMatcherAndVision(unittest.TestCase):
             "docs/data.json",
         ):
             self.assertIn(token, step_text)
+        # Publish step uses conflict-free fetch + reset retry loop (no fragile pull --rebase)
+        pub_steps = [s for s in steps if s.get("name") == "Güncel JSON verisini yayınla"]
+        self.assertEqual(len(pub_steps), 1)
+        pub_run = str(pub_steps[0].get("run") or "")
+        self.assertIn("git fetch origin main", pub_run)
+        self.assertIn("git reset --hard origin/main", pub_run)
+        self.assertNotIn("git pull --rebase", pub_run)
 
     def test_vision_no_key_and_cache_dedup(self) -> None:
         class DummyHttp:
@@ -1352,21 +1359,31 @@ class TestMatcherAndVision(unittest.TestCase):
         snap_path.write_text(json.dumps(stale_payload), encoding="utf-8")
         self.assertIsNone(load_yunus_snapshot(snap_path, max_age_hours=30, today=today))
 
-        # extract_queries_from_web_data skips Yunus Online and deduplicates
+        # extract_queries_from_web_data prioritizes featured, skips Yunus Online, and deduplicates
         web_data = {
             "deals": {
+                "featured": [
+                    {"market": "BİM", "brand": "Tadelle", "product_name": "Tadelle Çikolatalı Gofret 28 g"},
+                    {"market": "Yunus Online", "brand": "Twix", "product_name": "Twix 50 g"},
+                ],
                 "extreme": [
                     {"market": "Yunus Online", "brand": "Snickers", "product_name": "Snickers 50 g"},
                     {"market": "Migros", "brand": "Haribo", "product_name": "Haribo Altın Ayıcık 130 g"},
                     {"market": "BİM", "brand": "Haribo", "product_name": "Haribo Altın Ayıcık 160 g"},
+                    {"market": "A101", "brand": "Tadelle", "product_name": "Tadelle Çikolatalı Gofret 30 g"},
                 ],
                 "normal": [
                     {"market": "ŞOK", "brand": "Milka", "product_name": "Milka Çilekli 300 g"},
                 ],
-                "upcoming": [],
+                "upcoming": [
+                    {"market": "BİM", "brand": "Oreo", "product_name": "Oreo Bisküvi 154 g"},
+                ],
             }
         }
-        self.assertEqual(extract_queries_from_web_data(web_data, max_queries=10), ["haribo altin", "milka cilekli"])
+        self.assertEqual(
+            extract_queries_from_web_data(web_data, max_queries=10),
+            ["tadelle", "haribo altin", "milka cilekli", "oreo biskuvi"],
+        )
 
         # push_snapshot_to_github handles 409 Conflict retry once
         class DummyGitHubClient:

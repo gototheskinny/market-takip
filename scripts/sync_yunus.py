@@ -75,7 +75,7 @@ def extract_queries_from_web_data(
     if not isinstance(deals, dict):
         return []
     combined: list[dict[str, Any]] = []
-    for bucket in ("extreme", "normal", "upcoming"):
+    for bucket in ("featured", "extreme", "normal", "upcoming"):
         items = deals.get(bucket) or []
         if isinstance(items, list):
             combined.extend(x for x in items if isinstance(x, dict))
