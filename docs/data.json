@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-26T17:23:37",
-  "generated_label": "26.12.2026 17:23",
+  "generated_at": "2026-12-26T22:20:18",
+  "generated_label": "26.12.2026 22:20",
   "location": "Çankırı Merkez",
   "counts": {
     "featured": 20,
     "ending_today": 0,
     "extreme": 41,
-    "yetersiz": 96,
+    "yetersiz": 97,
     "normal": 0,
     "upcoming": 11,
     "other": 22,
-    "zayif": 256
+    "zayif": 264
   },
   "markets": [
     {
@@ -19,26 +19,26 @@
       "status": "OK",
       "raw_count": 347,
       "kept_count": 15,
-      "duration_sec": 6.0,
+      "duration_sec": 6.3,
       "note": "6 aktif/gelecek sekme tarandı"
     },
     {
       "market": "BİM",
       "source": "indirimcipanda.com",
       "status": "OK",
-      "raw_count": 24,
+      "raw_count": 0,
       "kept_count": 0,
-      "duration_sec": 3.1,
-      "note": "6 broşür tarandı (4 önbellekten), 0 afiş görseli tespit edildi"
+      "duration_sec": 1.0,
+      "note": "6 broşür tarandı (6 önbellekten), 0 afiş görseli tespit edildi"
     },
     {
       "market": "A101",
       "source": "indirimcipanda.com",
       "status": "OK",
-      "raw_count": 26,
+      "raw_count": 24,
       "kept_count": 24,
-      "duration_sec": 2.5,
-      "note": "6 broşür tarandı (5 önbellekten), 14 afiş görseli tespit edildi, Vision: 24 ürün (1 yeni / 13 önbellek afiş)"
+      "duration_sec": 0.5,
+      "note": "6 broşür tarandı (6 önbellekten), 14 afiş görseli tespit edildi, Vision: 24 ürün (0 yeni / 14 önbellek afiş)"
     },
     {
       "market": "ŞOK",
@@ -46,8 +46,8 @@
       "status": "OK",
       "raw_count": 13,
       "kept_count": 13,
-      "duration_sec": 1.8,
-      "note": "6 broşür tarandı (5 önbellekten), 12 afiş görseli tespit edildi, Vision: 13 ürün (1 yeni / 11 önbellek afiş)"
+      "duration_sec": 1.0,
+      "note": "6 broşür tarandı (6 önbellekten), 12 afiş görseli tespit edildi, Vision: 13 ürün (0 yeni / 12 önbellek afiş)"
     },
     {
       "market": "Tarım Kredi Koop",
@@ -55,7 +55,7 @@
       "status": "OK",
       "raw_count": 9,
       "kept_count": 9,
-      "duration_sec": 0.4,
+      "duration_sec": 0.9,
       "note": "5 broşür tarandı (5 önbellekten), 15 afiş görseli tespit edildi, Vision: 9 ürün (0 yeni / 15 önbellek afiş)"
     },
     {
@@ -64,7 +64,7 @@
       "status": "OK",
       "raw_count": 0,
       "kept_count": 0,
-      "duration_sec": 1.0,
+      "duration_sec": 0.7,
       "note": "2 broşür tarandı (2 önbellekten), 0 afiş görseli tespit edildi"
     },
     {
@@ -73,8 +73,8 @@
       "status": "OK",
       "raw_count": 3,
       "kept_count": 3,
-      "duration_sec": 2.3,
-      "note": "6 broşür tarandı (5 önbellekten), 17 afiş görseli tespit edildi, Vision: 3 ürün (1 yeni / 16 önbellek afiş)"
+      "duration_sec": 1.0,
+      "note": "6 broşür tarandı (6 önbellekten), 17 afiş görseli tespit edildi, Vision: 3 ürün (0 yeni / 17 önbellek afiş)"
     },
     {
       "market": "Yunus Online",
@@ -83,7 +83,7 @@
       "raw_count": 232,
       "kept_count": 129,
       "duration_sec": 0.0,
-      "note": "TR cihaz snapshot (0.0s önce) — 8 kategori + 1 kampanya tarandı (baz + indirim karşılaştırma)"
+      "note": "TR cihaz snapshot (4.9s önce) — 8 kategori + 1 kampanya tarandı (baz + indirim karşılaştırma)"
     },
     {
       "market": "marketfiyati (Çankırı)",
@@ -91,7 +91,7 @@
       "status": "OK",
       "raw_count": 40,
       "kept_count": 20,
-      "duration_sec": 9.0,
+      "duration_sec": 8.8,
       "note": "Çankırı zincir filtresi aktif (CarrefourSA/Hakmar hariç); 20 ürün (0 API hatası)"
     },
     {
@@ -101,7 +101,7 @@
       "raw_count": 331,
       "kept_count": 101,
       "duration_sec": 0.0,
-      "note": "TR cihaz snapshot (0.0s önce) — 4 REST görünümü (12 sayfa) tarandı"
+      "note": "TR cihaz snapshot (4.9s önce) — 4 REST görünümü (12 sayfa) tarandı"
     },
     {
       "market": "Migros Hemen",
@@ -110,7 +110,7 @@
       "raw_count": 185,
       "kept_count": 64,
       "duration_sec": 0.0,
-      "note": "TR cihaz snapshot (0.0s önce) — 3 REST görünümü (7 sayfa) tarandı"
+      "note": "TR cihaz snapshot (4.9s önce) — 3 REST görünümü (7 sayfa) tarandı"
     },
     {
       "market": "ŞOK",
@@ -118,63 +118,63 @@
       "status": "OK",
       "raw_count": 80,
       "kept_count": 33,
-      "duration_sec": 10.6,
+      "duration_sec": 10.5,
       "note": "Cepte ŞOK indirim taraması tamamlandı"
     }
   ],
   "vision": {
     "model": "gemini-3.1-flash-lite",
-    "cache_hits": 55,
-    "api_calls": 1,
+    "cache_hits": 58,
+    "api_calls": 0,
     "errors": 0,
     "last_error": ""
   },
   "a101_app": {
-    "status": "OK",
+    "status": "CACHED",
     "queries_requested": 11,
     "queries_done": 11,
     "offers_found": 7,
     "duration_sec": 44.9,
-    "note": "11/11 sorgu, 7 ürün"
+    "note": "62 sorgu önbellekte (11/11 sorgu, 7 ürün)"
   },
   "getir_app": {
     "status": "OK",
-    "queries_requested": 22,
-    "queries_done": 22,
-    "offers_found": 30,
-    "duration_sec": 162.0,
+    "queries_requested": 80,
+    "queries_done": 80,
+    "offers_found": 178,
+    "duration_sec": 633.9,
     "address": "Çankırı Merkez",
-    "delivery_eta": "TVS: 20-30 dk",
+    "delivery_eta": "TVS: 15-20 dk",
     "campaigns_count": 14,
-    "note": "Getir: 11/11 sorgu, 13 ürün, 1 stok yok, 0 kampanya | GetirBüyük: 11/11 sorgu, 17 ürün, 1 stok yok, 0 kampanya",
+    "note": "Getir: 40/40 sorgu, 87 ürün, 13 stok yok, 6 kampanya | GetirBüyük: 40/40 sorgu, 91 ürün, 13 stok yok, 7 kampanya",
     "services": {
       "getir": {
         "service": "getir",
         "market": "Getir",
         "status": "OK",
-        "queries_requested": 11,
-        "queries_done": 11,
-        "offers_found": 13,
-        "duration_sec": 82.5,
+        "queries_requested": 40,
+        "queries_done": 40,
+        "offers_found": 87,
+        "duration_sec": 316.7,
         "address": "Çankırı Merkez",
-        "delivery_eta": "TVS: 20-30 dk",
+        "delivery_eta": "TVS: 15-20 dk",
         "campaigns_count": 6,
         "unavailable_reason": "",
-        "note": "11/11 sorgu, 13 ürün, 1 stok yok, 0 kampanya"
+        "note": "40/40 sorgu, 87 ürün, 13 stok yok, 6 kampanya"
       },
       "getirbuyuk": {
         "service": "getirbuyuk",
         "market": "GetirBüyük",
         "status": "OK",
-        "queries_requested": 11,
-        "queries_done": 11,
-        "offers_found": 17,
-        "duration_sec": 79.5,
+        "queries_requested": 40,
+        "queries_done": 40,
+        "offers_found": 91,
+        "duration_sec": 317.2,
         "address": "Çankırı Merkez",
         "delivery_eta": "TVS: 45-60 dk",
         "campaigns_count": 8,
         "unavailable_reason": "",
-        "note": "11/11 sorgu, 17 ürün, 1 stok yok, 0 kampanya"
+        "note": "40/40 sorgu, 91 ürün, 13 stok yok, 7 kampanya"
       }
     }
   },
@@ -377,13 +377,13 @@
     {
       "service": "getirbuyuk",
       "market": "GetirBüyük",
-      "title": "Sepetin Büyüdükçe İndirimlerin Artsın",
-      "kind": "BASKET_DISCOUNT",
+      "title": "Backhaus ürünlerinde 2.si %50 indirimli",
+      "kind": "PRODUCT",
       "free_delivery": false,
       "min_basket": null,
       "discount_tl": null,
-      "discount_pct": null,
-      "condition": "Sepet tutarına göre kademeli indirim",
+      "discount_pct": 50,
+      "condition": "2.si %50 indirimli",
       "valid_text": "",
       "address": "Çankırı Merkez",
       "delivery_eta": "TVS: 45-60 dk",
@@ -407,14 +407,13 @@
   },
   "filtered": {
     "boycott_ulker_yildiz": 17,
-    "excluded_brand": 3,
-    "excluded_category": 61,
+    "excluded_brand": 2,
+    "excluded_category": 52,
     "excluded_junk_pl": 11,
-    "excluded_nut_seed": 11,
+    "excluded_nut_seed": 10,
     "excluded_plain_biscuit": 2,
     "excluded_torku": 2,
-    "excluded_tub_ice_cream": 1,
-    "not_snack": 277,
+    "not_snack": 263,
     "user_blocked_brand": 4
   },
   "deals": {
@@ -788,7 +787,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "a101-app://search?q=haribo%20jelly",
+        "url": "a101-app://search?q=haribo%20miami",
         "cheapest_rival_market": "ŞOK",
         "cheapest_rival_unit_price": 65.0,
         "cheapest_rival_tl_per_kg": 541.67,
@@ -1806,7 +1805,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "a101-app://search?q=haribo%20jelly",
+        "url": "a101-app://search?q=haribo%20miami",
         "cheapest_rival_market": "ŞOK",
         "cheapest_rival_unit_price": 65.0,
         "cheapest_rival_tl_per_kg": 541.67,
@@ -2770,7 +2769,42 @@
         "interest_tag": ""
       },
       {
-        "id": "6:BİM:toffifee_karamel_dolgulu_findikli_cikolata__200:CASH_SINGLE",
+        "id": "6:BİM:kent_boringer_karbonat__1000:CASH_SINGLE",
+        "market": "BİM",
+        "source": "marketfiyati.org.tr (arama)",
+        "product_name": "Kent Boringer Karbonat 1 Kg",
+        "brand": "Kent Boringer",
+        "effective_unit_price": 55.0,
+        "checkout_price": 55.0,
+        "regular_price": null,
+        "gram_or_ml": 1000.0,
+        "unit_kind": "g",
+        "tl_per_kg_or_l": 55.0,
+        "discount_pct_own": null,
+        "condition_type": "CASH_SINGLE",
+        "condition_label_tr": "Tekli Peşin",
+        "condition_text": "",
+        "status": "ACTIVE",
+        "valid_from": null,
+        "valid_to": null,
+        "url": "https://marketfiyati.org.tr/detay/21TC",
+        "cheapest_rival_market": "A101",
+        "cheapest_rival_unit_price": 75.0,
+        "cheapest_rival_tl_per_kg": 75.0,
+        "diff_pct": -26.7,
+        "history_avg_tl_per_kg": null,
+        "history_min_tl_per_kg": null,
+        "history_diff_pct": null,
+        "is_historic_low": false,
+        "history_source": "",
+        "note": "",
+        "upcoming_verdict": "",
+        "tier": "YETERSIZ",
+        "is_featured": false,
+        "interest_tag": ""
+      },
+      {
+        "id": "7:BİM:toffifee_karamel_dolgulu_findikli_cikolata__200:CASH_SINGLE",
         "market": "BİM",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Toffifee Karamel Dolgulu Fındıklı Çikolata 200 Gr",
@@ -2805,7 +2839,7 @@
         "interest_tag": ""
       },
       {
-        "id": "7:Migros:rivos_aci_eksi_bugday_cipsi__56:CARD_REQUIRED",
+        "id": "8:Migros:rivos_aci_eksi_bugday_cipsi__56:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Rivos Acı Ekşi Buğday Cipsi 56 G",
@@ -2840,7 +2874,7 @@
         "interest_tag": ""
       },
       {
-        "id": "8:Migros:rivos_yogurtlu_mevsim_yesillikli_bugday_cipsi__56:CARD_REQUIRED",
+        "id": "9:Migros:rivos_yogurtlu_mevsim_yesillikli_bugday_cipsi__56:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Rivos Yoğurtlu Mevsim Yeşillikli Buğday Cipsi 56 G",
@@ -2875,7 +2909,7 @@
         "interest_tag": ""
       },
       {
-        "id": "9:Migros:rivos_biftek_bugday_cipsi__56:CARD_REQUIRED",
+        "id": "10:Migros:rivos_biftek_bugday_cipsi__56:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Rivos Biftek Buğday Cipsi 56 G",
@@ -2910,7 +2944,7 @@
         "interest_tag": ""
       },
       {
-        "id": "10:Migros:yayla_hitos_freestyle_deniz_tuzu_patates__60:CARD_REQUIRED",
+        "id": "11:Migros:yayla_hitos_freestyle_deniz_tuzu_patates__60:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Yayla Hitos Freestyle Deniz Tuzu Patates Çerez 60 G",
@@ -2945,7 +2979,7 @@
         "interest_tag": ""
       },
       {
-        "id": "11:Migros:dovido_turna_yemisi_cranberry__100:CARD_REQUIRED",
+        "id": "12:Migros:dovido_turna_yemisi_cranberry__100:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Dovido Turna Yemişi (Cranberry) 100 G",
@@ -2980,7 +3014,7 @@
         "interest_tag": ""
       },
       {
-        "id": "12:Migros:yayla_hitos_yogurt_mevsim_yesillikleri_cesnili__100:CARD_REQUIRED",
+        "id": "13:Migros:yayla_hitos_yogurt_mevsim_yesillikleri_cesnili__100:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Yayla Hitos Yoğurt Mevsim Yeşillikleri Çeşnili Patates Cips 100 G",
@@ -3015,7 +3049,7 @@
         "interest_tag": ""
       },
       {
-        "id": "13:A101:freedo_dolce__100:CASH_SINGLE",
+        "id": "14:A101:freedo_dolce__100:CASH_SINGLE",
         "market": "A101",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Freedo Dolce",
@@ -3050,7 +3084,7 @@
         "interest_tag": ""
       },
       {
-        "id": "14:A101:freedo_dolce_classic__100:CASH_SINGLE",
+        "id": "15:A101:freedo_dolce_classic__100:CASH_SINGLE",
         "market": "A101",
         "source": "A101 Uygulama (Android)",
         "product_name": "Freedo Dolce Classic 100 ml",
@@ -3085,7 +3119,7 @@
         "interest_tag": ""
       },
       {
-        "id": "15:A101:freedo_dolce_karadut__100:CASH_SINGLE",
+        "id": "16:A101:freedo_dolce_karadut__100:CASH_SINGLE",
         "market": "A101",
         "source": "A101 Uygulama (Android)",
         "product_name": "Freedo Dolce Karadut 100 ml",
@@ -3120,7 +3154,7 @@
         "interest_tag": ""
       },
       {
-        "id": "16:A101:freedo_dolce_beyaz__100:CASH_SINGLE",
+        "id": "17:A101:freedo_dolce_beyaz__100:CASH_SINGLE",
         "market": "A101",
         "source": "A101 Uygulama (Android)",
         "product_name": "Freedo Dolce Beyaz 100 ml",
@@ -3155,7 +3189,7 @@
         "interest_tag": ""
       },
       {
-        "id": "17:Migros:pakmaya_karamelli_sos__300:CARD_REQUIRED",
+        "id": "18:Migros:pakmaya_karamelli_sos__300:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr (arama)",
         "product_name": "Pakmaya Karamelli Sos 300 G",
@@ -3190,7 +3224,7 @@
         "interest_tag": ""
       },
       {
-        "id": "18:Migros:lay_klasik_boy__193:MULTI_BUY",
+        "id": "19:Migros:lay_klasik_boy__193:MULTI_BUY",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Lay's Klasik Mega Boy 193 G",
@@ -3225,7 +3259,7 @@
         "interest_tag": ""
       },
       {
-        "id": "19:Migros Hemen:la_vache_qui_rit_surulebilir_lor__150:CARD_REQUIRED",
+        "id": "20:Migros Hemen:la_vache_qui_rit_surulebilir_lor__150:CARD_REQUIRED",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen (arama)",
         "product_name": "La Vache Qui Rit Sürülebilir Lor Peyniri 150 G",
@@ -3260,7 +3294,7 @@
         "interest_tag": ""
       },
       {
-        "id": "20:A101:freedo_vini_gold_kaymakli_yarim_yagli__1000:CASH_SINGLE",
+        "id": "21:A101:freedo_vini_gold_kaymakli_yarim_yagli__1000:CASH_SINGLE",
         "market": "A101",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Freedo Vini Gold Kaymaklı Yarım Yağlı Dondurma",
@@ -3295,7 +3329,7 @@
         "interest_tag": ""
       },
       {
-        "id": "21:Migros:cipso_tube_eksi_krema_ve_sogan__160:CARD_REQUIRED",
+        "id": "22:Migros:cipso_tube_eksi_krema_ve_sogan__160:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Cipso Tube Ekşi Krema Ve Soğan Aromalı Cips 160 G",
@@ -3330,7 +3364,7 @@
         "interest_tag": ""
       },
       {
-        "id": "22:ŞOK:funchos_patates_cipsi_kese_kagidi__250:CASH_SINGLE",
+        "id": "23:ŞOK:funchos_patates_cipsi_kese_kagidi__250:CASH_SINGLE",
         "market": "ŞOK",
         "source": "sokmarket.com.tr",
         "product_name": "Funchos Patates Cipsi Kese Kağıdı 250 g",
@@ -3365,7 +3399,7 @@
         "interest_tag": ""
       },
       {
-        "id": "23:ŞOK:funchos_popcorn_cipsi_kese_kagidinda__150:CASH_SINGLE",
+        "id": "24:ŞOK:funchos_popcorn_cipsi_kese_kagidinda__150:CASH_SINGLE",
         "market": "ŞOK",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Funchos Popcorn Cipsi Kese Kağıdında",
@@ -3400,7 +3434,7 @@
         "interest_tag": ""
       },
       {
-        "id": "24:ŞOK:bounty_hindistan_cevizli_cikolata__57:CASH_SINGLE",
+        "id": "25:ŞOK:bounty_hindistan_cevizli_cikolata__57:CASH_SINGLE",
         "market": "ŞOK",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Bounty Hindistan Cevizli Çikolata",
@@ -3435,7 +3469,7 @@
         "interest_tag": ""
       },
       {
-        "id": "25:Migros Hemen:huub_ahsap_desenli_aski_lu__unk:CARD_REQUIRED",
+        "id": "26:Migros Hemen:huub_ahsap_desenli_aski_lu__unk:CARD_REQUIRED",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen (arama)",
         "product_name": "Huub Ahşap Desenli Askı 3'lü",
@@ -3470,7 +3504,7 @@
         "interest_tag": ""
       },
       {
-        "id": "26:Migros Hemen:haribo_crazy_crunchies__65:CARD_REQUIRED",
+        "id": "27:Migros Hemen:haribo_crazy_crunchies__65:CARD_REQUIRED",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen",
         "product_name": "Haribo Crazy Crunchies 65 G",
@@ -3505,7 +3539,7 @@
         "interest_tag": ""
       },
       {
-        "id": "27:A101:freedo_vini__1500:CASH_SINGLE",
+        "id": "28:A101:freedo_vini__1500:CASH_SINGLE",
         "market": "A101",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Freedo Vini 1500 ml",
@@ -3540,7 +3574,7 @@
         "interest_tag": ""
       },
       {
-        "id": "28:A101:freedo_vini__1000:CASH_SINGLE",
+        "id": "29:A101:freedo_vini__1000:CASH_SINGLE",
         "market": "A101",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Freedo Vini 1000 ml",
@@ -3575,7 +3609,7 @@
         "interest_tag": ""
       },
       {
-        "id": "29:Yunus Online:kinder_sut_dilimi__28:CASH_SINGLE",
+        "id": "30:Yunus Online:kinder_sut_dilimi__28:CASH_SINGLE",
         "market": "Yunus Online",
         "source": "yunusonline.com",
         "product_name": "KİNDER SÜT DİLİMİ 28 GR",
@@ -3610,7 +3644,7 @@
         "interest_tag": ""
       },
       {
-        "id": "30:A101:haribo_altin_ayicik_yumusak_seker__130:CASH_SINGLE",
+        "id": "31:A101:haribo_altin_ayicik_yumusak_seker__130:CASH_SINGLE",
         "market": "A101",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Haribo Altın Ayıcık Yumuşak Şeker 130 Gr",
@@ -3645,7 +3679,7 @@
         "interest_tag": ""
       },
       {
-        "id": "31:ŞOK:flipperz_hello_kitty_meyve_sekerleme__10:CASH_SINGLE",
+        "id": "32:ŞOK:flipperz_hello_kitty_meyve_sekerleme__10:CASH_SINGLE",
         "market": "ŞOK",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Flipperz Hello Kitty Meyve Aromalı Şekerleme 10 Gr",
@@ -3680,7 +3714,7 @@
         "interest_tag": ""
       },
       {
-        "id": "32:A101:freedo_fantastico__120:CASH_SINGLE",
+        "id": "33:A101:freedo_fantastico__120:CASH_SINGLE",
         "market": "A101",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Freedo Fantastico",
@@ -3715,7 +3749,7 @@
         "interest_tag": ""
       },
       {
-        "id": "33:BİM:osmanoglu_damak_tadi_ekler__240:CASH_SINGLE",
+        "id": "34:BİM:osmanoglu_damak_tadi_ekler__240:CASH_SINGLE",
         "market": "BİM",
         "source": "bim.com.tr",
         "product_name": "Osmanoğlu Damak Tadı Ekler 240 g",
@@ -3744,41 +3778,6 @@
         "is_historic_low": false,
         "history_source": "DB Geçmişi",
         "note": "Geçmiş ort. farkı: -10.5% · Kendi İndirimi (<%30) — Rakip Doğrulanamadı",
-        "upcoming_verdict": "",
-        "tier": "YETERSIZ",
-        "is_featured": false,
-        "interest_tag": ""
-      },
-      {
-        "id": "34:BİM:kent_boringer_karbonat__1000:CASH_SINGLE",
-        "market": "BİM",
-        "source": "marketfiyati.org.tr (arama)",
-        "product_name": "Kent Boringer Karbonat 1 Kg",
-        "brand": "Kent Boringer",
-        "effective_unit_price": 55.0,
-        "checkout_price": 55.0,
-        "regular_price": null,
-        "gram_or_ml": 1000.0,
-        "unit_kind": "g",
-        "tl_per_kg_or_l": 55.0,
-        "discount_pct_own": null,
-        "condition_type": "CASH_SINGLE",
-        "condition_label_tr": "Tekli Peşin",
-        "condition_text": "",
-        "status": "ACTIVE",
-        "valid_from": null,
-        "valid_to": null,
-        "url": "https://marketfiyati.org.tr/detay/21TC",
-        "cheapest_rival_market": "A101",
-        "cheapest_rival_unit_price": 69.5,
-        "cheapest_rival_tl_per_kg": 69.5,
-        "diff_pct": -20.9,
-        "history_avg_tl_per_kg": null,
-        "history_min_tl_per_kg": null,
-        "history_diff_pct": null,
-        "is_historic_low": false,
-        "history_source": "",
-        "note": "",
         "upcoming_verdict": "",
         "tier": "YETERSIZ",
         "is_featured": false,
@@ -5220,7 +5219,42 @@
         "interest_tag": ""
       },
       {
-        "id": "76:GetirBüyük:patos_acili_adet__unk:CASH_SINGLE",
+        "id": "76:GetirBüyük:haribo_hermione_granger__70:CASH_SINGLE",
+        "market": "GetirBüyük",
+        "source": "GetirBüyük Uygulama (Android)",
+        "product_name": "Haribo Hermione Granger 70 g",
+        "brand": "Haribo",
+        "effective_unit_price": 48.5,
+        "checkout_price": 48.5,
+        "regular_price": null,
+        "gram_or_ml": 70.0,
+        "unit_kind": "g",
+        "tl_per_kg_or_l": 692.86,
+        "discount_pct_own": null,
+        "condition_type": "CASH_SINGLE",
+        "condition_label_tr": "Tekli Peşin",
+        "condition_text": "",
+        "status": "ACTIVE",
+        "valid_from": null,
+        "valid_to": null,
+        "url": "getirbuyuk-app://search?q=haribo%20sirinler",
+        "cheapest_rival_market": "Getir",
+        "cheapest_rival_unit_price": 55.99,
+        "cheapest_rival_tl_per_kg": 799.86,
+        "diff_pct": -13.4,
+        "history_avg_tl_per_kg": null,
+        "history_min_tl_per_kg": null,
+        "history_diff_pct": null,
+        "is_historic_low": false,
+        "history_source": "",
+        "note": "",
+        "upcoming_verdict": "",
+        "tier": "YETERSIZ",
+        "is_featured": false,
+        "interest_tag": ""
+      },
+      {
+        "id": "77:GetirBüyük:patos_acili_adet__unk:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Patos Acılı  Paketi 2 Adet",
@@ -5255,7 +5289,7 @@
         "interest_tag": ""
       },
       {
-        "id": "77:BİM:artmac_makaron__135:CASH_SINGLE",
+        "id": "78:BİM:artmac_makaron__135:CASH_SINGLE",
         "market": "BİM",
         "source": "indirimcipanda.com",
         "product_name": "Artmac Makaron 135 g",
@@ -5290,7 +5324,7 @@
         "interest_tag": ""
       },
       {
-        "id": "78:Migros:toblerone_sutlu_cikolata__100:BASKET_THRESHOLD",
+        "id": "79:Migros:toblerone_sutlu_cikolata__100:BASKET_THRESHOLD",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Toblerone Sütlü Çikolata 100 G",
@@ -5325,7 +5359,7 @@
         "interest_tag": ""
       },
       {
-        "id": "79:Migros:toblerone_bitter_cikolata__100:BASKET_THRESHOLD",
+        "id": "80:Migros:toblerone_bitter_cikolata__100:BASKET_THRESHOLD",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Toblerone Bitter Çikolata 100 G",
@@ -5360,7 +5394,7 @@
         "interest_tag": ""
       },
       {
-        "id": "80:Migros:toblerone_uzum_ve_kuruyemisli_cikolata__100:BASKET_THRESHOLD",
+        "id": "81:Migros:toblerone_uzum_ve_kuruyemisli_cikolata__100:BASKET_THRESHOLD",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Toblerone Üzüm ve Kuruyemişli Çikolata 100 G",
@@ -5395,7 +5429,7 @@
         "interest_tag": ""
       },
       {
-        "id": "81:Migros:toblerone_bitter__100:CASH_SINGLE",
+        "id": "82:Migros:toblerone_bitter__100:CASH_SINGLE",
         "market": "Migros",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Toblerone Bitter 100 Gr",
@@ -5430,7 +5464,7 @@
         "interest_tag": ""
       },
       {
-        "id": "82:Migros:toblerone_cikolata_sutlu__100:CASH_SINGLE",
+        "id": "83:Migros:toblerone_cikolata_sutlu__100:CASH_SINGLE",
         "market": "Migros",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Toblerone Çikolata Sütlü 100 Gr",
@@ -5465,7 +5499,7 @@
         "interest_tag": ""
       },
       {
-        "id": "83:GetirBüyük:patos_sticks_mexican_chili__105:CASH_SINGLE",
+        "id": "84:GetirBüyük:patos_sticks_mexican_chili__105:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Patos Sticks Mexican Chili 3 x 35 g",
@@ -5500,7 +5534,7 @@
         "interest_tag": ""
       },
       {
-        "id": "84:BİM:haribo_eksi_mix_yumusak_seker_tas__400:CASH_SINGLE",
+        "id": "85:BİM:haribo_eksi_mix_yumusak_seker_tas__400:CASH_SINGLE",
         "market": "BİM",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Haribo Ekşi Mix Yumuşak Şeker Tas 400 Gr",
@@ -5535,7 +5569,7 @@
         "interest_tag": ""
       },
       {
-        "id": "85:A101:kent_tofita_bogurtlen_stick__47:CASH_SINGLE",
+        "id": "86:A101:kent_tofita_bogurtlen_stick__47:CASH_SINGLE",
         "market": "A101",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Kent Tofita Böğürtlen Stick 47 Gr",
@@ -5570,7 +5604,7 @@
         "interest_tag": ""
       },
       {
-        "id": "86:A101:kent_tofita_portakal_yumusak_seker__47:CASH_SINGLE",
+        "id": "87:A101:kent_tofita_portakal_yumusak_seker__47:CASH_SINGLE",
         "market": "A101",
         "source": "marketfiyati.org.tr (arama)",
         "product_name": "Kent Tofita Portakal Yumuşak Şeker 47 Gr",
@@ -5605,7 +5639,7 @@
         "interest_tag": ""
       },
       {
-        "id": "87:GetirBüyük:eti_browni_gold_cikolatali__225:CASH_SINGLE",
+        "id": "88:GetirBüyük:eti_browni_gold_cikolatali__225:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Eti Browni Gold Çikolatalı 5 x 45 g",
@@ -5640,7 +5674,7 @@
         "interest_tag": ""
       },
       {
-        "id": "88:GetirBüyük:kahve_dunyasi_gofrik_fistikli_sutlu__99:CASH_SINGLE",
+        "id": "89:GetirBüyük:kahve_dunyasi_gofrik_fistikli_sutlu__99:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Kahve Dünyası Gofrik Fıstıklı Sütlü 3 x 33 g",
@@ -5675,7 +5709,7 @@
         "interest_tag": ""
       },
       {
-        "id": "89:GetirBüyük:lay_baharatli_super_boy__125:CASH_SINGLE",
+        "id": "90:GetirBüyük:lay_baharatli_super_boy__125:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Lay's Baharatlı Süper Boy 125 g",
@@ -5710,7 +5744,7 @@
         "interest_tag": ""
       },
       {
-        "id": "90:GetirBüyük:la_lorraine_berliner_urun__unk:CASH_SINGLE",
+        "id": "91:GetirBüyük:la_lorraine_berliner_urun__unk:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "La Lorraine Berliner Paketi 4 Ürün",
@@ -5745,7 +5779,7 @@
         "interest_tag": ""
       },
       {
-        "id": "91:A101:raffaello_hindistan_cevizli_beyaz_cikolata__150:CASH_SINGLE",
+        "id": "92:A101:raffaello_hindistan_cevizli_beyaz_cikolata__150:CASH_SINGLE",
         "market": "A101",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Raffaello Hindistan Cevizli Beyaz Çikolata",
@@ -5780,7 +5814,7 @@
         "interest_tag": ""
       },
       {
-        "id": "92:GetirBüyük:master_potato_bbq_soslu__160:CASH_SINGLE",
+        "id": "93:GetirBüyük:master_potato_bbq_soslu__160:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Master Potato BBQ Soslu 160 g",
@@ -5815,7 +5849,7 @@
         "interest_tag": ""
       },
       {
-        "id": "93:GetirBüyük:doritos_cerezza_ruffles_adet__unk:CASH_SINGLE",
+        "id": "94:GetirBüyük:doritos_cerezza_ruffles_adet__unk:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Doritos & Çerezza & Ruffles Paketi 4 Adet",
@@ -5850,7 +5884,7 @@
         "interest_tag": ""
       },
       {
-        "id": "94:Migros:duranlar_kaymak_rulo__150:CARD_REQUIRED",
+        "id": "95:Migros:duranlar_kaymak_rulo__150:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr (arama)",
         "product_name": "Duranlar Kaymak (Rulo) 150 G",
@@ -5885,7 +5919,7 @@
         "interest_tag": ""
       },
       {
-        "id": "95:Yunus Online:tadelle_maxinut_gofretli_findikli__32:CASH_SINGLE",
+        "id": "96:Yunus Online:tadelle_maxinut_gofretli_findikli__32:CASH_SINGLE",
         "market": "Yunus Online",
         "source": "yunusonline.com (arama)",
         "product_name": "TADELLE MAXINUT GOFRETLI FINDIKLI 32 GR",
@@ -7063,7 +7097,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "getir-app://search?q=lays%20cipsi",
+        "url": "getir-app://search?q=lays%20ruffles",
         "cheapest_rival_market": null,
         "cheapest_rival_unit_price": null,
         "cheapest_rival_tl_per_kg": null,
@@ -7887,7 +7921,42 @@
         "interest_tag": ""
       },
       {
-        "id": "23:A101:haribo_yumusak_seker_altin_ayicik_starmix__130:CASH_SINGLE",
+        "id": "23:Getir:jelibon_sour_patch_kids_tropikal__160:CASH_SINGLE",
+        "market": "Getir",
+        "source": "Getir Uygulama (Android)",
+        "product_name": "Jelibon Sour Patch Kids Tropikal 2 x 80 g",
+        "brand": "Jelibon",
+        "effective_unit_price": 112.5,
+        "checkout_price": 112.5,
+        "regular_price": 149.98,
+        "gram_or_ml": 160.0,
+        "unit_kind": "g",
+        "tl_per_kg_or_l": 703.12,
+        "discount_pct_own": 25.0,
+        "condition_type": "CASH_SINGLE",
+        "condition_label_tr": "Tekli Peşin",
+        "condition_text": "",
+        "status": "ACTIVE",
+        "valid_from": null,
+        "valid_to": null,
+        "url": "getir-app://search?q=jelibon%20sour",
+        "cheapest_rival_market": "A101",
+        "cheapest_rival_unit_price": 45.0,
+        "cheapest_rival_tl_per_kg": 281.25,
+        "diff_pct": 150.0,
+        "history_avg_tl_per_kg": 281.25,
+        "history_min_tl_per_kg": 281.25,
+        "history_diff_pct": 150.0,
+        "is_historic_low": false,
+        "history_source": "DB Geçmişi",
+        "note": "Geçmiş ort. farkı: +150.0%",
+        "upcoming_verdict": "",
+        "tier": "ZAYIF",
+        "is_featured": false,
+        "interest_tag": ""
+      },
+      {
+        "id": "24:A101:haribo_yumusak_seker_altin_ayicik_starmix__130:CASH_SINGLE",
         "market": "A101",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Haribo Yumuşak Şeker (Altın Ayıcık, Starmix, Chamallows)",
@@ -7922,7 +7991,7 @@
         "interest_tag": ""
       },
       {
-        "id": "24:Migros:doritos_taco_jalapeno_biberli_salsa_dip__114:CARD_REQUIRED",
+        "id": "25:Migros:doritos_taco_jalapeno_biberli_salsa_dip__114:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Doritos Taco 114 G + Jalapeno Biberli Salsa Dip Sos  50 G",
@@ -7957,7 +8026,7 @@
         "interest_tag": ""
       },
       {
-        "id": "25:Migros Hemen:doritos_taco_jalapeno_biberli_salsa_dip__114:CARD_REQUIRED",
+        "id": "26:Migros Hemen:doritos_taco_jalapeno_biberli_salsa_dip__114:CARD_REQUIRED",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen",
         "product_name": "Doritos Taco 114 G + Jalapeno Biberli Salsa Dip Sos  50 G",
@@ -7992,7 +8061,7 @@
         "interest_tag": ""
       },
       {
-        "id": "26:Migros Hemen:pukka_truf_mantarli_patates_cipsi__70:CARD_REQUIRED",
+        "id": "27:Migros Hemen:pukka_truf_mantarli_patates_cipsi__70:CARD_REQUIRED",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen",
         "product_name": "Pukka Trüf Mantarlı Patates Cipsi 70 G",
@@ -8027,7 +8096,7 @@
         "interest_tag": ""
       },
       {
-        "id": "27:Getir:haribo_eksii_miami__140:CASH_SINGLE",
+        "id": "28:Getir:haribo_eksii_miami__140:CASH_SINGLE",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Haribo Ekşii Miami 2 x 70 g",
@@ -8045,7 +8114,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "getir-app://search?q=haribo%20eksi",
+        "url": "getir-app://search?q=haribo%20miami",
         "cheapest_rival_market": "A101",
         "cheapest_rival_unit_price": 39.0,
         "cheapest_rival_tl_per_kg": 325.0,
@@ -8062,7 +8131,7 @@
         "interest_tag": ""
       },
       {
-        "id": "28:GetirBüyük:jelibon_sour_patch_kids__160:CASH_SINGLE",
+        "id": "29:GetirBüyük:jelibon_sour_patch_kids__160:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Jelibon Sour Patch Kids 2 x 80 g",
@@ -8097,7 +8166,7 @@
         "interest_tag": ""
       },
       {
-        "id": "29:GetirBüyük:jelibon_sour_patch_kids_tropikal__160:CASH_SINGLE",
+        "id": "30:GetirBüyük:jelibon_sour_patch_kids_tropikal__160:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Jelibon Sour Patch Kids Tropikal 2 x 80 g",
@@ -8132,7 +8201,7 @@
         "interest_tag": ""
       },
       {
-        "id": "30:GetirBüyük:jelibon_sour_patch_kids__240:CASH_SINGLE",
+        "id": "31:GetirBüyük:jelibon_sour_patch_kids__240:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Jelibon Sour Patch Kids 3 x 80 g",
@@ -8167,7 +8236,7 @@
         "interest_tag": ""
       },
       {
-        "id": "31:GetirBüyük:kent_jelibon_sour_patch_kids__480:CASH_SINGLE",
+        "id": "32:GetirBüyük:kent_jelibon_sour_patch_kids__480:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Kent Jelibon Sour Patch Kids 6 x 80 g",
@@ -8202,7 +8271,7 @@
         "interest_tag": ""
       },
       {
-        "id": "32:Migros:topzcorn_popcorn_cilekli__80:CARD_REQUIRED",
+        "id": "33:Migros:topzcorn_popcorn_cilekli__80:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Topzcorn Popcorn Çilekli 80 G",
@@ -8237,7 +8306,7 @@
         "interest_tag": ""
       },
       {
-        "id": "33:GetirBüyük:haribo_eksii_miami__210:CASH_SINGLE",
+        "id": "34:GetirBüyük:haribo_eksii_miami__210:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Haribo Ekşii Miami 3 x 70 g",
@@ -8255,7 +8324,7 @@
         "status": "ACTIVE",
         "valid_from": null,
         "valid_to": null,
-        "url": "getirbuyuk-app://search?q=haribo%20eksi",
+        "url": "getirbuyuk-app://search?q=haribo%20miami",
         "cheapest_rival_market": "A101",
         "cheapest_rival_unit_price": 39.0,
         "cheapest_rival_tl_per_kg": 325.0,
@@ -8272,7 +8341,7 @@
         "interest_tag": ""
       },
       {
-        "id": "34:GetirBüyük:haribo_eksii_miami__140:CASH_SINGLE",
+        "id": "35:GetirBüyük:haribo_eksii_miami__140:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Haribo Ekşii Miami 2 x 70 g",
@@ -8307,7 +8376,7 @@
         "interest_tag": ""
       },
       {
-        "id": "35:A101:haribo_mix_yumusak_seker_eksi__115:CASH_SINGLE",
+        "id": "36:A101:haribo_mix_yumusak_seker_eksi__115:CASH_SINGLE",
         "market": "A101",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Haribo Mix Yumuşak Şeker (Ekşi)",
@@ -8342,7 +8411,7 @@
         "interest_tag": ""
       },
       {
-        "id": "36:A101:haribo_mix_eksi_yumusak_seker__115:CASH_SINGLE",
+        "id": "37:A101:haribo_mix_eksi_yumusak_seker__115:CASH_SINGLE",
         "market": "A101",
         "source": "A101 Uygulama (Android)",
         "product_name": "Haribo Mix Ekşi Yumuşak Şeker 115 G",
@@ -8377,7 +8446,7 @@
         "interest_tag": ""
       },
       {
-        "id": "37:Getir:la_lorraine_cikolatali_kruvasan__65:MULTI_BUY",
+        "id": "38:Getir:la_lorraine_cikolatali_kruvasan__65:MULTI_BUY",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "La Lorraine Çikolatalı Kruvasan 65 g",
@@ -8412,7 +8481,7 @@
         "interest_tag": ""
       },
       {
-        "id": "38:Getir:haribo_eksii_miami__360:CASH_SINGLE",
+        "id": "39:Getir:haribo_eksii_miami__360:CASH_SINGLE",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Haribo Ekşii Miami 3 x 120 g",
@@ -8447,7 +8516,7 @@
         "interest_tag": ""
       },
       {
-        "id": "39:GetirBüyük:haribo_altin_ayicik__240:CASH_SINGLE",
+        "id": "40:GetirBüyük:haribo_altin_ayicik__240:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Haribo Altın Ayıcık 3 x 80 g",
@@ -8482,7 +8551,7 @@
         "interest_tag": ""
       },
       {
-        "id": "40:Getir:kahve_dunyasi_fistikli_gofrik__132:CASH_SINGLE",
+        "id": "41:Getir:kahve_dunyasi_fistikli_gofrik__132:CASH_SINGLE",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Kahve Dünyası Fıstıklı Gofrik 4 x 33 g",
@@ -8517,7 +8586,7 @@
         "interest_tag": ""
       },
       {
-        "id": "41:Migros:topzcorn_popcorn_limonlu__90:CARD_REQUIRED",
+        "id": "42:Migros:topzcorn_popcorn_limonlu__90:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Topzcorn Popcorn Limonlu 90 G",
@@ -8552,7 +8621,7 @@
         "interest_tag": ""
       },
       {
-        "id": "42:Getir:eti_browni_intense_mini__160:MULTI_BUY",
+        "id": "43:Getir:eti_browni_intense_mini__160:MULTI_BUY",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Eti Browni Intense Mini 160 g",
@@ -8587,7 +8656,7 @@
         "interest_tag": ""
       },
       {
-        "id": "43:GetirBüyük:haribo_eksii_miami__360:CASH_SINGLE",
+        "id": "44:GetirBüyük:haribo_eksii_miami__360:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Haribo Ekşii Miami 3 x 120 g",
@@ -8622,7 +8691,7 @@
         "interest_tag": ""
       },
       {
-        "id": "44:ŞOK:eti_browni_intense_findikli__48:CASH_SINGLE",
+        "id": "45:ŞOK:eti_browni_intense_findikli__48:CASH_SINGLE",
         "market": "ŞOK",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Eti Browni Intense Fındıklı",
@@ -8657,7 +8726,7 @@
         "interest_tag": ""
       },
       {
-        "id": "45:Getir:haribo_altin_ayicik__160:CASH_SINGLE",
+        "id": "46:Getir:haribo_altin_ayicik__160:CASH_SINGLE",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Haribo Altın Ayıcık 2 x 80 g",
@@ -8692,7 +8761,7 @@
         "interest_tag": ""
       },
       {
-        "id": "46:ŞOK:patos_rolls_aci_kirmizi_biber__135:CASH_SINGLE",
+        "id": "47:ŞOK:patos_rolls_aci_kirmizi_biber__135:CASH_SINGLE",
         "market": "ŞOK",
         "source": "sokmarket.com.tr",
         "product_name": "Patos Rolls Acı Kırmızı Biber Aromalı 135 g",
@@ -8727,7 +8796,7 @@
         "interest_tag": ""
       },
       {
-        "id": "47:ŞOK:patos_aci_baharat__135:CASH_SINGLE",
+        "id": "48:ŞOK:patos_aci_baharat__135:CASH_SINGLE",
         "market": "ŞOK",
         "source": "sokmarket.com.tr",
         "product_name": "Patos Acı Baharat Aromalı 135 g",
@@ -8762,7 +8831,7 @@
         "interest_tag": ""
       },
       {
-        "id": "48:Getir:jelibon_sour_patch_karpuz__80:MULTI_BUY",
+        "id": "49:Getir:jelibon_sour_patch_karpuz__80:MULTI_BUY",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Jelibon Sour Patch Karpuz 80 g",
@@ -8797,7 +8866,7 @@
         "interest_tag": ""
       },
       {
-        "id": "49:Getir:jelibon_tropikal__80:MULTI_BUY",
+        "id": "50:Getir:jelibon_tropikal__80:MULTI_BUY",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Jelibon Tropikal 80 g",
@@ -8832,7 +8901,7 @@
         "interest_tag": ""
       },
       {
-        "id": "50:Getir:jelibon_sour_patch_kids__80:MULTI_BUY",
+        "id": "51:Getir:jelibon_sour_patch_kids__80:MULTI_BUY",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Jelibon Sour Patch Kids 80 g",
@@ -8867,7 +8936,7 @@
         "interest_tag": ""
       },
       {
-        "id": "51:Migros:haribo_starmix__80:CARD_REQUIRED",
+        "id": "52:Migros:haribo_starmix__80:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Haribo Starmix 80 G",
@@ -8902,7 +8971,7 @@
         "interest_tag": ""
       },
       {
-        "id": "52:Migros Hemen:haribo_starmix__80:CARD_REQUIRED",
+        "id": "53:Migros Hemen:haribo_starmix__80:CARD_REQUIRED",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen",
         "product_name": "Haribo Starmix 80 G",
@@ -8937,7 +9006,7 @@
         "interest_tag": ""
       },
       {
-        "id": "53:Migros:haribo_altin_ayicik_yilbasi__80:CARD_REQUIRED",
+        "id": "54:Migros:haribo_altin_ayicik_yilbasi__80:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr (arama)",
         "product_name": "Haribo Altın Ayıcık Yılbaşı 80 G",
@@ -8972,7 +9041,7 @@
         "interest_tag": ""
       },
       {
-        "id": "54:A101:eti_browni_intense_cikolatali__160:CASH_SINGLE",
+        "id": "55:A101:eti_browni_intense_cikolatali__160:CASH_SINGLE",
         "market": "A101",
         "source": "A101 Uygulama (Android)",
         "product_name": "Eti Browni Intense Çikolatalı 10x16 G",
@@ -9007,7 +9076,7 @@
         "interest_tag": ""
       },
       {
-        "id": "55:A101:eti_browni_intense_cikolatali_kek__160:CASH_SINGLE",
+        "id": "56:A101:eti_browni_intense_cikolatali_kek__160:CASH_SINGLE",
         "market": "A101",
         "source": "indirimcipanda.com",
         "product_name": "Eti Browni İntense Çikolatalı Kek 10x16 g",
@@ -9042,7 +9111,7 @@
         "interest_tag": ""
       },
       {
-        "id": "56:A101:eti_browni_intense_kek__160:CASH_SINGLE",
+        "id": "57:A101:eti_browni_intense_kek__160:CASH_SINGLE",
         "market": "A101",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Eti Browni Intense Kek",
@@ -9077,7 +9146,7 @@
         "interest_tag": ""
       },
       {
-        "id": "57:Migros Hemen:doritos_nacho_super_boy__130:MULTI_BUY",
+        "id": "58:Migros Hemen:doritos_nacho_super_boy__130:MULTI_BUY",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen (arama)",
         "product_name": "Doritos Nacho Süper Boy 130 G",
@@ -9112,7 +9181,7 @@
         "interest_tag": ""
       },
       {
-        "id": "58:Migros Hemen:pol_freeze_fresh_pols_berry_mix__16:CARD_REQUIRED",
+        "id": "59:Migros Hemen:pol_freeze_fresh_pols_berry_mix__16:CARD_REQUIRED",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen",
         "product_name": "Pols Freeze Fresh Berry Mix 16 G",
@@ -9147,7 +9216,7 @@
         "interest_tag": ""
       },
       {
-        "id": "59:Migros:pol_freeze_fresh_pols_berry_mix__16:CARD_REQUIRED",
+        "id": "60:Migros:pol_freeze_fresh_pols_berry_mix__16:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Pols Freeze Fresh Berry Mix 16 G",
@@ -9182,7 +9251,7 @@
         "interest_tag": ""
       },
       {
-        "id": "60:GetirBüyük:kahve_dunyasi_fistikli_gofrik__132:CASH_SINGLE",
+        "id": "61:GetirBüyük:kahve_dunyasi_fistikli_gofrik__132:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Kahve Dünyası Fıstıklı Gofrik 4 x 33 g",
@@ -9217,7 +9286,7 @@
         "interest_tag": ""
       },
       {
-        "id": "61:Getir:eti_browni_intense__250:CASH_SINGLE",
+        "id": "62:Getir:eti_browni_intense__250:CASH_SINGLE",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Eti Browni Intense 5 x 50 g",
@@ -9252,7 +9321,7 @@
         "interest_tag": ""
       },
       {
-        "id": "62:Migros:doritos_nacho_super_boy__130:MULTI_BUY",
+        "id": "63:Migros:doritos_nacho_super_boy__130:MULTI_BUY",
         "market": "Migros",
         "source": "migros.com.tr (arama)",
         "product_name": "Doritos Nacho Süper Boy 130 G",
@@ -9287,7 +9356,7 @@
         "interest_tag": ""
       },
       {
-        "id": "63:Migros Hemen:ruffles_originals_patates_cipsi_super_boy__125:MULTI_BUY",
+        "id": "64:Migros Hemen:ruffles_originals_patates_cipsi_super_boy__125:MULTI_BUY",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen (arama)",
         "product_name": "Ruffles Originals Patates Cipsi  Süper Boy 125 G",
@@ -9322,7 +9391,7 @@
         "interest_tag": ""
       },
       {
-        "id": "64:Getir:doritos_taco_baharatli_misir_cipsi__370:CASH_SINGLE",
+        "id": "65:Getir:doritos_taco_baharatli_misir_cipsi__370:CASH_SINGLE",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Doritos Taco Baharatlı Mısır Cipsi 2 x 185 g",
@@ -9357,7 +9426,7 @@
         "interest_tag": ""
       },
       {
-        "id": "65:Migros:haribo_best_of__460:CARD_REQUIRED",
+        "id": "66:Migros:haribo_best_of__460:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Haribo Best Of 460 G",
@@ -9392,7 +9461,7 @@
         "interest_tag": ""
       },
       {
-        "id": "66:GetirBüyük:jelibon_sour_patch_kids__80:MULTI_BUY",
+        "id": "67:GetirBüyük:jelibon_sour_patch_kids__80:MULTI_BUY",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Jelibon Sour Patch Kids 80 g",
@@ -9427,7 +9496,7 @@
         "interest_tag": ""
       },
       {
-        "id": "67:GetirBüyük:jelibon_tropikal__80:MULTI_BUY",
+        "id": "68:GetirBüyük:jelibon_tropikal__80:MULTI_BUY",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Jelibon Tropikal 80 g",
@@ -9462,7 +9531,7 @@
         "interest_tag": ""
       },
       {
-        "id": "68:GetirBüyük:jelibon_sour_patch_karpuz__80:MULTI_BUY",
+        "id": "69:GetirBüyük:jelibon_sour_patch_karpuz__80:MULTI_BUY",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Jelibon Sour Patch Karpuz 80 g",
@@ -9497,7 +9566,7 @@
         "interest_tag": ""
       },
       {
-        "id": "69:Getir:ruffles_lay__386:CASH_SINGLE",
+        "id": "70:Getir:ruffles_lay__386:CASH_SINGLE",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Ruffles & Lay's Mega 2 x 193 g",
@@ -9532,7 +9601,7 @@
         "interest_tag": ""
       },
       {
-        "id": "70:Migros Hemen:pol_freeze_fresh_star_bite_cilek__15:CARD_REQUIRED",
+        "id": "71:Migros Hemen:pol_freeze_fresh_star_bite_cilek__15:CARD_REQUIRED",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen",
         "product_name": "Pol's Freeze Fresh Star Bite Çilek 15 G",
@@ -9567,7 +9636,7 @@
         "interest_tag": ""
       },
       {
-        "id": "71:Migros Hemen:pol_freeze_fresh_star_bite_mix__15:CARD_REQUIRED",
+        "id": "72:Migros Hemen:pol_freeze_fresh_star_bite_mix__15:CARD_REQUIRED",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen",
         "product_name": "Pol's Freeze Fresh Star Bite Mix 15 G",
@@ -9602,7 +9671,7 @@
         "interest_tag": ""
       },
       {
-        "id": "72:Migros:pol_freeze_fresh_star_bite_cilek__15:CARD_REQUIRED",
+        "id": "73:Migros:pol_freeze_fresh_star_bite_cilek__15:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Pol's Freeze Fresh Star Bite Çilek 15 G",
@@ -9637,7 +9706,7 @@
         "interest_tag": ""
       },
       {
-        "id": "73:Migros:pol_freeze_fresh_star_bite_mix__15:CARD_REQUIRED",
+        "id": "74:Migros:pol_freeze_fresh_star_bite_mix__15:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Pol's Freeze Fresh Star Bite Mix 15 G",
@@ -9672,7 +9741,42 @@
         "interest_tag": ""
       },
       {
-        "id": "74:Getir:ruffles_originals_patates_cipsi__320:CASH_SINGLE",
+        "id": "75:A101:kent_boringer_karbonat__1000:CASH_SINGLE",
+        "market": "A101",
+        "source": "A101 Uygulama (Android)",
+        "product_name": "Kent Boringer Karbonat 1000 G",
+        "brand": "Kent",
+        "effective_unit_price": 75.0,
+        "checkout_price": 75.0,
+        "regular_price": 98.0,
+        "gram_or_ml": 1000.0,
+        "unit_kind": "g",
+        "tl_per_kg_or_l": 75.0,
+        "discount_pct_own": 23.5,
+        "condition_type": "CASH_SINGLE",
+        "condition_label_tr": "Tekli Peşin",
+        "condition_text": "",
+        "status": "ACTIVE",
+        "valid_from": null,
+        "valid_to": null,
+        "url": "a101-app://search?q=kent%20boringer",
+        "cheapest_rival_market": "BİM",
+        "cheapest_rival_unit_price": 55.0,
+        "cheapest_rival_tl_per_kg": 55.0,
+        "diff_pct": 36.4,
+        "history_avg_tl_per_kg": null,
+        "history_min_tl_per_kg": null,
+        "history_diff_pct": null,
+        "is_historic_low": false,
+        "history_source": "",
+        "note": "",
+        "upcoming_verdict": "",
+        "tier": "ZAYIF",
+        "is_featured": false,
+        "interest_tag": ""
+      },
+      {
+        "id": "76:Getir:ruffles_originals_patates_cipsi__320:CASH_SINGLE",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Ruffles Originals Patates Cipsi 2 x 160 g",
@@ -9707,7 +9811,7 @@
         "interest_tag": ""
       },
       {
-        "id": "75:A101:ferrero_rocher_findikli_sutlu_cikolata__100:CASH_SINGLE",
+        "id": "77:A101:ferrero_rocher_findikli_sutlu_cikolata__100:CASH_SINGLE",
         "market": "A101",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Ferrero Rocher Fındıklı Sütlü Çikolata",
@@ -9742,7 +9846,7 @@
         "interest_tag": ""
       },
       {
-        "id": "76:Migros Hemen:pol_freeze_fresh_cilek__15:CARD_REQUIRED",
+        "id": "78:Migros Hemen:pol_freeze_fresh_cilek__15:CARD_REQUIRED",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen",
         "product_name": "Pol's Freeze Fresh Çilek 15 G",
@@ -9777,7 +9881,42 @@
         "interest_tag": ""
       },
       {
-        "id": "77:A101:eti_browni_intense_kek__50:CASH_SINGLE",
+        "id": "79:GetirBüyük:ruffles_lay__386:CASH_SINGLE",
+        "market": "GetirBüyük",
+        "source": "GetirBüyük Uygulama (Android)",
+        "product_name": "Ruffles & Lay's Mega 2 x 193 g",
+        "brand": "Ruffles",
+        "effective_unit_price": 197.99,
+        "checkout_price": 197.99,
+        "regular_price": 207.98,
+        "gram_or_ml": 386.0,
+        "unit_kind": "g",
+        "tl_per_kg_or_l": 512.93,
+        "discount_pct_own": 4.8,
+        "condition_type": "CASH_SINGLE",
+        "condition_label_tr": "Tekli Peşin",
+        "condition_text": "",
+        "status": "ACTIVE",
+        "valid_from": null,
+        "valid_to": null,
+        "url": "getirbuyuk-app://search?q=lays%20ruffles",
+        "cheapest_rival_market": "ŞOK",
+        "cheapest_rival_unit_price": 84.9,
+        "cheapest_rival_tl_per_kg": 389.45,
+        "diff_pct": 31.7,
+        "history_avg_tl_per_kg": null,
+        "history_min_tl_per_kg": null,
+        "history_diff_pct": null,
+        "is_historic_low": false,
+        "history_source": "",
+        "note": "Ayrıca Migros puan/çoklu kampanyada (56.60 TL)",
+        "upcoming_verdict": "",
+        "tier": "ZAYIF",
+        "is_featured": false,
+        "interest_tag": ""
+      },
+      {
+        "id": "80:A101:eti_browni_intense_kek__50:CASH_SINGLE",
         "market": "A101",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Eti Browni Intense Kek",
@@ -9812,7 +9951,7 @@
         "interest_tag": ""
       },
       {
-        "id": "78:A101:kinder_sut_dolgulu_cikolata__100:CASH_SINGLE",
+        "id": "81:A101:kinder_sut_dolgulu_cikolata__100:CASH_SINGLE",
         "market": "A101",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Kinder Süt Dolgulu Çikolata",
@@ -9847,7 +9986,7 @@
         "interest_tag": ""
       },
       {
-        "id": "79:Getir:eti_browni_gold_mini_cikolatali_kek__180:MULTI_BUY",
+        "id": "82:Getir:eti_browni_gold_mini_cikolatali_kek__180:MULTI_BUY",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Eti Browni Gold Mini Çikolatalı Kek 180 g",
@@ -9882,7 +10021,7 @@
         "interest_tag": ""
       },
       {
-        "id": "80:Getir:la_lorraine_simit__180:CASH_SINGLE",
+        "id": "83:Getir:la_lorraine_simit__180:CASH_SINGLE",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "La Lorraine Simit 2 x 90 g",
@@ -9917,7 +10056,7 @@
         "interest_tag": ""
       },
       {
-        "id": "81:GetirBüyük:ruffles_originals_patates_cipsi__320:CASH_SINGLE",
+        "id": "84:GetirBüyük:ruffles_originals_patates_cipsi__320:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Ruffles Originals Patates Cipsi 2 x 160 g",
@@ -9952,7 +10091,7 @@
         "interest_tag": ""
       },
       {
-        "id": "82:Getir:tadelle_sutlu_cikolata__280:CASH_SINGLE",
+        "id": "85:Getir:tadelle_sutlu_cikolata__280:CASH_SINGLE",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Tadelle Sütlü Çikolata 10 x 28 g",
@@ -9987,7 +10126,7 @@
         "interest_tag": ""
       },
       {
-        "id": "83:Migros Hemen:pol_freeze_fresh_pols_fruit_mix__20:CARD_REQUIRED",
+        "id": "86:Migros Hemen:pol_freeze_fresh_pols_fruit_mix__20:CARD_REQUIRED",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen",
         "product_name": "Pols Freeze Fresh Fruit Mix 20 G",
@@ -10022,7 +10161,7 @@
         "interest_tag": ""
       },
       {
-        "id": "84:Migros Hemen:doritos_twist_kirmizi_koz_biberli__115:CARD_REQUIRED",
+        "id": "87:Migros Hemen:doritos_twist_kirmizi_koz_biberli__115:CARD_REQUIRED",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen",
         "product_name": "Doritos Twist Kırmızı Köz Biberli 115 G",
@@ -10057,7 +10196,7 @@
         "interest_tag": ""
       },
       {
-        "id": "85:Migros:pol_freeze_fresh_pols_fruit_mix__20:CARD_REQUIRED",
+        "id": "88:Migros:pol_freeze_fresh_pols_fruit_mix__20:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Pols Freeze Fresh Fruit Mix 20 G",
@@ -10092,7 +10231,7 @@
         "interest_tag": ""
       },
       {
-        "id": "86:Migros:pol_freeze_fresh_lime__20:CARD_REQUIRED",
+        "id": "89:Migros:pol_freeze_fresh_lime__20:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Pol's Freeze Fresh Lime 20 G",
@@ -10127,7 +10266,7 @@
         "interest_tag": ""
       },
       {
-        "id": "87:Migros:pol_freeze_fresh_tropikal_seri_mango__20:CARD_REQUIRED",
+        "id": "90:Migros:pol_freeze_fresh_tropikal_seri_mango__20:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Pol's Freeze Fresh Tropikal Seri Mango 20 G",
@@ -10162,7 +10301,7 @@
         "interest_tag": ""
       },
       {
-        "id": "88:Migros:pol_freeze_fresh_bogurtlen__20:CARD_REQUIRED",
+        "id": "91:Migros:pol_freeze_fresh_bogurtlen__20:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Pol's Freeze Fresh Böğürtlen 20  G",
@@ -10197,7 +10336,7 @@
         "interest_tag": ""
       },
       {
-        "id": "89:Migros Hemen:pol_freeze_fresh_lime__20:CARD_REQUIRED",
+        "id": "92:Migros Hemen:pol_freeze_fresh_lime__20:CARD_REQUIRED",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen",
         "product_name": "Pol's Freeze Fresh Lime 20 G",
@@ -10232,7 +10371,7 @@
         "interest_tag": ""
       },
       {
-        "id": "90:ŞOK:cipso_yogurt_mevsim_yesillikleri_ketcap_deniz__160:CASH_SINGLE",
+        "id": "93:ŞOK:cipso_yogurt_mevsim_yesillikleri_ketcap_deniz__160:CASH_SINGLE",
         "market": "ŞOK",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Cipso Yoğurt & Mevsim Yeşillikleri Aromalı/Ketçap Aromalı/Deniz Tuzlu",
@@ -10267,7 +10406,7 @@
         "interest_tag": ""
       },
       {
-        "id": "91:Getir:eti_browni_gold_cikolatali__225:CASH_SINGLE",
+        "id": "94:Getir:eti_browni_gold_cikolatali__225:CASH_SINGLE",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Eti Browni Gold Çikolatalı 5 x 45 g",
@@ -10302,7 +10441,7 @@
         "interest_tag": ""
       },
       {
-        "id": "92:ŞOK:tadelle_findik_dolgulu_sutlu_cikolata__30:CASH_SINGLE",
+        "id": "95:ŞOK:tadelle_findik_dolgulu_sutlu_cikolata__30:CASH_SINGLE",
         "market": "ŞOK",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Tadelle Fındık Dolgulu Sütlü Çikolata",
@@ -10337,7 +10476,7 @@
         "interest_tag": ""
       },
       {
-        "id": "93:A101:patos_rolls_chili_lime_misir_cips__135:CASH_SINGLE",
+        "id": "96:A101:patos_rolls_chili_lime_misir_cips__135:CASH_SINGLE",
         "market": "A101",
         "source": "A101 Uygulama (Android)",
         "product_name": "Patos Rolls Chili Lime Mısır Cips 135 G",
@@ -10372,7 +10511,7 @@
         "interest_tag": ""
       },
       {
-        "id": "94:A101:lay_firindan_izgara_sebze_tadinda_patates__110:CASH_SINGLE",
+        "id": "97:A101:lay_firindan_izgara_sebze_tadinda_patates__110:CASH_SINGLE",
         "market": "A101",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Lay's Fırından Izgara Sebze Tadında Patates Cipsi",
@@ -10407,7 +10546,7 @@
         "interest_tag": ""
       },
       {
-        "id": "95:Getir:patos_cipso_ikilisi_urun__unk:CASH_SINGLE",
+        "id": "98:Getir:patos_cipso_ikilisi_urun__unk:CASH_SINGLE",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Patos & Cipso İkilisi 2 ürün",
@@ -10442,7 +10581,7 @@
         "interest_tag": ""
       },
       {
-        "id": "96:Getir:patos_acili_adet__unk:CASH_SINGLE",
+        "id": "99:Getir:patos_acili_adet__unk:CASH_SINGLE",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Patos Acılı  Paketi 2 Adet",
@@ -10477,7 +10616,7 @@
         "interest_tag": ""
       },
       {
-        "id": "97:BİM:master_potato_patates_cips_original__160:CASH_SINGLE",
+        "id": "100:BİM:master_potato_patates_cips_original__160:CASH_SINGLE",
         "market": "BİM",
         "source": "bim.com.tr",
         "product_name": "Master Potato Patates Cips Original 160 g",
@@ -10512,7 +10651,7 @@
         "interest_tag": ""
       },
       {
-        "id": "98:Getir:patos_sticks_mexican_chili__105:CASH_SINGLE",
+        "id": "101:Getir:patos_sticks_mexican_chili__105:CASH_SINGLE",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Patos Sticks Mexican Chili 3 x 35 g",
@@ -10547,7 +10686,7 @@
         "interest_tag": ""
       },
       {
-        "id": "99:A101:haribo_happy_mix_yumusak_seker__200:CASH_SINGLE",
+        "id": "102:A101:haribo_happy_mix_yumusak_seker__200:CASH_SINGLE",
         "market": "A101",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Haribo Happy Mix Yumuşak Şeker",
@@ -10582,7 +10721,7 @@
         "interest_tag": ""
       },
       {
-        "id": "100:A101:eti_browni_selection_cikolata_soslu_findikli__285:CASH_SINGLE",
+        "id": "103:A101:eti_browni_selection_cikolata_soslu_findikli__285:CASH_SINGLE",
         "market": "A101",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Eti Browni Selection Çikolata Soslu Fındıklı Kek",
@@ -10617,7 +10756,7 @@
         "interest_tag": ""
       },
       {
-        "id": "101:GetirBüyük:eti_browni_intense__250:CASH_SINGLE",
+        "id": "104:GetirBüyük:eti_browni_intense__250:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Eti Browni Intense 5 x 50 g",
@@ -10652,7 +10791,7 @@
         "interest_tag": ""
       },
       {
-        "id": "102:Getir:kahve_dunyasi_gofrik_fistikli_sutlu__99:CASH_SINGLE",
+        "id": "105:Getir:kahve_dunyasi_gofrik_fistikli_sutlu__99:CASH_SINGLE",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Kahve Dünyası Gofrik Fıstıklı Sütlü 3 x 33 g",
@@ -10687,7 +10826,147 @@
         "interest_tag": ""
       },
       {
-        "id": "103:Migros:patos_aci_baharat_misir_cipsi__135:MULTI_BUY",
+        "id": "106:Getir:magnum_double_karadut_bogurtlen__380:CASH_SINGLE",
+        "market": "Getir",
+        "source": "Getir Uygulama (Android)",
+        "product_name": "Magnum Double Karadut & Böğürtlen 4 x 95 ml",
+        "brand": "Magnum",
+        "effective_unit_price": 404.99,
+        "checkout_price": 404.99,
+        "regular_price": 439.96,
+        "gram_or_ml": 380.0,
+        "unit_kind": "ml",
+        "tl_per_kg_or_l": 1065.76,
+        "discount_pct_own": 7.9,
+        "condition_type": "CASH_SINGLE",
+        "condition_label_tr": "Tekli Peşin",
+        "condition_text": "",
+        "status": "ACTIVE",
+        "valid_from": null,
+        "valid_to": null,
+        "url": "getir-app://search?q=magnum%20double",
+        "cheapest_rival_market": "Yunus Online",
+        "cheapest_rival_unit_price": 90.0,
+        "cheapest_rival_tl_per_kg": 947.37,
+        "diff_pct": 12.5,
+        "history_avg_tl_per_kg": null,
+        "history_min_tl_per_kg": null,
+        "history_diff_pct": null,
+        "is_historic_low": false,
+        "history_source": "",
+        "note": "",
+        "upcoming_verdict": "",
+        "tier": "ZAYIF",
+        "is_featured": false,
+        "interest_tag": ""
+      },
+      {
+        "id": "107:Getir:magnum_double_cikolata__380:CASH_SINGLE",
+        "market": "Getir",
+        "source": "Getir Uygulama (Android)",
+        "product_name": "Magnum Double Çikolata 4 x 95 ml",
+        "brand": "Magnum",
+        "effective_unit_price": 404.99,
+        "checkout_price": 404.99,
+        "regular_price": 439.96,
+        "gram_or_ml": 380.0,
+        "unit_kind": "ml",
+        "tl_per_kg_or_l": 1065.76,
+        "discount_pct_own": 7.9,
+        "condition_type": "CASH_SINGLE",
+        "condition_label_tr": "Tekli Peşin",
+        "condition_text": "",
+        "status": "ACTIVE",
+        "valid_from": null,
+        "valid_to": null,
+        "url": "getir-app://search?q=magnum%20double",
+        "cheapest_rival_market": "Yunus Online",
+        "cheapest_rival_unit_price": 90.0,
+        "cheapest_rival_tl_per_kg": 947.37,
+        "diff_pct": 12.5,
+        "history_avg_tl_per_kg": null,
+        "history_min_tl_per_kg": null,
+        "history_diff_pct": null,
+        "is_historic_low": false,
+        "history_source": "",
+        "note": "Ayrıca Yunus Online puan/çoklu kampanyada (216.67 TL)",
+        "upcoming_verdict": "",
+        "tier": "ZAYIF",
+        "is_featured": false,
+        "interest_tag": ""
+      },
+      {
+        "id": "108:Getir:magnum_double_karadut_bogurtlen__190:CASH_SINGLE",
+        "market": "Getir",
+        "source": "Getir Uygulama (Android)",
+        "product_name": "Magnum Double Karadut & Böğürtlen 2 x 95 mL",
+        "brand": "Magnum",
+        "effective_unit_price": 202.5,
+        "checkout_price": 202.5,
+        "regular_price": 219.98,
+        "gram_or_ml": 190.0,
+        "unit_kind": "ml",
+        "tl_per_kg_or_l": 1065.79,
+        "discount_pct_own": 7.9,
+        "condition_type": "CASH_SINGLE",
+        "condition_label_tr": "Tekli Peşin",
+        "condition_text": "",
+        "status": "ACTIVE",
+        "valid_from": null,
+        "valid_to": null,
+        "url": "getir-app://search?q=magnum%20double",
+        "cheapest_rival_market": "Yunus Online",
+        "cheapest_rival_unit_price": 90.0,
+        "cheapest_rival_tl_per_kg": 947.37,
+        "diff_pct": 12.5,
+        "history_avg_tl_per_kg": null,
+        "history_min_tl_per_kg": null,
+        "history_diff_pct": null,
+        "is_historic_low": false,
+        "history_source": "",
+        "note": "",
+        "upcoming_verdict": "",
+        "tier": "ZAYIF",
+        "is_featured": false,
+        "interest_tag": ""
+      },
+      {
+        "id": "109:Getir:magnum_double_cikolata__190:CASH_SINGLE",
+        "market": "Getir",
+        "source": "Getir Uygulama (Android)",
+        "product_name": "Magnum Double Çikolata 2 x 95 ml",
+        "brand": "Magnum",
+        "effective_unit_price": 202.5,
+        "checkout_price": 202.5,
+        "regular_price": 219.98,
+        "gram_or_ml": 190.0,
+        "unit_kind": "ml",
+        "tl_per_kg_or_l": 1065.79,
+        "discount_pct_own": 7.9,
+        "condition_type": "CASH_SINGLE",
+        "condition_label_tr": "Tekli Peşin",
+        "condition_text": "",
+        "status": "ACTIVE",
+        "valid_from": null,
+        "valid_to": null,
+        "url": "getir-app://search?q=magnum%20double",
+        "cheapest_rival_market": "Yunus Online",
+        "cheapest_rival_unit_price": 90.0,
+        "cheapest_rival_tl_per_kg": 947.37,
+        "diff_pct": 12.5,
+        "history_avg_tl_per_kg": null,
+        "history_min_tl_per_kg": null,
+        "history_diff_pct": null,
+        "is_historic_low": false,
+        "history_source": "",
+        "note": "Ayrıca Yunus Online puan/çoklu kampanyada (216.67 TL)",
+        "upcoming_verdict": "",
+        "tier": "ZAYIF",
+        "is_featured": false,
+        "interest_tag": ""
+      },
+      {
+        "id": "110:Migros:patos_aci_baharat_misir_cipsi__135:MULTI_BUY",
         "market": "Migros",
         "source": "migros.com.tr (arama)",
         "product_name": "Patos Acı Baharat Aromalı Mısır Cipsi 135 G",
@@ -10722,7 +11001,7 @@
         "interest_tag": ""
       },
       {
-        "id": "104:Migros:patos_taco_baharatli_misir_cipsi__135:MULTI_BUY",
+        "id": "111:Migros:patos_taco_baharatli_misir_cipsi__135:MULTI_BUY",
         "market": "Migros",
         "source": "migros.com.tr (arama)",
         "product_name": "Patos Taco Baharatlı Mısır Cipsi 135 G",
@@ -10757,7 +11036,7 @@
         "interest_tag": ""
       },
       {
-        "id": "105:Migros:patos_rolls_aci_kirmizi_biber_misir__135:MULTI_BUY",
+        "id": "112:Migros:patos_rolls_aci_kirmizi_biber_misir__135:MULTI_BUY",
         "market": "Migros",
         "source": "migros.com.tr (arama)",
         "product_name": "Patos Rolls Acı Kırmızı Biber Aromalı Mısır Cipsi 135 G",
@@ -10792,7 +11071,7 @@
         "interest_tag": ""
       },
       {
-        "id": "106:Migros Hemen:patos_aci_baharat_misir_cipsi__135:MULTI_BUY",
+        "id": "113:Migros Hemen:patos_aci_baharat_misir_cipsi__135:MULTI_BUY",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen (arama)",
         "product_name": "Patos Acı Baharat Aromalı Mısır Cipsi 135 G",
@@ -10827,7 +11106,7 @@
         "interest_tag": ""
       },
       {
-        "id": "107:Migros Hemen:patos_rolls_aci_kirmizi_biber_misir__135:MULTI_BUY",
+        "id": "114:Migros Hemen:patos_rolls_aci_kirmizi_biber_misir__135:MULTI_BUY",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen (arama)",
         "product_name": "Patos Rolls Acı Kırmızı Biber Aromalı Mısır Cipsi 135 G",
@@ -10862,7 +11141,7 @@
         "interest_tag": ""
       },
       {
-        "id": "108:Getir:la_lorraine_berliner_urun__unk:CASH_SINGLE",
+        "id": "115:Getir:la_lorraine_berliner_urun__unk:CASH_SINGLE",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "La Lorraine Berliner Paketi 4 Ürün",
@@ -10897,7 +11176,7 @@
         "interest_tag": ""
       },
       {
-        "id": "109:Getir:doritos_cerezza_ruffles_adet__unk:CASH_SINGLE",
+        "id": "116:Getir:doritos_cerezza_ruffles_adet__unk:CASH_SINGLE",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Doritos & Çerezza & Ruffles Paketi 4 Adet",
@@ -10932,7 +11211,7 @@
         "interest_tag": ""
       },
       {
-        "id": "110:GetirBüyük:magnum_double_cikolata__380:CASH_SINGLE",
+        "id": "117:GetirBüyük:magnum_double_cikolata__380:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Magnum Double Çikolata 4 x 95 ml",
@@ -10967,7 +11246,7 @@
         "interest_tag": ""
       },
       {
-        "id": "111:GetirBüyük:magnum_double_karadut_bogurtlen__190:CASH_SINGLE",
+        "id": "118:GetirBüyük:magnum_double_karadut_bogurtlen__190:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Magnum Double Karadut & Böğürtlen 2 x 95 mL",
@@ -11002,7 +11281,7 @@
         "interest_tag": ""
       },
       {
-        "id": "112:Migros:lay_firinlanmis_yogurtu_mevsim_yesillikli_super__110:MULTI_BUY",
+        "id": "119:Migros:lay_firinlanmis_yogurtu_mevsim_yesillikli_super__110:MULTI_BUY",
         "market": "Migros",
         "source": "migros.com.tr (arama)",
         "product_name": "Lay’s Fırınlanmış Yoğurtu & Mevsim Yeşillikli Süper Boy 110 G",
@@ -11037,7 +11316,7 @@
         "interest_tag": ""
       },
       {
-        "id": "113:Getir:haribo_kanka_ikilisi_urun__unk:CASH_SINGLE",
+        "id": "120:Getir:haribo_kanka_ikilisi_urun__unk:CASH_SINGLE",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Haribo Kanka İkilisi 2 Ürün",
@@ -11072,7 +11351,7 @@
         "interest_tag": ""
       },
       {
-        "id": "114:Getir:haribo_dis_sekerleme__160:CASH_SINGLE",
+        "id": "121:Getir:haribo_dis_sekerleme__160:CASH_SINGLE",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Haribo Diş Şekerleme 2 x 80 g",
@@ -11091,9 +11370,9 @@
         "valid_from": null,
         "valid_to": null,
         "url": "getir-app://search?q=haribo%20sirinler",
-        "cheapest_rival_market": "ŞOK",
-        "cheapest_rival_unit_price": 22.5,
-        "cheapest_rival_tl_per_kg": 500.0,
+        "cheapest_rival_market": "GetirBüyük",
+        "cheapest_rival_unit_price": 79.99,
+        "cheapest_rival_tl_per_kg": 499.94,
         "diff_pct": 10.0,
         "history_avg_tl_per_kg": null,
         "history_min_tl_per_kg": null,
@@ -11107,7 +11386,7 @@
         "interest_tag": ""
       },
       {
-        "id": "115:ŞOK:snickers_bar__50:CASH_SINGLE",
+        "id": "122:ŞOK:snickers_bar__50:CASH_SINGLE",
         "market": "ŞOK",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Snickers Bar",
@@ -11142,7 +11421,7 @@
         "interest_tag": ""
       },
       {
-        "id": "116:Migros Hemen:patos_aci_baharat_misir_cipsi__185:CARD_REQUIRED",
+        "id": "123:Migros Hemen:patos_aci_baharat_misir_cipsi__185:CARD_REQUIRED",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen",
         "product_name": "Patos Acı Baharat Aromalı Mısır Cipsi 185 G",
@@ -11177,7 +11456,7 @@
         "interest_tag": ""
       },
       {
-        "id": "117:Migros Hemen:patos_rolls_aci_kirmizi_biber_misir__185:CARD_REQUIRED",
+        "id": "124:Migros Hemen:patos_rolls_aci_kirmizi_biber_misir__185:CARD_REQUIRED",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen",
         "product_name": "Patos Rolls Acı Kırmızı Biber Aromalı Mısır Cipsi 185 G",
@@ -11212,7 +11491,7 @@
         "interest_tag": ""
       },
       {
-        "id": "118:Migros:patos_rolls_aci_kirmizi_biber_misir__185:CARD_REQUIRED",
+        "id": "125:Migros:patos_rolls_aci_kirmizi_biber_misir__185:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Patos Rolls Acı Kırmızı Biber Aromalı Mısır Cipsi 185 G",
@@ -11247,7 +11526,7 @@
         "interest_tag": ""
       },
       {
-        "id": "119:Migros:patos_taco_baharatli_misir_cipsi__185:CARD_REQUIRED",
+        "id": "126:Migros:patos_taco_baharatli_misir_cipsi__185:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Patos Taco Baharatlı Mısır Cipsi 185 G",
@@ -11282,7 +11561,7 @@
         "interest_tag": ""
       },
       {
-        "id": "120:Migros:patos_aci_baharat_misir_cipsi__185:CARD_REQUIRED",
+        "id": "127:Migros:patos_aci_baharat_misir_cipsi__185:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Patos Acı Baharat Aromalı Mısır Cipsi 185 G",
@@ -11317,7 +11596,7 @@
         "interest_tag": ""
       },
       {
-        "id": "121:A101:cerezos_cips_misir_kulah__90:CASH_SINGLE",
+        "id": "128:A101:cerezos_cips_misir_kulah__90:CASH_SINGLE",
         "market": "A101",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Çerezos Cips Mısır Külah",
@@ -11352,7 +11631,7 @@
         "interest_tag": ""
       },
       {
-        "id": "122:ŞOK:patiswiss_icy_bites_frozen_strawberry__130:CASH_SINGLE",
+        "id": "129:ŞOK:patiswiss_icy_bites_frozen_strawberry__130:CASH_SINGLE",
         "market": "ŞOK",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Patiswiss Icy Bites Frozen Strawberry",
@@ -11387,7 +11666,7 @@
         "interest_tag": ""
       },
       {
-        "id": "123:Tarım Kredi Koop:eti_karam_gurme__50:CASH_SINGLE",
+        "id": "130:Tarım Kredi Koop:eti_karam_gurme__50:CASH_SINGLE",
         "market": "Tarım Kredi Koop",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Eti Karam Gurme",
@@ -11422,7 +11701,7 @@
         "interest_tag": ""
       },
       {
-        "id": "124:A101:eti_karam_gurme_cikolatali_gofret__50:CASH_SINGLE",
+        "id": "131:A101:eti_karam_gurme_cikolatali_gofret__50:CASH_SINGLE",
         "market": "A101",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Eti Karam Gurme Çikolatalı Gofret",
@@ -11457,7 +11736,7 @@
         "interest_tag": ""
       },
       {
-        "id": "125:BİM:ruffles_patates_cipsi__125:CASH_SINGLE",
+        "id": "132:BİM:ruffles_patates_cipsi__125:CASH_SINGLE",
         "market": "BİM",
         "source": "indirimcipanda.com",
         "product_name": "Ruffles Patates Cipsi Çeşitleri 125 g",
@@ -11492,7 +11771,7 @@
         "interest_tag": ""
       },
       {
-        "id": "126:Migros Hemen:cerezza_dev_yer_fistikli_misir_cerezi__145:MULTI_BUY",
+        "id": "133:Migros Hemen:cerezza_dev_yer_fistikli_misir_cerezi__145:MULTI_BUY",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen (arama)",
         "product_name": "Çerezza Dev Yer Fıstıklı Mısır Çerezi Parti Boy 145 G",
@@ -11527,7 +11806,7 @@
         "interest_tag": ""
       },
       {
-        "id": "127:A101:doritos_taco_misir_cipsi__218:CASH_SINGLE",
+        "id": "134:A101:doritos_taco_misir_cipsi__218:CASH_SINGLE",
         "market": "A101",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Doritos Taco Mısır Cipsi",
@@ -11562,7 +11841,7 @@
         "interest_tag": ""
       },
       {
-        "id": "128:Migros:doritos_hashasli_ve_domatesli_misir_cipsi__130:MULTI_BUY",
+        "id": "135:Migros:doritos_hashasli_ve_domatesli_misir_cipsi__130:MULTI_BUY",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Doritos Haşhaşlı ve Domatesli Mısır Cipsi Süper Boy 130 G",
@@ -11597,7 +11876,7 @@
         "interest_tag": ""
       },
       {
-        "id": "129:Migros Hemen:cerezza_tv_sut_misiri_misir_cerezi__117:MULTI_BUY",
+        "id": "136:Migros Hemen:cerezza_tv_sut_misiri_misir_cerezi__117:MULTI_BUY",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen (arama)",
         "product_name": "Çerezza TV Süt Mısırı Aromalı Mısır Çerezi Süper Boy 117 G",
@@ -11632,7 +11911,7 @@
         "interest_tag": ""
       },
       {
-        "id": "130:Migros Hemen:cerezza_kokteyl_karisik_misir_cerezi_super__117:MULTI_BUY",
+        "id": "137:Migros Hemen:cerezza_kokteyl_karisik_misir_cerezi_super__117:MULTI_BUY",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen (arama)",
         "product_name": "Çerezza Kokteyl Karışık Mısır Çerezi Süper Boy 117 G",
@@ -11667,7 +11946,7 @@
         "interest_tag": ""
       },
       {
-        "id": "131:Migros Hemen:cerezza_dev_baharatli_domates_sosu_misir__150:MULTI_BUY",
+        "id": "138:Migros Hemen:cerezza_dev_baharatli_domates_sosu_misir__150:MULTI_BUY",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen (arama)",
         "product_name": "Çerezza Dev Baharatlı Domates Sosu Aromalı Mısır Çerezi Parti Boy 150 G",
@@ -11702,7 +11981,7 @@
         "interest_tag": ""
       },
       {
-        "id": "132:Migros Hemen:cerezza_muhabbet_biftek_sogan_misir_cerezi__60:MULTI_BUY",
+        "id": "139:Migros Hemen:cerezza_muhabbet_biftek_sogan_misir_cerezi__60:MULTI_BUY",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen (arama)",
         "product_name": "Çerezza Muhabbet Biftek & Soğan Aromalı Mısır Çerezi 60 G",
@@ -11737,7 +12016,7 @@
         "interest_tag": ""
       },
       {
-        "id": "133:Migros Hemen:cerezza_muhabbet_klasik__60:MULTI_BUY",
+        "id": "140:Migros Hemen:cerezza_muhabbet_klasik__60:MULTI_BUY",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen (arama)",
         "product_name": "Çerezza Muhabbet Klasik 60 G",
@@ -11772,7 +12051,7 @@
         "interest_tag": ""
       },
       {
-        "id": "134:Migros Hemen:cerezza_popcorn_patlamis_misir_super_boy__80:MULTI_BUY",
+        "id": "141:Migros Hemen:cerezza_popcorn_patlamis_misir_super_boy__80:MULTI_BUY",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen (arama)",
         "product_name": "Çerezza Popcorn Patlamış Mısır Süper Boy 80 G",
@@ -11807,7 +12086,7 @@
         "interest_tag": ""
       },
       {
-        "id": "135:GetirBüyük:patos_sticks_mexican_chilli_aci_plus__35:MULTI_BUY",
+        "id": "142:GetirBüyük:patos_sticks_mexican_chilli_aci_plus__35:MULTI_BUY",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Patos Sticks Mexican Chilli Acı Plus 35 g",
@@ -11842,7 +12121,7 @@
         "interest_tag": ""
       },
       {
-        "id": "136:A101:eti_browni_intense_cikolata_kaplamali_kakaolu__50:CASH_SINGLE",
+        "id": "143:A101:eti_browni_intense_cikolata_kaplamali_kakaolu__50:CASH_SINGLE",
         "market": "A101",
         "source": "A101 Uygulama (Android)",
         "product_name": "Eti Browni Intense Çikolata Kaplamalı Kakaolu Kek 50 G",
@@ -11877,7 +12156,7 @@
         "interest_tag": ""
       },
       {
-        "id": "137:Tarım Kredi Koop:mood_biscolata_kirmizi_kutu__125:CASH_SINGLE",
+        "id": "144:Tarım Kredi Koop:mood_biscolata_kirmizi_kutu__125:CASH_SINGLE",
         "market": "Tarım Kredi Koop",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Mood Biscolata Kırmızı Kutu",
@@ -11912,7 +12191,7 @@
         "interest_tag": ""
       },
       {
-        "id": "138:A101:eti_canga_bar_cikolata__45:CASH_SINGLE",
+        "id": "145:A101:eti_canga_bar_cikolata__45:CASH_SINGLE",
         "market": "A101",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Eti Canga Bar Çikolata",
@@ -11947,7 +12226,7 @@
         "interest_tag": ""
       },
       {
-        "id": "139:Migros Hemen:cipso_tirtikli_ketcap_patates_cipsi__125:MULTI_BUY",
+        "id": "146:Migros Hemen:cipso_tirtikli_ketcap_patates_cipsi__125:MULTI_BUY",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen (arama)",
         "product_name": "Cipso Tırtıklı Ketçap Aromalı Patates Cipsi 125 G",
@@ -11982,7 +12261,7 @@
         "interest_tag": ""
       },
       {
-        "id": "140:Migros Hemen:lay_yogurt_mevsim_yesillikleri_super_boy__125:MULTI_BUY",
+        "id": "147:Migros Hemen:lay_yogurt_mevsim_yesillikleri_super_boy__125:MULTI_BUY",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen (arama)",
         "product_name": "Lay’s Yoğurt & Mevsim Yeşillikleri Süper Boy 125 G",
@@ -12017,7 +12296,7 @@
         "interest_tag": ""
       },
       {
-        "id": "141:Migros Hemen:lay_ruffles_doritos_li_avantaj__176:MULTI_BUY",
+        "id": "148:Migros Hemen:lay_ruffles_doritos_li_avantaj__176:MULTI_BUY",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen (arama)",
         "product_name": "Lay's Ruffles Doritos 2'li Avantaj Paketi 176 G",
@@ -12052,7 +12331,7 @@
         "interest_tag": ""
       },
       {
-        "id": "142:Migros Hemen:cerezza_lu_coklu__103:MULTI_BUY",
+        "id": "149:Migros Hemen:cerezza_lu_coklu__103:MULTI_BUY",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen (arama)",
         "product_name": "Çerezza 3'lü Çoklu Paket 103 G",
@@ -12087,7 +12366,7 @@
         "interest_tag": ""
       },
       {
-        "id": "143:Migros Hemen:cizmeci_time_wafer_master__120:MULTI_BUY",
+        "id": "150:Migros Hemen:cizmeci_time_wafer_master__120:MULTI_BUY",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen",
         "product_name": "Çizmeci Time Wafer Master 120 G",
@@ -12122,7 +12401,7 @@
         "interest_tag": ""
       },
       {
-        "id": "144:Getir:la_lorraine_simit_sepette_hediye__90:BASKET_THRESHOLD",
+        "id": "151:Getir:la_lorraine_simit_sepette_hediye__90:BASKET_THRESHOLD",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "La Lorraine Simit 90 g, Sepette hediye!",
@@ -12157,7 +12436,7 @@
         "interest_tag": ""
       },
       {
-        "id": "145:Migros:cipso_tube_orijinal_sade_cips__160:CARD_REQUIRED",
+        "id": "152:Migros:cipso_tube_orijinal_sade_cips__160:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Cipso Tube Orijinal Sade Cips 160 G",
@@ -12192,7 +12471,7 @@
         "interest_tag": ""
       },
       {
-        "id": "146:Migros Hemen:cipso_tube_orijinal_sade_cips__160:CARD_REQUIRED",
+        "id": "153:Migros Hemen:cipso_tube_orijinal_sade_cips__160:CARD_REQUIRED",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen",
         "product_name": "Cipso Tube Orijinal Sade Cips 160 G",
@@ -12227,7 +12506,7 @@
         "interest_tag": ""
       },
       {
-        "id": "147:Migros:cipso_tube_paprika_cips__160:CARD_REQUIRED",
+        "id": "154:Migros:cipso_tube_paprika_cips__160:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Cipso Tube Paprika Aromalı Cips 160 G",
@@ -12262,7 +12541,7 @@
         "interest_tag": ""
       },
       {
-        "id": "148:Migros:cipso_tube_aci_baharatli_patates_cipsi__160:CARD_REQUIRED",
+        "id": "155:Migros:cipso_tube_aci_baharatli_patates_cipsi__160:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr (arama)",
         "product_name": "Cipso Tube Acı Baharatlı Patates Cipsi 160 G",
@@ -12297,7 +12576,7 @@
         "interest_tag": ""
       },
       {
-        "id": "149:Migros Hemen:cizmeci_time_findikli_wafer_master_teneke__400:CARD_REQUIRED",
+        "id": "156:Migros Hemen:cizmeci_time_findikli_wafer_master_teneke__400:CARD_REQUIRED",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen",
         "product_name": "Çizmeci Time Fındıklı Wafer Master Teneke 400 G",
@@ -12332,7 +12611,7 @@
         "interest_tag": ""
       },
       {
-        "id": "150:Migros Hemen:cipso_tarladan_ince_yogurt_mevsim_yesillikleri__160:CARD_REQUIRED",
+        "id": "157:Migros Hemen:cipso_tarladan_ince_yogurt_mevsim_yesillikleri__160:CARD_REQUIRED",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen",
         "product_name": "Cipso Tarladan İnce Yoğurt Mevsim Yeşillikleri  Parti 160 G",
@@ -12367,7 +12646,7 @@
         "interest_tag": ""
       },
       {
-        "id": "151:Migros Hemen:cipso_tirtikli_ketcap_patates_cipsi__160:CARD_REQUIRED",
+        "id": "158:Migros Hemen:cipso_tirtikli_ketcap_patates_cipsi__160:CARD_REQUIRED",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen",
         "product_name": "Cipso Tırtıklı Ketçap Aromalı Patates Cipsi 160 G",
@@ -12402,7 +12681,7 @@
         "interest_tag": ""
       },
       {
-        "id": "152:Migros Hemen:cipso_tarladan_ince_klasik_parti__160:CARD_REQUIRED",
+        "id": "159:Migros Hemen:cipso_tarladan_ince_klasik_parti__160:CARD_REQUIRED",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen",
         "product_name": "Cipso Tarladan İnce Klasik Parti 160 G",
@@ -12437,7 +12716,7 @@
         "interest_tag": ""
       },
       {
-        "id": "153:BİM:cipso_tube_patates_cipsi_sade__160:CASH_SINGLE",
+        "id": "160:BİM:cipso_tube_patates_cipsi_sade__160:CASH_SINGLE",
         "market": "BİM",
         "source": "bim.com.tr",
         "product_name": "Cipso Tube Patates Cipsi Sade 160 g",
@@ -12472,7 +12751,7 @@
         "interest_tag": ""
       },
       {
-        "id": "154:A101:cipso_tube_patates_cipsi__160:CASH_SINGLE",
+        "id": "161:A101:cipso_tube_patates_cipsi__160:CASH_SINGLE",
         "market": "A101",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Cipso Tube Patates Cipsi",
@@ -12507,7 +12786,7 @@
         "interest_tag": ""
       },
       {
-        "id": "155:Getir:magnum_classic__400:CASH_SINGLE",
+        "id": "162:Getir:magnum_classic__400:CASH_SINGLE",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Magnum Classic 4 x 100 ml",
@@ -12542,7 +12821,7 @@
         "interest_tag": ""
       },
       {
-        "id": "156:ŞOK:eti_canga__45:CASH_SINGLE",
+        "id": "163:ŞOK:eti_canga__45:CASH_SINGLE",
         "market": "ŞOK",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Eti Canga",
@@ -12577,7 +12856,7 @@
         "interest_tag": ""
       },
       {
-        "id": "157:Getir:magnum_classic__200:CASH_SINGLE",
+        "id": "164:Getir:magnum_classic__200:CASH_SINGLE",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "Magnum Classic 2 x 100 ml",
@@ -12612,7 +12891,7 @@
         "interest_tag": ""
       },
       {
-        "id": "158:ŞOK:ruffles_originals_boy__193:CASH_SINGLE",
+        "id": "165:ŞOK:ruffles_originals_boy__193:CASH_SINGLE",
         "market": "ŞOK",
         "source": "sokmarket.com.tr",
         "product_name": "Ruffles Originals Mega Boy 193 g",
@@ -12647,7 +12926,7 @@
         "interest_tag": ""
       },
       {
-        "id": "159:ŞOK:merci_cikolata__250:CASH_SINGLE",
+        "id": "166:ŞOK:merci_cikolata__250:CASH_SINGLE",
         "market": "ŞOK",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Merci Çikolata",
@@ -12682,7 +12961,7 @@
         "interest_tag": ""
       },
       {
-        "id": "160:A101:haribo_chamallow_yumusak_seker__130:CASH_SINGLE",
+        "id": "167:A101:haribo_chamallow_yumusak_seker__130:CASH_SINGLE",
         "market": "A101",
         "source": "A101 Uygulama (Android)",
         "product_name": "Haribo Chamallow Yumuşak Şeker 130 G",
@@ -12717,7 +12996,7 @@
         "interest_tag": ""
       },
       {
-        "id": "161:A101:merci_cubuk_cikolata__250:CASH_SINGLE",
+        "id": "168:A101:merci_cubuk_cikolata__250:CASH_SINGLE",
         "market": "A101",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Merci Çubuk Çikolata",
@@ -12752,7 +13031,7 @@
         "interest_tag": ""
       },
       {
-        "id": "162:GetirBüyük:doritos_taco_baharatli_misir_cipsi__370:CASH_SINGLE",
+        "id": "169:GetirBüyük:doritos_taco_baharatli_misir_cipsi__370:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Doritos Taco Baharatlı Mısır Cipsi 2 x 185 g",
@@ -12787,7 +13066,7 @@
         "interest_tag": ""
       },
       {
-        "id": "163:Migros:ozmo_egg_faces_li__40:MULTI_BUY",
+        "id": "170:Migros:ozmo_egg_faces_li__40:MULTI_BUY",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Ozmo Egg Faces 2'li Paket 2 x 20 G",
@@ -12822,7 +13101,7 @@
         "interest_tag": ""
       },
       {
-        "id": "164:Migros Hemen:cipso_deniz_tuzlu_kibrit_patates__35:CARD_REQUIRED",
+        "id": "171:Migros Hemen:cipso_deniz_tuzlu_kibrit_patates__35:CARD_REQUIRED",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen",
         "product_name": "Cipso Deniz Tuzlu Kibrit Patates 35 G",
@@ -12857,7 +13136,7 @@
         "interest_tag": ""
       },
       {
-        "id": "165:Migros Hemen:patos_magnus_hot_chilli_parti__185:CARD_REQUIRED",
+        "id": "172:Migros Hemen:patos_magnus_hot_chilli_parti__185:CARD_REQUIRED",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen",
         "product_name": "Patos Magnus Hot Chilli Parti 185 G",
@@ -12892,7 +13171,7 @@
         "interest_tag": ""
       },
       {
-        "id": "166:Migros Hemen:lay_ruffles_doritos_lu_super__385:CARD_REQUIRED",
+        "id": "173:Migros Hemen:lay_ruffles_doritos_lu_super__385:CARD_REQUIRED",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen",
         "product_name": "Lay's Ruffles Doritos 3'lü Süper 385 G",
@@ -12927,7 +13206,7 @@
         "interest_tag": ""
       },
       {
-        "id": "167:Migros Hemen:biscolata_pia_kek_frambuazli__100:CARD_REQUIRED",
+        "id": "174:Migros Hemen:biscolata_pia_kek_frambuazli__100:CARD_REQUIRED",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen",
         "product_name": "Biscolata Pia Kek Frambuazlı 100 G",
@@ -12962,7 +13241,7 @@
         "interest_tag": ""
       },
       {
-        "id": "168:Migros Hemen:biscolata_pia_kek_portakalli__100:CARD_REQUIRED",
+        "id": "175:Migros Hemen:biscolata_pia_kek_portakalli__100:CARD_REQUIRED",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen",
         "product_name": "Biscolata Pia Kek Portakallı 100 G",
@@ -12997,7 +13276,7 @@
         "interest_tag": ""
       },
       {
-        "id": "169:Migros Hemen:biscolata_veni_findikli_gofret__110:CARD_REQUIRED",
+        "id": "176:Migros Hemen:biscolata_veni_findikli_gofret__110:CARD_REQUIRED",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen",
         "product_name": "Biscolata Veni Fındıklı Gofret 110 G",
@@ -13032,7 +13311,7 @@
         "interest_tag": ""
       },
       {
-        "id": "170:Migros Hemen:amos_peelerz_gummy_banana_yumusak_sekerleme__65:CARD_REQUIRED",
+        "id": "177:Migros Hemen:amos_peelerz_gummy_banana_yumusak_sekerleme__65:CARD_REQUIRED",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen",
         "product_name": "Amos Peelerz Gummy Banana Yumuşak Şekerleme 65 G",
@@ -13067,7 +13346,7 @@
         "interest_tag": ""
       },
       {
-        "id": "171:Migros Hemen:biscolata_veni_cikolatali_gofret__110:CARD_REQUIRED",
+        "id": "178:Migros Hemen:biscolata_veni_cikolatali_gofret__110:CARD_REQUIRED",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen",
         "product_name": "Bıscolata Venı Çikolatalı Gofret 110 G",
@@ -13102,7 +13381,7 @@
         "interest_tag": ""
       },
       {
-        "id": "172:Migros Hemen:corny_bar_kakao_kirmizi_meyve__25:CARD_REQUIRED",
+        "id": "179:Migros Hemen:corny_bar_kakao_kirmizi_meyve__25:CARD_REQUIRED",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen",
         "product_name": "Corny Bar Kakao Kırmızı Meyve 25 G",
@@ -13137,7 +13416,7 @@
         "interest_tag": ""
       },
       {
-        "id": "173:Migros Hemen:corny_bar_tam_tahil_cikolata_findik__25:CARD_REQUIRED",
+        "id": "180:Migros Hemen:corny_bar_tam_tahil_cikolata_findik__25:CARD_REQUIRED",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen",
         "product_name": "Corny Bar Tam Tahıl Çikolata Fındık 25 G",
@@ -13172,7 +13451,7 @@
         "interest_tag": ""
       },
       {
-        "id": "174:Migros Hemen:aly_salsa_dip_sos_hot__300:CARD_REQUIRED",
+        "id": "181:Migros Hemen:aly_salsa_dip_sos_hot__300:CARD_REQUIRED",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen",
         "product_name": "Aly Salsa Dip Sos Hot 300 G",
@@ -13207,7 +13486,7 @@
         "interest_tag": ""
       },
       {
-        "id": "175:Migros Hemen:biscolata_mood_bitter__125:CARD_REQUIRED",
+        "id": "182:Migros Hemen:biscolata_mood_bitter__125:CARD_REQUIRED",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen",
         "product_name": "Biscolata Mood Bitter 125 G",
@@ -13242,7 +13521,7 @@
         "interest_tag": ""
       },
       {
-        "id": "176:Migros Hemen:biscolata_mood_bardak__125:CARD_REQUIRED",
+        "id": "183:Migros Hemen:biscolata_mood_bardak__125:CARD_REQUIRED",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen",
         "product_name": "Biscolata Mood Bardak 125 G",
@@ -13277,7 +13556,7 @@
         "interest_tag": ""
       },
       {
-        "id": "177:Migros Hemen:biscolata_mood_caramel_macchiato__125:CARD_REQUIRED",
+        "id": "184:Migros Hemen:biscolata_mood_caramel_macchiato__125:CARD_REQUIRED",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen",
         "product_name": "Biscolata Mood Caramel Macchiato 125 G",
@@ -13312,7 +13591,7 @@
         "interest_tag": ""
       },
       {
-        "id": "178:Migros Hemen:pol_freeze_fresh_tropikal_muz__20:CARD_REQUIRED",
+        "id": "185:Migros Hemen:pol_freeze_fresh_tropikal_muz__20:CARD_REQUIRED",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen",
         "product_name": "Pol's Freeze Fresh Tropikal Muz 20 G",
@@ -13347,7 +13626,7 @@
         "interest_tag": ""
       },
       {
-        "id": "179:Migros Hemen:doritos_storm_tatli_aci_super_boy__125:CARD_REQUIRED",
+        "id": "186:Migros Hemen:doritos_storm_tatli_aci_super_boy__125:CARD_REQUIRED",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen",
         "product_name": "Doritos Storm Tatlı Acı Süper Boy 125 G",
@@ -13382,7 +13661,7 @@
         "interest_tag": ""
       },
       {
-        "id": "180:Migros Hemen:doritos_storm_bi_tik_aci_super__125:CARD_REQUIRED",
+        "id": "187:Migros Hemen:doritos_storm_bi_tik_aci_super__125:CARD_REQUIRED",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen",
         "product_name": "Doritos Storm Bi Tık Acı Süper Boy 125 G",
@@ -13417,7 +13696,7 @@
         "interest_tag": ""
       },
       {
-        "id": "181:Migros Hemen:ozmo_egg_faces_li__40:MULTI_BUY",
+        "id": "188:Migros Hemen:ozmo_egg_faces_li__40:MULTI_BUY",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen",
         "product_name": "Ozmo Egg Faces 2'li Paket 2 x 20 G",
@@ -13452,7 +13731,7 @@
         "interest_tag": ""
       },
       {
-        "id": "182:Migros:cipso_tarladan_ince_yogurt_mevsim_yesillikleri__160:CARD_REQUIRED",
+        "id": "189:Migros:cipso_tarladan_ince_yogurt_mevsim_yesillikleri__160:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Cipso Tarladan İnce Yoğurt Mevsim Yeşillikleri  Parti 160 G",
@@ -13487,7 +13766,7 @@
         "interest_tag": ""
       },
       {
-        "id": "183:Migros:cipso_tirtikli_ketcap_patates_cipsi__160:CARD_REQUIRED",
+        "id": "190:Migros:cipso_tirtikli_ketcap_patates_cipsi__160:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Cipso Tırtıklı Ketçap Aromalı Patates Cipsi 160 G",
@@ -13522,7 +13801,7 @@
         "interest_tag": ""
       },
       {
-        "id": "184:Migros:cipso_tarladan_ince_klasik_parti__160:CARD_REQUIRED",
+        "id": "191:Migros:cipso_tarladan_ince_klasik_parti__160:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Cipso Tarladan İnce Klasik Parti 160 G",
@@ -13557,7 +13836,7 @@
         "interest_tag": ""
       },
       {
-        "id": "185:Migros:cipso_tirtikli_original_deniz_tuzlu_patates__160:CARD_REQUIRED",
+        "id": "192:Migros:cipso_tirtikli_original_deniz_tuzlu_patates__160:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Cipso Tırtıklı Original Deniz Tuzlu Patates Cipsi 160 G",
@@ -13592,7 +13871,7 @@
         "interest_tag": ""
       },
       {
-        "id": "186:Migros:cipso_deniz_tuzlu_kibrit_patates__35:CARD_REQUIRED",
+        "id": "193:Migros:cipso_deniz_tuzlu_kibrit_patates__35:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Cipso Deniz Tuzlu Kibrit Patates 35 G",
@@ -13627,7 +13906,7 @@
         "interest_tag": ""
       },
       {
-        "id": "187:Migros:patos_magnus_hot_chilli_parti__185:CARD_REQUIRED",
+        "id": "194:Migros:patos_magnus_hot_chilli_parti__185:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Patos Magnus Hot Chilli Parti 185 G",
@@ -13662,7 +13941,7 @@
         "interest_tag": ""
       },
       {
-        "id": "188:Migros:pukka_truf_mantarli_patates_cipsi__70:CARD_REQUIRED",
+        "id": "195:Migros:pukka_truf_mantarli_patates_cipsi__70:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Pukka Trüf Mantarlı Patates Cipsi 70 G",
@@ -13697,7 +13976,7 @@
         "interest_tag": ""
       },
       {
-        "id": "189:Migros:lay_ruffles_doritos_lu_super__385:CARD_REQUIRED",
+        "id": "196:Migros:lay_ruffles_doritos_lu_super__385:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Lay's Ruffles Doritos 3'lü Süper 385 G",
@@ -13732,7 +14011,7 @@
         "interest_tag": ""
       },
       {
-        "id": "190:Migros:biscolata_pia_kek_portakalli__100:CARD_REQUIRED",
+        "id": "197:Migros:biscolata_pia_kek_portakalli__100:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Biscolata Pia Kek Portakallı 100 G",
@@ -13767,7 +14046,7 @@
         "interest_tag": ""
       },
       {
-        "id": "191:Migros:biscolata_pia_cikolatali__100:CARD_REQUIRED",
+        "id": "198:Migros:biscolata_pia_cikolatali__100:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Biscolata Pia Çikolatalı 100 G",
@@ -13802,7 +14081,7 @@
         "interest_tag": ""
       },
       {
-        "id": "192:Migros:biscolata_pia_kek_frambuazli__100:CARD_REQUIRED",
+        "id": "199:Migros:biscolata_pia_kek_frambuazli__100:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Biscolata Pia Kek Frambuazlı 100 G",
@@ -13837,7 +14116,7 @@
         "interest_tag": ""
       },
       {
-        "id": "193:Migros:amos_peelerz_gummy_mango__65:CARD_REQUIRED",
+        "id": "200:Migros:amos_peelerz_gummy_mango__65:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Amos Peelerz Gummy Mango 65 G",
@@ -13872,7 +14151,7 @@
         "interest_tag": ""
       },
       {
-        "id": "194:Migros:amos_peelerz_gummy_banana_yumusak_sekerleme__65:CARD_REQUIRED",
+        "id": "201:Migros:amos_peelerz_gummy_banana_yumusak_sekerleme__65:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Amos Peelerz Gummy Banana Yumuşak Şekerleme 65 G",
@@ -13907,7 +14186,7 @@
         "interest_tag": ""
       },
       {
-        "id": "195:Migros:biscolata_veni_cikolatali_gofret__110:CARD_REQUIRED",
+        "id": "202:Migros:biscolata_veni_cikolatali_gofret__110:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Bıscolata Venı Çikolatalı Gofret 110 G",
@@ -13942,7 +14221,7 @@
         "interest_tag": ""
       },
       {
-        "id": "196:Migros:biscolata_veni_findikli_gofret__110:CARD_REQUIRED",
+        "id": "203:Migros:biscolata_veni_findikli_gofret__110:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Biscolata Veni Fındıklı Gofret 110 G",
@@ -13977,7 +14256,7 @@
         "interest_tag": ""
       },
       {
-        "id": "197:Migros:corny_bar_kakao_kirmizi_meyve__25:CARD_REQUIRED",
+        "id": "204:Migros:corny_bar_kakao_kirmizi_meyve__25:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Corny Bar Kakao Kırmızı Meyve 25 G",
@@ -14012,7 +14291,7 @@
         "interest_tag": ""
       },
       {
-        "id": "198:Migros:corny_bar_tam_tahil_cikolata_findik__25:CARD_REQUIRED",
+        "id": "205:Migros:corny_bar_tam_tahil_cikolata_findik__25:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Corny Bar Tam Tahıl Çikolata Fındık 25 G",
@@ -14047,7 +14326,7 @@
         "interest_tag": ""
       },
       {
-        "id": "199:Migros:cizmeci_time_findikli_wafer_master_teneke__400:CARD_REQUIRED",
+        "id": "206:Migros:cizmeci_time_findikli_wafer_master_teneke__400:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Çizmeci Time Fındıklı Wafer Master Teneke 400 G",
@@ -14082,7 +14361,7 @@
         "interest_tag": ""
       },
       {
-        "id": "200:Migros:aly_salsa_dip_sos_hot__300:CARD_REQUIRED",
+        "id": "207:Migros:aly_salsa_dip_sos_hot__300:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Aly Salsa Dip Sos Hot 300 G",
@@ -14117,7 +14396,7 @@
         "interest_tag": ""
       },
       {
-        "id": "201:Migros:biscolata_mood_bitter__125:CARD_REQUIRED",
+        "id": "208:Migros:biscolata_mood_bitter__125:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Biscolata Mood Bitter 125 G",
@@ -14152,7 +14431,7 @@
         "interest_tag": ""
       },
       {
-        "id": "202:Migros:biscolata_mood_bardak__125:CARD_REQUIRED",
+        "id": "209:Migros:biscolata_mood_bardak__125:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Biscolata Mood Bardak 125 G",
@@ -14187,7 +14466,7 @@
         "interest_tag": ""
       },
       {
-        "id": "203:Migros:biscolata_mood_caramel_macchiato__125:CARD_REQUIRED",
+        "id": "210:Migros:biscolata_mood_caramel_macchiato__125:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Biscolata Mood Caramel Macchiato 125 G",
@@ -14222,7 +14501,7 @@
         "interest_tag": ""
       },
       {
-        "id": "204:Migros:pol_freeze_fresh_dilim_portakal__20:CARD_REQUIRED",
+        "id": "211:Migros:pol_freeze_fresh_dilim_portakal__20:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Pol's Freeze Fresh Dilim Portakal 20 G",
@@ -14257,7 +14536,7 @@
         "interest_tag": ""
       },
       {
-        "id": "205:Migros:pol_freeze_fresh_tropikal_muz__20:CARD_REQUIRED",
+        "id": "212:Migros:pol_freeze_fresh_tropikal_muz__20:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Pol's Freeze Fresh Tropikal Muz 20 G",
@@ -14292,7 +14571,7 @@
         "interest_tag": ""
       },
       {
-        "id": "206:Migros:master_potato_orijinal_cips__160:BASKET_THRESHOLD",
+        "id": "213:Migros:master_potato_orijinal_cips__160:BASKET_THRESHOLD",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Master Potato Orijinal Cips 160 G",
@@ -14327,7 +14606,7 @@
         "interest_tag": ""
       },
       {
-        "id": "207:Migros:master_potato_soganli_eksi_kremali_cips__160:BASKET_THRESHOLD",
+        "id": "214:Migros:master_potato_soganli_eksi_kremali_cips__160:BASKET_THRESHOLD",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Master Potato Soğanlı & Ekşi Kremalı Cips 160 G",
@@ -14362,7 +14641,7 @@
         "interest_tag": ""
       },
       {
-        "id": "208:Migros:ruffles_originals_patates_cipsi_boy__193:MULTI_BUY",
+        "id": "215:Migros:ruffles_originals_patates_cipsi_boy__193:MULTI_BUY",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Ruffles Originals Patates Cipsi  Mega Boy 193 G",
@@ -14397,7 +14676,7 @@
         "interest_tag": ""
       },
       {
-        "id": "209:Migros:doritos_nacho_boy__218:MULTI_BUY",
+        "id": "216:Migros:doritos_nacho_boy__218:MULTI_BUY",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Doritos Nacho Mega Boy 218 G",
@@ -14432,7 +14711,7 @@
         "interest_tag": ""
       },
       {
-        "id": "210:Migros:master_potato_tatli_patates_soslu_cips__160:BASKET_THRESHOLD",
+        "id": "217:Migros:master_potato_tatli_patates_soslu_cips__160:BASKET_THRESHOLD",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Master Potato Tatlı Patates Soslu Cips 160 G",
@@ -14467,7 +14746,7 @@
         "interest_tag": ""
       },
       {
-        "id": "211:Migros:master_potato_barbeku_cesnili_patates_cipsi__160:BASKET_THRESHOLD",
+        "id": "218:Migros:master_potato_barbeku_cesnili_patates_cipsi__160:BASKET_THRESHOLD",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Master Potato Barbekü Çeşnili Patates Cipsi 160 G",
@@ -14502,7 +14781,7 @@
         "interest_tag": ""
       },
       {
-        "id": "212:Migros:master_potato_acili_baharatli_cips__160:BASKET_THRESHOLD",
+        "id": "219:Migros:master_potato_acili_baharatli_cips__160:BASKET_THRESHOLD",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Master Potato Acılı & Baharatlı Cips 160 G",
@@ -14537,7 +14816,7 @@
         "interest_tag": ""
       },
       {
-        "id": "213:Migros:doritos_storm_tatli_aci_super_boy__125:CARD_REQUIRED",
+        "id": "220:Migros:doritos_storm_tatli_aci_super_boy__125:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Doritos Storm Tatlı Acı Süper Boy 125 G",
@@ -14572,7 +14851,7 @@
         "interest_tag": ""
       },
       {
-        "id": "214:Migros Hemen:ruffles_originals_patates_cipsi_boy__193:MULTI_BUY",
+        "id": "221:Migros Hemen:ruffles_originals_patates_cipsi_boy__193:MULTI_BUY",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen (arama)",
         "product_name": "Ruffles Originals Patates Cipsi  Mega Boy 193 G",
@@ -14607,7 +14886,7 @@
         "interest_tag": ""
       },
       {
-        "id": "215:Migros:master_potato_sebzeli_patates_cipsi__160:BASKET_THRESHOLD",
+        "id": "222:Migros:master_potato_sebzeli_patates_cipsi__160:BASKET_THRESHOLD",
         "market": "Migros",
         "source": "migros.com.tr (arama)",
         "product_name": "Master Potato Sebzeli Patates Cipsi 160 G",
@@ -14642,7 +14921,7 @@
         "interest_tag": ""
       },
       {
-        "id": "216:Migros Hemen:master_potato_orijinal_cips__160:BASKET_THRESHOLD",
+        "id": "223:Migros Hemen:master_potato_orijinal_cips__160:BASKET_THRESHOLD",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen (arama)",
         "product_name": "Master Potato Orijinal Cips 160 G",
@@ -14677,7 +14956,7 @@
         "interest_tag": ""
       },
       {
-        "id": "217:Migros Hemen:master_potato_acili_baharatli_cips__160:BASKET_THRESHOLD",
+        "id": "224:Migros Hemen:master_potato_acili_baharatli_cips__160:BASKET_THRESHOLD",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen (arama)",
         "product_name": "Master Potato Acılı & Baharatlı Cips 160 G",
@@ -14712,7 +14991,7 @@
         "interest_tag": ""
       },
       {
-        "id": "218:Migros Hemen:master_potato_tatli_patates_soslu_cips__160:BASKET_THRESHOLD",
+        "id": "225:Migros Hemen:master_potato_tatli_patates_soslu_cips__160:BASKET_THRESHOLD",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen (arama)",
         "product_name": "Master Potato Tatlı Patates Soslu Cips 160 G",
@@ -14747,7 +15026,7 @@
         "interest_tag": ""
       },
       {
-        "id": "219:Migros Hemen:master_potato_soganli_eksi_kremali_cips__160:BASKET_THRESHOLD",
+        "id": "226:Migros Hemen:master_potato_soganli_eksi_kremali_cips__160:BASKET_THRESHOLD",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen (arama)",
         "product_name": "Master Potato Soğanlı & Ekşi Kremalı Cips 160 G",
@@ -14782,7 +15061,7 @@
         "interest_tag": ""
       },
       {
-        "id": "220:Migros:bagdat_kaya_tuzu_degirmen_kapak__115:CARD_REQUIRED",
+        "id": "227:Migros:bagdat_kaya_tuzu_degirmen_kapak__115:CARD_REQUIRED",
         "market": "Migros",
         "source": "migros.com.tr (arama)",
         "product_name": "Bağdat Kaya Tuzu Değirmen Kapak 115 G",
@@ -14817,7 +15096,7 @@
         "interest_tag": ""
       },
       {
-        "id": "221:Migros Hemen:bagdat_kaya_tuzu_degirmen_kapak__115:CARD_REQUIRED",
+        "id": "228:Migros Hemen:bagdat_kaya_tuzu_degirmen_kapak__115:CARD_REQUIRED",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen (arama)",
         "product_name": "Bağdat Kaya Tuzu Değirmen Kapak 115 G",
@@ -14852,7 +15131,7 @@
         "interest_tag": ""
       },
       {
-        "id": "222:Migros Hemen:doritos_nacho_boy__218:MULTI_BUY",
+        "id": "229:Migros Hemen:doritos_nacho_boy__218:MULTI_BUY",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen (arama)",
         "product_name": "Doritos Nacho Mega Boy 218 G",
@@ -14887,7 +15166,7 @@
         "interest_tag": ""
       },
       {
-        "id": "223:Migros Hemen:master_potato_sebzeli_patates_cipsi__160:BASKET_THRESHOLD",
+        "id": "230:Migros Hemen:master_potato_sebzeli_patates_cipsi__160:BASKET_THRESHOLD",
         "market": "Migros Hemen",
         "source": "migros.com.tr/hemen (arama)",
         "product_name": "Master Potato Sebzeli Patates Cipsi 160 G",
@@ -14922,7 +15201,7 @@
         "interest_tag": ""
       },
       {
-        "id": "224:Getir:la_lorraine_simit_lu__unk:CASH_SINGLE",
+        "id": "231:Getir:la_lorraine_simit_lu__unk:CASH_SINGLE",
         "market": "Getir",
         "source": "Getir Uygulama (Android)",
         "product_name": "La Lorraine Simit 3'lü",
@@ -14957,7 +15236,7 @@
         "interest_tag": ""
       },
       {
-        "id": "225:GetirBüyük:la_lorraine_simit_lu__unk:CASH_SINGLE",
+        "id": "232:GetirBüyük:la_lorraine_simit_lu__unk:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "La Lorraine Simit 3'lü",
@@ -14992,7 +15271,7 @@
         "interest_tag": ""
       },
       {
-        "id": "226:GetirBüyük:la_lorraine_simit__180:CASH_SINGLE",
+        "id": "233:GetirBüyük:la_lorraine_simit__180:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "La Lorraine Simit 2 x 90 g",
@@ -15027,7 +15306,42 @@
         "interest_tag": ""
       },
       {
-        "id": "227:Migros:cerezza_dev_yer_fistikli_misir_cerezi__145:MULTI_BUY",
+        "id": "234:GetirBüyük:haribo_dis_sekerleme__160:CASH_SINGLE",
+        "market": "GetirBüyük",
+        "source": "GetirBüyük Uygulama (Android)",
+        "product_name": "Haribo Diş Şekerleme 2 x 80 g",
+        "brand": "Haribo",
+        "effective_unit_price": 79.99,
+        "checkout_price": 79.99,
+        "regular_price": 99.98,
+        "gram_or_ml": 160.0,
+        "unit_kind": "g",
+        "tl_per_kg_or_l": 499.94,
+        "discount_pct_own": 20.0,
+        "condition_type": "CASH_SINGLE",
+        "condition_label_tr": "Tekli Peşin",
+        "condition_text": "",
+        "status": "ACTIVE",
+        "valid_from": null,
+        "valid_to": null,
+        "url": "getirbuyuk-app://search?q=haribo%20sirinler",
+        "cheapest_rival_market": "ŞOK",
+        "cheapest_rival_unit_price": 22.5,
+        "cheapest_rival_tl_per_kg": 500.0,
+        "diff_pct": -0.0,
+        "history_avg_tl_per_kg": null,
+        "history_min_tl_per_kg": null,
+        "history_diff_pct": null,
+        "is_historic_low": false,
+        "history_source": "",
+        "note": "",
+        "upcoming_verdict": "",
+        "tier": "ZAYIF",
+        "is_featured": false,
+        "interest_tag": ""
+      },
+      {
+        "id": "235:Migros:cerezza_dev_yer_fistikli_misir_cerezi__145:MULTI_BUY",
         "market": "Migros",
         "source": "migros.com.tr (arama)",
         "product_name": "Çerezza Dev Yer Fıstıklı Mısır Çerezi Parti Boy 145 G",
@@ -15062,7 +15376,7 @@
         "interest_tag": ""
       },
       {
-        "id": "228:Tarım Kredi Koop:eti_canga__45:CASH_SINGLE",
+        "id": "236:Tarım Kredi Koop:eti_canga__45:CASH_SINGLE",
         "market": "Tarım Kredi Koop",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Eti Canga",
@@ -15097,7 +15411,7 @@
         "interest_tag": ""
       },
       {
-        "id": "229:GetirBüyük:magnum_classic__200:CASH_SINGLE",
+        "id": "237:GetirBüyük:magnum_classic__200:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Magnum Classic 2 x 100 ml",
@@ -15132,7 +15446,7 @@
         "interest_tag": ""
       },
       {
-        "id": "230:GetirBüyük:magnum_classic__400:CASH_SINGLE",
+        "id": "238:GetirBüyük:magnum_classic__400:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Magnum Classic 4 x 100 ml",
@@ -15167,7 +15481,7 @@
         "interest_tag": ""
       },
       {
-        "id": "231:Yunus Online:cipso_tube__160:CASH_SINGLE",
+        "id": "239:Yunus Online:cipso_tube__160:CASH_SINGLE",
         "market": "Yunus Online",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Cipso Tube Çeşitleri",
@@ -15202,7 +15516,7 @@
         "interest_tag": ""
       },
       {
-        "id": "232:Migros:cipso_tirtikli_ketcap_patates_cipsi__125:MULTI_BUY",
+        "id": "240:Migros:cipso_tirtikli_ketcap_patates_cipsi__125:MULTI_BUY",
         "market": "Migros",
         "source": "migros.com.tr (arama)",
         "product_name": "Cipso Tırtıklı Ketçap Aromalı Patates Cipsi 125 G",
@@ -15237,7 +15551,7 @@
         "interest_tag": ""
       },
       {
-        "id": "233:Migros:cipso_tarladan_klasik_duz_ince_patates__125:MULTI_BUY",
+        "id": "241:Migros:cipso_tarladan_klasik_duz_ince_patates__125:MULTI_BUY",
         "market": "Migros",
         "source": "migros.com.tr (arama)",
         "product_name": "Cipso Tarladan Klasik Düz İnce Patates Cipsi 125 G",
@@ -15272,7 +15586,7 @@
         "interest_tag": ""
       },
       {
-        "id": "234:Migros:cipso_tirtikli_deniz_tuzlu_sade_patates__125:MULTI_BUY",
+        "id": "242:Migros:cipso_tirtikli_deniz_tuzlu_sade_patates__125:MULTI_BUY",
         "market": "Migros",
         "source": "migros.com.tr (arama)",
         "product_name": "Cipso Tırtıklı Deniz Tuzlu Sade Patates Cipsi 125 G",
@@ -15307,7 +15621,7 @@
         "interest_tag": ""
       },
       {
-        "id": "235:Migros:cipso_tarladan_yogurt_mevsim_yesillikleri_ince__125:MULTI_BUY",
+        "id": "243:Migros:cipso_tarladan_yogurt_mevsim_yesillikleri_ince__125:MULTI_BUY",
         "market": "Migros",
         "source": "migros.com.tr (arama)",
         "product_name": "Cipso Tarladan Yoğurt & Mevsim Yeşillikleri İnce Patates Cipsi 125 G",
@@ -15342,7 +15656,7 @@
         "interest_tag": ""
       },
       {
-        "id": "236:Migros:cizmeci_time_wafer_master__120:MULTI_BUY",
+        "id": "244:Migros:cizmeci_time_wafer_master__120:MULTI_BUY",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Çizmeci Time Wafer Master 120 G",
@@ -15377,7 +15691,7 @@
         "interest_tag": ""
       },
       {
-        "id": "237:A101:doritos_nacho_misir_cipsi__218:CASH_SINGLE",
+        "id": "245:A101:doritos_nacho_misir_cipsi__218:CASH_SINGLE",
         "market": "A101",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Doritos Nacho Mısır Cipsi",
@@ -15412,7 +15726,7 @@
         "interest_tag": ""
       },
       {
-        "id": "238:Migros:cerezza_tv_sut_misiri_misir_cerezi__117:MULTI_BUY",
+        "id": "246:Migros:cerezza_tv_sut_misiri_misir_cerezi__117:MULTI_BUY",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Çerezza TV Süt Mısırı Aromalı Mısır Çerezi Süper Boy 117 G",
@@ -15447,7 +15761,7 @@
         "interest_tag": ""
       },
       {
-        "id": "239:Migros:cerezza_kokteyl_karisik_misir_cerezi_super__117:MULTI_BUY",
+        "id": "247:Migros:cerezza_kokteyl_karisik_misir_cerezi_super__117:MULTI_BUY",
         "market": "Migros",
         "source": "migros.com.tr (arama)",
         "product_name": "Çerezza Kokteyl Karışık Mısır Çerezi Süper Boy 117 G",
@@ -15482,7 +15796,7 @@
         "interest_tag": ""
       },
       {
-        "id": "240:Migros:lay_ruffles_doritos_li_avantaj__176:MULTI_BUY",
+        "id": "248:Migros:lay_ruffles_doritos_li_avantaj__176:MULTI_BUY",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Lay's Ruffles Doritos 2'li Avantaj Paketi 176 G",
@@ -15517,7 +15831,7 @@
         "interest_tag": ""
       },
       {
-        "id": "241:Migros:cerezza_lu_coklu__103:MULTI_BUY",
+        "id": "249:Migros:cerezza_lu_coklu__103:MULTI_BUY",
         "market": "Migros",
         "source": "migros.com.tr (arama)",
         "product_name": "Çerezza 3'lü Çoklu Paket 103 G",
@@ -15552,7 +15866,7 @@
         "interest_tag": ""
       },
       {
-        "id": "242:Migros:lay_yogurt_mevsim_yesillikleri_super_boy__125:MULTI_BUY",
+        "id": "250:Migros:lay_yogurt_mevsim_yesillikleri_super_boy__125:MULTI_BUY",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Lay’s Yoğurt & Mevsim Yeşillikleri Süper Boy 125 G",
@@ -15587,7 +15901,7 @@
         "interest_tag": ""
       },
       {
-        "id": "243:Migros:cerezza_popcorn_patlamis_misir_super_boy__80:MULTI_BUY",
+        "id": "251:Migros:cerezza_popcorn_patlamis_misir_super_boy__80:MULTI_BUY",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Çerezza Popcorn Patlamış Mısır Süper Boy 80 G",
@@ -15622,7 +15936,7 @@
         "interest_tag": ""
       },
       {
-        "id": "244:Migros:cerezza_dev_baharatli_domates_sosu_misir__150:MULTI_BUY",
+        "id": "252:Migros:cerezza_dev_baharatli_domates_sosu_misir__150:MULTI_BUY",
         "market": "Migros",
         "source": "migros.com.tr (arama)",
         "product_name": "Çerezza Dev Baharatlı Domates Sosu Aromalı Mısır Çerezi Parti Boy 150 G",
@@ -15657,7 +15971,7 @@
         "interest_tag": ""
       },
       {
-        "id": "245:A101:toffifee_findikli_nugali_sutlu_cikolata__125:CASH_SINGLE",
+        "id": "253:A101:toffifee_findikli_nugali_sutlu_cikolata__125:CASH_SINGLE",
         "market": "A101",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Toffifee Fındıklı Nugalı Sütlü Çikolata",
@@ -15692,7 +16006,7 @@
         "interest_tag": ""
       },
       {
-        "id": "246:Migros:cerezza_muhabbet_biftek_sogan_misir_cerezi__60:MULTI_BUY",
+        "id": "254:Migros:cerezza_muhabbet_biftek_sogan_misir_cerezi__60:MULTI_BUY",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Çerezza Muhabbet Biftek & Soğan Aromalı Mısır Çerezi 60 G",
@@ -15727,7 +16041,7 @@
         "interest_tag": ""
       },
       {
-        "id": "247:Migros:cerezza_muhabbet_klasik__60:MULTI_BUY",
+        "id": "255:Migros:cerezza_muhabbet_klasik__60:MULTI_BUY",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Çerezza Muhabbet Klasik 60 G",
@@ -15762,7 +16076,7 @@
         "interest_tag": ""
       },
       {
-        "id": "248:Migros:cerezza_aci_baharatli_misir_cerezi_super__117:MULTI_BUY",
+        "id": "256:Migros:cerezza_aci_baharatli_misir_cerezi_super__117:MULTI_BUY",
         "market": "Migros",
         "source": "migros.com.tr (arama)",
         "product_name": "Çerezza Acı Baharatlı Mısır Çerezi Süper Boy 117 G",
@@ -15797,7 +16111,7 @@
         "interest_tag": ""
       },
       {
-        "id": "249:A101:ruffles_originals_patates_cipsi__193:CASH_SINGLE",
+        "id": "257:A101:ruffles_originals_patates_cipsi__193:CASH_SINGLE",
         "market": "A101",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Ruffles Originals Patates Cipsi",
@@ -15832,7 +16146,7 @@
         "interest_tag": ""
       },
       {
-        "id": "250:Migros:eti_karam_gurme_bitter_cikolatali_gofret__50:BASKET_THRESHOLD",
+        "id": "258:Migros:eti_karam_gurme_bitter_cikolatali_gofret__50:BASKET_THRESHOLD",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Eti Karam Gurme Bitter Çikolatalı Gofret 50 G",
@@ -15867,7 +16181,7 @@
         "interest_tag": ""
       },
       {
-        "id": "251:Migros:eti_karam_gurme_sutlu__50:BASKET_THRESHOLD",
+        "id": "259:Migros:eti_karam_gurme_sutlu__50:BASKET_THRESHOLD",
         "market": "Migros",
         "source": "migros.com.tr",
         "product_name": "Eti Karam Gurme Sütlü 50 G",
@@ -15902,7 +16216,7 @@
         "interest_tag": ""
       },
       {
-        "id": "252:Tarım Kredi Koop:biscolata_stix_sutlu__40:CASH_SINGLE",
+        "id": "260:Tarım Kredi Koop:biscolata_stix_sutlu__40:CASH_SINGLE",
         "market": "Tarım Kredi Koop",
         "source": "indirimcipanda.com (Vision)",
         "product_name": "Biscolata Stix Sütlü",
@@ -15937,7 +16251,7 @@
         "interest_tag": ""
       },
       {
-        "id": "253:ŞOK:cerezos_aci_baharat_cesnili_kulah_misir__90:CASH_SINGLE",
+        "id": "261:ŞOK:cerezos_aci_baharat_cesnili_kulah_misir__90:CASH_SINGLE",
         "market": "ŞOK",
         "source": "sokmarket.com.tr",
         "product_name": "Çerezos Acı Baharat Çeşnili Külah Mısır Çerez 90 g",
@@ -15972,7 +16286,7 @@
         "interest_tag": ""
       },
       {
-        "id": "254:A101:long_chips_truf_mantarli_patates_cipsi__75:CASH_SINGLE",
+        "id": "262:A101:long_chips_truf_mantarli_patates_cipsi__75:CASH_SINGLE",
         "market": "A101",
         "source": "A101 Uygulama (Android)",
         "product_name": "Long Chips Trüf Mantarlı Patates Cipsi 75 G",
@@ -16007,7 +16321,7 @@
         "interest_tag": ""
       },
       {
-        "id": "255:GetirBüyük:haribo_kanka_ikilisi_urun__unk:CASH_SINGLE",
+        "id": "263:GetirBüyük:haribo_kanka_ikilisi_urun__unk:CASH_SINGLE",
         "market": "GetirBüyük",
         "source": "GetirBüyük Uygulama (Android)",
         "product_name": "Haribo Kanka İkilisi 2 Ürün",
