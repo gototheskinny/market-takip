@@ -2,7 +2,8 @@
   "version": 1,
   "blocked_brands": [
     "Elit",
-    "Golf"
+    "Golf",
+    "Lav"
   ],
   "blocked_keywords": []
 }
