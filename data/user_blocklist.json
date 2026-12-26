@@ -1,7 +1,8 @@
 {
   "version": 1,
   "blocked_brands": [
-    "Elit"
+    "Elit",
+    "Golf"
   ],
   "blocked_keywords": []
 }
