@@ -89,6 +89,29 @@ NON_FOOD_HYGIENE_KEYWORDS: tuple[str, ...] = (
     "bebek bezi",
     "hijyenik ped",
     "çöp poşeti",
+    "askı",
+    "ahşap askı",
+    "elbise askısı",
+)
+
+EXTRA_EXCLUDED_CATEGORY_KEYWORDS: tuple[str, ...] = (
+    "kahve şurubu",
+    "aromalı şurup",
+    "şurup",
+    "şurubu",
+    "stevia",
+    "tatlandırıcı",
+    "börek",
+    "rulo börek",
+    "böreği",
+    "poğaça",
+    "açma",
+    "simit",
+    "hurma",
+    "hurması",
+    "kurutulmuş hurma",
+    "kurutulmuş hurması",
+    "balkhoorma",
 )
 
 # Stem matcher catches Turkish possessive/plural inflections (e.g. kolonyası, sabunu, deterjanı, şampuanı)
@@ -117,7 +140,27 @@ _RX_NON_FOOD_STEMS_ASC = re.compile(
     r"temizleyici[a-z0-9]*|"
     r"bebek\s+bez[a-z0-9]*|"
     r"hijyenik\s+ped[a-z0-9]*|"
-    r"cop\s+poset[a-z0-9]*"
+    r"cop\s+poset[a-z0-9]*|"
+    r"aski(?:si|lar|lari)?|"
+    r"elbise\s+aski[a-z0-9]*|"
+    r"ahsap\s+aski[a-z0-9]*"
+    rf"){_BOUND_R}"
+)
+
+_RX_EXTRA_EXCLUDED_STEMS_ASC = re.compile(
+    rf"{_BOUND_L}(?:"
+    r"surup(?:lar|lari)?|"
+    r"surub[a-z0-9]*|"
+    r"stevia[a-z0-9]*|"
+    r"tatlandirici[a-z0-9]*|"
+    r"borek(?:ler|leri|lik)?|"
+    r"boreg[a-z0-9]*|"
+    r"pogaca(?:si|lar|lari)?|"
+    r"acma(?:si|lar|lari)?|"
+    r"simit(?:ler|leri|i)?|"
+    r"simid[a-z0-9]*|"
+    r"hurma(?:si|lar|lari|li)?|"
+    r"balkhoorma"
     rf"){_BOUND_R}"
 )
 
@@ -352,7 +395,11 @@ class SnackFilter:
             [p for p in self.excluded_brands if p not in ("torku", "banada", "premia")]
         )
         self._rx_junk = _compile_union_regex(self.excluded_junk)
-        self._rx_category = _compile_union_regex(list(self.excluded_category_items) + list(NON_FOOD_HYGIENE_KEYWORDS))
+        self._rx_category = _compile_union_regex(
+            list(self.excluded_category_items)
+            + list(NON_FOOD_HYGIENE_KEYWORDS)
+            + list(EXTRA_EXCLUDED_CATEGORY_KEYWORDS)
+        )
         self._rx_nut_seeds = _compile_union_regex(self.excluded_nut_seeds)
         self._rx_snack = _compile_union_regex(self.snack_keywords)
 
@@ -431,6 +478,7 @@ class SnackFilter:
         if (
             _matches_union(self._rx_category, h_tr, h_asc)
             or bool(_RX_NON_FOOD_STEMS_ASC.search(h_asc))
+            or bool(_RX_EXTRA_EXCLUDED_STEMS_ASC.search(h_asc))
             or (
                 bool(cat_asc)
                 and (

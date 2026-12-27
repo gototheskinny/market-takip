@@ -95,12 +95,15 @@ class GetirCampaign:
 @dataclass
 class EvaluatedOffer:
     offer: Offer
-    tier: str  # EXTREME | YETERSIZ | ZAYIF | KARSILASTIRILAMADI
+    tier: str  # EXTREME | YETERSIZ | ZAYIF | KARSILASTIRILAMADI | OTHER
     cheapest_rival_market: Optional[str] = None
     cheapest_rival_product: Optional[str] = None
     cheapest_rival_unit_price: Optional[float] = None
     cheapest_rival_tl_per_kg: Optional[float] = None
     cheapest_rival_condition: Optional[ConditionType] = None
+    cheapest_rival_pack_count: int = 1
+    cheapest_rival_pack_label: str = ""
+    cheapest_rival_equiv_price: Optional[float] = None
     diff_pct: Optional[float] = None  # negative = cheaper than rival
     history_avg_tl_per_kg: Optional[float] = None
     note: str = ""

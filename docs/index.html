@@ -319,7 +319,9 @@
       flex-direction: column;
       gap: 3px;
     }
+    .rival { overflow-wrap: anywhere; }
     .rival strong { color: var(--text); }
+    .rival-pack { font-size: 11.5px; color: var(--muted); }
     .hist-line { font-size: 11.5px; color: var(--muted); line-height: 1.35; }
     .hist-down { color: #2dd4bf; font-weight: 700; }
     .hist-up { color: var(--amber); font-weight: 600; }
@@ -1302,9 +1304,25 @@
         }
         const diffHtml = pills.length ? `<div class="pill-group">${pills.join("")}</div>` : "";
 
-        const rivalLine = d.cheapest_rival_market
-          ? `<div class="rival">En ucuz rakip: <strong>${esc(d.cheapest_rival_market)}</strong> · ${fmtMoney(d.cheapest_rival_unit_price)}${d.cheapest_rival_tl_per_kg ? ` (${Number(d.cheapest_rival_tl_per_kg).toFixed(1).replace(".", ",")} TL/${unitLbl})` : ""}</div>`
-          : `<div class="rival">Rakip eşleşmesi yok</div>`;
+        const rivalPackCount = Number(d.cheapest_rival_pack_count || 1);
+        const rivalPackLabel = String(d.cheapest_rival_pack_label || "").trim();
+        const rivalEquivNum = (d.cheapest_rival_equiv_price !== null && d.cheapest_rival_equiv_price !== undefined)
+          ? Number(d.cheapest_rival_equiv_price)
+          : NaN;
+        const hasRivalEquiv = !Number.isNaN(rivalEquivNum) && rivalEquivNum > 0 && (rivalPackCount >= 2 || Boolean(rivalPackLabel));
+        const rivalKgText = d.cheapest_rival_tl_per_kg
+          ? `${Number(d.cheapest_rival_tl_per_kg).toFixed(1).replace(".", ",")} TL/${unitLbl}`
+          : "";
+        let rivalLine = `<div class="rival">Rakip eşleşmesi yok</div>`;
+        if (d.cheapest_rival_market) {
+          if (hasRivalEquiv) {
+            const packTag = rivalPackLabel || `${rivalPackCount}'li`;
+            const packDetail = `${esc(packTag)}: ${fmtMoney(d.cheapest_rival_unit_price)}${rivalKgText ? ` · ${rivalKgText}` : ""}`;
+            rivalLine = `<div class="rival">En ucuz rakip: <strong>${esc(d.cheapest_rival_market)}</strong> · <strong>${fmtMoney(rivalEquivNum)}</strong>/eşdeğer <span class="rival-pack">(${packDetail})</span></div>`;
+          } else {
+            rivalLine = `<div class="rival">En ucuz rakip: <strong>${esc(d.cheapest_rival_market)}</strong> · ${fmtMoney(d.cheapest_rival_unit_price)}${rivalKgText ? ` (${rivalKgText})` : ""}</div>`;
+          }
+        }
 
         let historyLine = "";
         const hasHistAvg = d.history_avg_tl_per_kg !== null && d.history_avg_tl_per_kg !== undefined && Number(d.history_avg_tl_per_kg) > 0;

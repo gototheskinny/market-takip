@@ -34,7 +34,9 @@ from market_takip.filters import SnackFilter, load_user_blocklist
 from market_takip.matcher import evaluate_offers
 from market_takip.models import ConditionType, GetirCampaign, MarketRunResult, OfferStatus
 from market_takip.normalizer import (
+    extract_pack_count,
     finalize_offer,
+    is_combo_bundle,
     parse_condition,
     parse_turkish_date_range,
     parse_weight,
@@ -2647,16 +2649,18 @@ class TestSanitizationAndPipeline(unittest.TestCase):
         self.assertEqual(sf_override.evaluate("Şölen Nutymax 44 g", "Şölen"), (False, "user_blocked_brand"))
         self.assertEqual(sf_override.evaluate("Haribo Altın Ayıcık 130 g", "Haribo"), (True, "ok"))
 
-        # 3. Real repo deploy_github collector includes data/user_blocklist.json & sw.js v7 + UI Migros Hemen
+        # 3. Real repo deploy_github collector includes data/user_blocklist.json & sw.js v8 + UI Migros Hemen & rival pack
         real_root = Path(load_config()["_project_root"])
         collected = {p for p, _ in collect_project_files(real_root)}
         self.assertIn("data/user_blocklist.json", collected)
         sw_text = (real_root / "docs" / "sw.js").read_text(encoding="utf-8")
-        self.assertIn("cankiri-firsat-shell-v7", sw_text)
+        self.assertIn("cankiri-firsat-shell-v8", sw_text)
         html_text = (real_root / "docs" / "index.html").read_text(encoding="utf-8")
         self.assertIn('"Migros Hemen"', html_text)
         self.assertIn(".m-migroshemen", html_text)
         self.assertIn("#000000", html_text)
+        self.assertIn("cheapest_rival_equiv_price", html_text)
+        self.assertIn("cheapest_rival_pack_label", html_text)
 
         # 4. merge_user_blocklist_bytes preserves remote phone blocks on PC deploys
         empty_local = json.dumps({"version": 1, "blocked_brands": [], "blocked_keywords": []}).encode("utf-8")
@@ -3143,6 +3147,514 @@ class TestMigrosRestAndNonFoodFilters(unittest.TestCase):
         self.assertEqual(by_path.get("data/migros_snapshot.json"), "remote_migros_sha_999")
         # Older local migros_snapshot.json must NOT have been uploaded as a blob
         self.assertFalse(any("2026-12-25T10:00:00" in b for b in uploaded_blobs))
+
+
+class TestMultiPackBimAktuelAndLeakRegressions(unittest.TestCase):
+    def setUp(self) -> None:
+        self.cfg = load_config()
+        self.tmp = tempfile.TemporaryDirectory()
+        self.proj_dir = Path(self.tmp.name)
+        (self.proj_dir / "data").mkdir(parents=True, exist_ok=True)
+        (self.proj_dir / "docs").mkdir(parents=True, exist_ok=True)
+        (self.proj_dir / "reports").mkdir(parents=True, exist_ok=True)
+        self.cfg = {
+            **self.cfg,
+            "_project_root": str(self.proj_dir),
+            "_user_blocklist": {"blocked_brands": [], "blocked_keywords": []},
+        }
+        self.db = MarketDB(self.proj_dir / "test.db")
+        self.sf = SnackFilter(self.cfg)
+
+    def tearDown(self) -> None:
+        self.db.close()
+        self.tmp.cleanup()
+
+    def test_extract_pack_count_is_combo_bundle_and_non_adjacent_weights(self) -> None:
+        # extract_pack_count positive & false-positive checks
+        self.assertEqual(extract_pack_count("Tadelle Fındıklı 2 x 62 g"), 2)
+        self.assertEqual(extract_pack_count("Tadelle Fındıklı 62 g x 2"), 2)
+        self.assertEqual(extract_pack_count("Eti Karam Gurme x 3"), 3)
+        self.assertEqual(extract_pack_count("Eti Karam Gurme (x2)"), 2)
+        self.assertEqual(extract_pack_count("Patos Acılı Paketi 2 Adet"), 2)
+        self.assertEqual(extract_pack_count("La Lorraine Berliner Paketi 4 Ürün"), 4)
+        self.assertEqual(extract_pack_count("Snickers 3'lü Paket"), 3)
+        self.assertEqual(extract_pack_count("7Days Kruvasan 60 g"), 1)
+        self.assertEqual(extract_pack_count("Cheetos 3D Mısır Çerezi 80 g"), 1)
+        self.assertEqual(extract_pack_count("Haribo Altın Ayıcık 100 g"), 1)
+        self.assertEqual(extract_pack_count("Eti Browni 1 Adet"), 1)
+
+        # is_combo_bundle positive checks
+        self.assertTrue(is_combo_bundle("Doritos Taco 114 G + Jalapeno Dip Sos 50 G"))
+        self.assertTrue(is_combo_bundle("Lays Klasik & Ruffles Ketçap 2 Adet"))
+        self.assertTrue(is_combo_bundle("Doritos & Çerezza & Ruffles Paketi 4 Adet"))
+        self.assertTrue(is_combo_bundle("Kinder Joy & Kinder Pingui 4 Adet"))
+        self.assertTrue(is_combo_bundle("Lay's Ruffles Doritos 2'li Avantaj Paketi 176 G"))
+
+        # is_combo_bundle single-SKU flavor preservation
+        self.assertFalse(is_combo_bundle("Pringles Orijinal & Ekşi Krema 165 g"))
+        self.assertFalse(is_combo_bundle("Algida Magnum Double Karadut & Böğürtlen 85 ml"))
+        self.assertFalse(is_combo_bundle("Eti Tutku Fındık & Kakao 100 g"))
+        self.assertFalse(is_combo_bundle("Milka Cookies & Cream 100 g"))
+        self.assertFalse(is_combo_bundle("Haribo Friends & Party 160 g"))
+        self.assertFalse(is_combo_bundle("Eti Browni Intense 50 g"))
+
+        # Non-adjacent & parenthesized weight multiplier parsing
+        self.assertEqual(parse_weight("Patos Acılı 50 g Özel Paket x 2"), (100.0, "g"))
+        self.assertEqual(parse_weight("Tadelle Sütlü 70 g (x2)"), (140.0, "g"))
+        self.assertEqual(parse_weight("Tadelle Sütlü 70 gr (2'li)"), (140.0, "g"))
+        self.assertEqual(parse_weight("Eti Canga 45 g Klasik x 3"), (135.0, "g"))
+        # Cheetos Shots 3'lü Paket 42 G stays 42g total (3x14g)
+        self.assertEqual(parse_weight("Cheetos Shots 3'lü Paket 42 G"), (42.0, "g"))
+
+    def test_multipack_weightless_comparison_combo_rejection_and_equiv_export(self) -> None:
+        today = date(2026, 12, 27)
+        offers = [
+            # 1. Weightless 2 Adet vs 1 Adet: per-unit 145.99/2 = 72.995 vs 75.0 -> -2.7% (ZAYIF), NOT +94.7% or fake EXTREME
+            finalize_offer(
+                market="GetirBüyük",
+                source="GetirBüyük Uygulama (Android)",
+                product_name="Patos Acılı Paketi 2 Adet",
+                brand="Patos",
+                checkout_price=145.99,
+                today=today,
+            ),
+            finalize_offer(
+                market="Migros",
+                source="migros.com.tr",
+                product_name="Patos Acılı Paketi",
+                brand="Patos",
+                checkout_price=75.00,
+                today=today,
+            ),
+            # 2. Combo bundle must NOT match plain single SKU
+            finalize_offer(
+                market="Migros",
+                source="migros.com.tr",
+                product_name="Doritos Taco 114 G + Jalapeno Dip Sos 50 G",
+                brand="Doritos",
+                checkout_price=119.90,
+                today=today,
+            ),
+            finalize_offer(
+                market="ŞOK",
+                source="sokmarket.com.tr",
+                product_name="Doritos Taco Mısır Cipsi 114 G",
+                brand="Doritos",
+                checkout_price=49.90,
+                today=today,
+            ),
+            # 3. Single-pack target vs 2x70g multi-pack rival -> exports cheapest_rival_equiv_price & pack_label
+            finalize_offer(
+                market="Migros",
+                source="migros.com.tr",
+                product_name="Tadelle King Fındıklı Çikolata 70 g",
+                brand="Tadelle",
+                checkout_price=30.00,
+                today=today,
+            ),
+            finalize_offer(
+                market="Getir",
+                source="Getir Uygulama (Android)",
+                product_name="Tadelle King Fındıklı Çikolata 2 x 70 g",
+                brand="Tadelle",
+                checkout_price=98.99,
+                today=today,
+                is_snack_baseline=True,
+            ),
+            # 4. Pukka Kurutulmuş Domatesli must NOT match Pukka Trüf Mantarlı
+            finalize_offer(
+                market="Migros",
+                source="migros.com.tr",
+                product_name="Pukka Kurutulmuş Domatesli Patates Cipsi 70 G",
+                brand="Pukka",
+                checkout_price=59.90,
+                today=today,
+            ),
+            finalize_offer(
+                market="Migros Hemen",
+                source="migros.com.tr/hemen",
+                product_name="Pukka Trüf Mantarlı Patates Cipsi 70 G",
+                brand="Pukka",
+                checkout_price=134.90,
+                today=today,
+            ),
+        ]
+        res = evaluate_offers(offers, self.cfg, db=self.db, today=today)
+        all_evs = [
+            ev
+            for k in ("extreme", "yetersiz", "zayif", "karsilastirilamadi")
+            for ev in res[k]
+        ]
+        by_name_mkt = {(ev.offer.market, ev.offer.product_name): ev for ev in all_evs}
+
+        # Weightless 2 Adet vs 1 Adet
+        gb_patos = by_name_mkt[("GetirBüyük", "Patos Acılı Paketi 2 Adet")]
+        self.assertEqual(gb_patos.cheapest_rival_market, "Migros")
+        self.assertAlmostEqual(gb_patos.diff_pct or 0.0, -2.7, places=1)
+        mig_patos = by_name_mkt[("Migros", "Patos Acılı Paketi")]
+        self.assertEqual(mig_patos.cheapest_rival_market, "GetirBüyük")
+        self.assertEqual(mig_patos.cheapest_rival_pack_count, 2)
+        self.assertEqual(mig_patos.cheapest_rival_pack_label, "2'li")
+        self.assertAlmostEqual(mig_patos.cheapest_rival_equiv_price or 0.0, 73.00, places=2)
+
+        # Combo bundle rejected against single SKU
+        combo_ev = by_name_mkt[("Migros", "Doritos Taco 114 G + Jalapeno Dip Sos 50 G")]
+        self.assertIsNone(combo_ev.cheapest_rival_market)
+        plain_ev = by_name_mkt[("ŞOK", "Doritos Taco Mısır Cipsi 114 G")]
+        self.assertIsNone(plain_ev.cheapest_rival_market)
+
+        # Pukka Domatesli vs Pukka Trüf rejected
+        pukka_dom = by_name_mkt[("Migros", "Pukka Kurutulmuş Domatesli Patates Cipsi 70 G")]
+        self.assertIsNone(pukka_dom.cheapest_rival_market)
+
+        # Single-pack vs 2x70g rival exports equiv_price & pack_label in web_exporter + reporter
+        tad_ev = by_name_mkt[("Migros", "Tadelle King Fındıklı Çikolata 70 g")]
+        self.assertEqual(tad_ev.tier, "EXTREME")
+        self.assertEqual(tad_ev.cheapest_rival_market, "Getir")
+        self.assertEqual(tad_ev.cheapest_rival_pack_count, 2)
+        self.assertEqual(tad_ev.cheapest_rival_pack_label, "2x70g")
+        self.assertAlmostEqual(tad_ev.cheapest_rival_equiv_price or 0.0, 49.49, places=2)
+
+        out_json = self.proj_dir / "docs" / "data.json"
+        payload = export_web_data([], res, {"cache_hits": 0, "api_calls": 0, "errors": 0}, self.cfg, out_json)
+        tad_json = [d for d in payload["deals"]["extreme"] if d["product_name"] == "Tadelle King Fındıklı Çikolata 70 g"][0]
+        self.assertEqual(tad_json["cheapest_rival_pack_count"], 2)
+        self.assertEqual(tad_json["cheapest_rival_pack_label"], "2x70g")
+        self.assertAlmostEqual(tad_json["cheapest_rival_equiv_price"], 49.49, places=2)
+
+        md = generate_markdown_report([], res, {}, self.cfg, self.proj_dir / "reports" / "r.md")
+        self.assertIn("49.49 TL/eşdeğer (2x70g: 98.99 TL", md)
+
+    def test_bim_ultra_mainstream_rival_restriction_and_antique_bim_guard(self) -> None:
+        today = date(2026, 12, 27)
+        offers = [
+            # 1. Realistic mainstream BİM staple (Eti Canga) MUST be allowed as rival
+            finalize_offer(
+                market="Migros",
+                source="migros.com.tr",
+                product_name="Eti Canga 45 g",
+                brand="Eti",
+                checkout_price=24.00,
+                today=today,
+            ),
+            finalize_offer(
+                market="BİM",
+                source="marketfiyati.org.tr",
+                product_name="Eti Canga 45 g",
+                brand="Eti",
+                checkout_price=21.00,  # 87.5% of Migros -> realistic!
+                today=today,
+                is_snack_baseline=True,
+            ),
+            # 2. Non-mainstream BİM items (Chamallows Piknik, Lay's Trüf, Master Potato) REJECTED as rival & demoted
+            finalize_offer(
+                market="Migros",
+                source="migros.com.tr",
+                product_name="Haribo Chamallows Piknik 300 g",
+                brand="Haribo",
+                checkout_price=95.00,
+                today=today,
+            ),
+            finalize_offer(
+                market="BİM",
+                source="marketfiyati.org.tr",
+                product_name="Haribo Chamallows Piknik 300 g",
+                brand="Haribo",
+                checkout_price=39.00,
+                today=today,
+            ),
+            finalize_offer(
+                market="A101",
+                source="a101.com.tr",
+                product_name="Lay's Trüf Aromalı Patates Cipsi 125 g",
+                brand="Lay's",
+                checkout_price=65.00,
+                today=today,
+            ),
+            finalize_offer(
+                market="BİM",
+                source="marketfiyati.org.tr",
+                product_name="Lay's Trüf Aromalı Patates Cipsi 125 g",
+                brand="Lay's",
+                checkout_price=41.50,
+                today=today,
+            ),
+            finalize_offer(
+                market="ŞOK",
+                source="sokmarket.com.tr",
+                product_name="Master Potato Orijinal 220 g",
+                brand="Master Potato",
+                checkout_price=149.00,
+                today=today,
+            ),
+            finalize_offer(
+                market="BİM",
+                source="marketfiyati.org.tr",
+                product_name="Master Potato Orijinal 220 g",
+                brand="Master Potato",
+                checkout_price=99.00,
+                today=today,
+            ),
+            # 3. Antique BİM outlier guard (Tadelle 8 TL, Browni Intense 12 TL, Haribo 130 TL/kg)
+            finalize_offer(
+                market="A101",
+                source="a101.com.tr",
+                product_name="Tadelle Gofret 28 g",
+                brand="Tadelle",
+                checkout_price=18.00,
+                regular_price=28.00,
+                today=today,
+            ),
+            finalize_offer(
+                market="Migros",
+                source="migros.com.tr",
+                product_name="Tadelle Gofret 28 g",
+                brand="Tadelle",
+                checkout_price=28.00,
+                today=today,
+                is_snack_baseline=True,
+            ),
+            finalize_offer(
+                market="BİM",
+                source="marketfiyati.org.tr",
+                product_name="Tadelle Gofret 28 g",
+                brand="Tadelle",
+                checkout_price=8.00,  # Antique ghost price!
+                today=today,
+            ),
+            finalize_offer(
+                market="Migros",
+                source="migros.com.tr",
+                product_name="Eti Browni Intense 50 g",
+                brand="Eti",
+                checkout_price=26.00,
+                today=today,
+            ),
+            finalize_offer(
+                market="BİM",
+                source="marketfiyati.org.tr",
+                product_name="Eti Browni Intense 50 g",
+                brand="Eti",
+                checkout_price=12.00,  # Antique ghost price (<0.65 * 26)!
+                today=today,
+            ),
+            finalize_offer(
+                market="ŞOK",
+                source="sokmarket.com.tr",
+                product_name="Haribo Altın Ayıcık 130 g",
+                brand="Haribo",
+                checkout_price=48.00,
+                regular_price=72.00,
+                today=today,
+            ),
+            finalize_offer(
+                market="Migros",
+                source="migros.com.tr",
+                product_name="Haribo Altın Ayıcık 130 g",
+                brand="Haribo",
+                checkout_price=72.00,
+                today=today,
+                is_snack_baseline=True,
+            ),
+            finalize_offer(
+                market="BİM",
+                source="marketfiyati.org.tr",
+                product_name="Haribo Altın Ayıcık 130 g",
+                brand="Haribo",
+                checkout_price=16.90,  # 130 TL/kg antique ghost price!
+                today=today,
+            ),
+        ]
+        res = evaluate_offers(offers, self.cfg, db=self.db, today=today)
+        all_evs = [
+            ev
+            for k in ("extreme", "yetersiz", "zayif", "karsilastirilamadi")
+            for ev in res[k]
+        ]
+        by_key = {(ev.offer.market, ev.offer.product_name): ev for ev in all_evs}
+
+        # Realistic mainstream BİM Canga allowed as rival
+        self.assertEqual(by_key[("Migros", "Eti Canga 45 g")].cheapest_rival_market, "BİM")
+
+        # Non-mainstream BİM blocked as rivals
+        self.assertIsNone(by_key[("Migros", "Haribo Chamallows Piknik 300 g")].cheapest_rival_market)
+        self.assertIsNone(by_key[("A101", "Lay's Trüf Aromalı Patates Cipsi 125 g")].cheapest_rival_market)
+        self.assertIsNone(by_key[("ŞOK", "Master Potato Orijinal 220 g")].cheapest_rival_market)
+
+        # Antique BİM blocked as rivals so real deals survive against real retail peers
+        a101_tad = by_key[("A101", "Tadelle Gofret 28 g")]
+        self.assertEqual(a101_tad.cheapest_rival_market, "Migros")
+        self.assertEqual(a101_tad.tier, "EXTREME")
+        self.assertIsNone(by_key[("Migros", "Eti Browni Intense 50 g")].cheapest_rival_market)
+        sok_har = by_key[("ŞOK", "Haribo Altın Ayıcık 130 g")]
+        self.assertEqual(sok_har.cheapest_rival_market, "Migros")
+        self.assertEqual(sok_har.tier, "EXTREME")
+
+        # Antique & non-mainstream BİM targets demoted to OTHER (not in featured/extreme)
+        for prod in (
+            "Haribo Chamallows Piknik 300 g",
+            "Lay's Trüf Aromalı Patates Cipsi 125 g",
+            "Master Potato Orijinal 220 g",
+            "Tadelle Gofret 28 g",
+            "Eti Browni Intense 50 g",
+            "Haribo Altın Ayıcık 130 g",
+        ):
+            ev_bim = by_key[("BİM", prod)]
+            self.assertEqual(ev_bim.tier, "OTHER", f"Expected BİM {prod} demoted to OTHER")
+            self.assertFalse(ev_bim.is_featured)
+            self.assertIn("eski/stoksuz", ev_bim.note)
+        self.assertFalse(any(e.offer.market == "BİM" for e in res["featured"]))
+        self.assertFalse(any(e.offer.market == "BİM" for e in res["extreme"]))
+
+    def test_hot_aktuel_launch_day_sellout_rule(self) -> None:
+        today = date(2026, 12, 27)
+        offers = [
+            # 1. Past launch-day BİM aktüel (valid_from < today) -> demoted & excluded from rivals
+            finalize_offer(
+                market="BİM",
+                source="bim.com.tr",
+                product_name="Snickers Bar Çikolata 50 g",
+                brand="Snickers",
+                checkout_price=20.00,
+                regular_price=40.00,
+                date_text="25 Aralık Cuma",
+                today=today,
+            ),
+            finalize_offer(
+                market="Migros",
+                source="migros.com.tr",
+                product_name="Snickers Bar Çikolata 50 g",
+                brand="Snickers",
+                checkout_price=38.00,
+                today=today,
+            ),
+            # 2. Launch-day aktüel (valid_from == today) -> PRESERVED as EXTREME + featured!
+            finalize_offer(
+                market="BİM",
+                source="bim.com.tr",
+                product_name="Twix Xtra Çikolata 75 g",
+                brand="Twix",
+                checkout_price=25.00,
+                regular_price=50.00,
+                date_text="27 Aralık 2026",
+                today=today,
+            ),
+            finalize_offer(
+                market="Migros",
+                source="migros.com.tr",
+                product_name="Twix Xtra Çikolata 75 g",
+                brand="Twix",
+                checkout_price=50.00,
+                today=today,
+                is_snack_baseline=True,
+            ),
+            # 3. Future aktüel (valid_from > today) -> PRESERVED in upcoming!
+            finalize_offer(
+                market="A101",
+                source="indirimcipanda.com (Vision)",
+                product_name="Toblerone Sütlü Çikolata 100 g",
+                brand="Toblerone",
+                checkout_price=55.00,
+                regular_price=99.00,
+                date_text="30 Aralık 2026 - 5 Ocak 2027",
+                today=today,
+            ),
+            finalize_offer(
+                market="Migros",
+                source="migros.com.tr",
+                product_name="Toblerone Sütlü Çikolata 100 g",
+                brand="Toblerone",
+                checkout_price=99.00,
+                today=today,
+                is_snack_baseline=True,
+            ),
+            # 4. Past launch-day A101 indirimcipanda hot deal -> demoted & excluded from rivals
+            finalize_offer(
+                market="A101",
+                source="indirimcipanda.com (Vision)",
+                product_name="Bounty Sütlü Çikolata 57 g",
+                brand="Bounty",
+                checkout_price=22.00,
+                regular_price=45.00,
+                date_text="24-30 Aralık 2026",
+                today=today,
+            ),
+            finalize_offer(
+                market="ŞOK",
+                source="sokmarket.com.tr",
+                product_name="Bounty Sütlü Çikolata 57 g",
+                brand="Bounty",
+                checkout_price=44.00,
+                today=today,
+            ),
+        ]
+        res = evaluate_offers(offers, self.cfg, db=self.db, today=today)
+        all_active = [
+            ev
+            for k in ("extreme", "yetersiz", "zayif", "karsilastirilamadi")
+            for ev in res[k]
+        ]
+        by_key = {(ev.offer.market, ev.offer.product_name): ev for ev in all_active}
+
+        # Past launch-day BİM Snickers & A101 Bounty demoted and excluded as rivals
+        bim_snk = by_key[("BİM", "Snickers Bar Çikolata 50 g")]
+        self.assertEqual(bim_snk.tier, "OTHER")
+        self.assertFalse(bim_snk.is_featured)
+        self.assertIn("satış günü geçti (25.12)", bim_snk.note)
+        self.assertIsNone(by_key[("Migros", "Snickers Bar Çikolata 50 g")].cheapest_rival_market)
+
+        a101_bnt = by_key[("A101", "Bounty Sütlü Çikolata 57 g")]
+        self.assertEqual(a101_bnt.tier, "OTHER")
+        self.assertFalse(a101_bnt.is_featured)
+        self.assertIn("satış günü geçti (24.12)", a101_bnt.note)
+        self.assertIsNone(by_key[("ŞOK", "Bounty Sütlü Çikolata 57 g")].cheapest_rival_market)
+
+        # Launch-day BİM Twix (valid_from == today) preserved in extreme & featured
+        bim_twix = by_key[("BİM", "Twix Xtra Çikolata 75 g")]
+        self.assertEqual(bim_twix.tier, "EXTREME")
+        self.assertTrue(bim_twix.is_featured)
+        self.assertIn("Twix Xtra Çikolata 75 g", {e.offer.product_name for e in res["featured"]})
+
+        # Future aktüel Toblerone (valid_from > today) preserved in upcoming
+        self.assertEqual(len(res["upcoming"]), 1)
+        self.assertEqual(res["upcoming"][0].offer.product_name, "Toblerone Sütlü Çikolata 100 g")
+        self.assertEqual(res["upcoming"][0].upcoming_verdict, "BEKLE (EXTREME)")
+
+    def test_non_snack_leaks_rejected_and_yaml_parser_parity(self) -> None:
+        import yaml
+
+        real_cfg_text = (Path(load_config()["_project_root"]) / "config.yaml").read_text(encoding="utf-8")
+        self.assertEqual(_parse_simple_yaml(real_cfg_text), yaml.safe_load(real_cfg_text))
+
+        leaks = [
+            ("Huub Ahşap Desenli Askı 3'lü", "Huub"),
+            ("Kent Boringer Kahve Şurubu 3x300 Ml", "Kent Boringer"),
+            ("Kent Boringer Ananas Mango Aromalı Şurup 355 Ml", "Kent Boringer"),
+            ("Kent Boringer Stevia Toz Tatlandırıcı 250 G", "Kent Boringer"),
+            ("Patatesli Rulo Börek 75 G", ""),
+            ("Ispanaklı Peynirli Rulo Börek 75 G", ""),
+            ("La Lorraine Simit 3'lü", "La Lorraine"),
+            ("La Lorraine Simit 2 x 90 g", "La Lorraine"),
+            ("Balkhoorma Kurutulmuş Hurması 100 G", "Balkhoorma"),
+            ("Sade Poğaça 80 G", ""),
+            ("Zeytinli Açma 90 G", ""),
+        ]
+        for name, brand in leaks:
+            keep, reason = self.sf.evaluate(name, brand)
+            self.assertFalse(keep, f"Should reject non-snack leak: {name}")
+            self.assertEqual(reason, "excluded_category", f"Unexpected reason for {name}: {reason}")
+
+        # Legitimate snacks still pass
+        kept = [
+            ("Uno Kruvasan Çikolatalı 60 g", "Uno"),
+            ("Eti Browni Intense 50 g", "Eti"),
+            ("Pukka Kurutulmuş Domatesli Patates Cipsi 70 G", "Pukka"),
+            ("Haribo Altın Ayıcık 130 g", "Haribo"),
+            ("Magnum Classic Dondurma 100 ml", "Magnum"),
+        ]
+        for name, brand in kept:
+            keep, reason = self.sf.evaluate(name, brand)
+            self.assertTrue(keep, f"Should keep legitimate snack: {name} (got {reason})")
 
 
 if __name__ == "__main__":

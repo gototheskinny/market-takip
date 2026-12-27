@@ -34,6 +34,13 @@ def _fmt_rival(e: EvaluatedOffer) -> str:
     if not e.cheapest_rival_market:
         return "Rakip bulunamadı"
     unit_lbl = "TL/kg" if e.offer.unit_kind == "g" else "TL/L"
+    equiv = getattr(e, "cheapest_rival_equiv_price", None)
+    pack_cnt = int(getattr(e, "cheapest_rival_pack_count", 1) or 1)
+    pack_lbl = str(getattr(e, "cheapest_rival_pack_label", "") or "")
+    if equiv is not None and (pack_cnt >= 2 or pack_lbl):
+        lbl = pack_lbl or f"{pack_cnt}'li"
+        kg_part = f" · {e.cheapest_rival_tl_per_kg:.1f} {unit_lbl}" if e.cheapest_rival_tl_per_kg else ""
+        return f"{e.cheapest_rival_market}: {equiv:.2f} TL/eşdeğer ({lbl}: {e.cheapest_rival_unit_price:.2f} TL{kg_part})"
     kg_str = f" ({e.cheapest_rival_tl_per_kg:.1f} {unit_lbl})" if e.cheapest_rival_tl_per_kg else ""
     return f"{e.cheapest_rival_market}: {e.cheapest_rival_unit_price:.2f} TL{kg_str}"
 

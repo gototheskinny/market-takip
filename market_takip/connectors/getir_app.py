@@ -15,8 +15,8 @@ from typing import Any, Callable, Optional
 
 from ..db import MarketDB
 from ..filters import SnackFilter
-from ..models import GetirCampaign, Offer
-from ..normalizer import ascii_fold, finalize_offer, parse_weight, tr_lower
+from ..models import ConditionType, GetirCampaign, Offer
+from ..normalizer import ascii_fold, extract_pack_count, finalize_offer, parse_condition, parse_weight, tr_lower
 from ..vision import MINIMAL_THINKING_MODELS, _read_windows_user_env
 
 GETIR_SERVICE = "getir"
@@ -394,16 +394,56 @@ def make_app_searcher(cfg: dict[str, Any], service: str = GETIR_SERVICE) -> Opti
     return _SessionSearcher()
 
 
+_RAW_PACK_NOISE_RE = re.compile(
+    r"(?:tl|₺|%|/\s*adet|al\s+\d|ode|indirim|sepette|tukendi|stokta)",
+    re.IGNORECASE,
+)
+
+
+def _compose_getir_product_name(item: dict[str, Any]) -> str:
+    """Ensure Getir `unit_text` (e.g. '2 x 62 g', 'x 2', '2 Adet') is preserved on product_name."""
+    name = re.sub(r"\s+", " ", str(item.get("name") or "")).strip()
+    if not name:
+        return ""
+
+    unit_text = re.sub(r"\s+", " ", str(item.get("unit_text") or "")).strip()
+    if unit_text and ascii_fold(unit_text) not in ascii_fold(name):
+        name = f"{name} {unit_text}".strip()
+
+    # Fallback: rescue weight/pack token from raw_texts when Android TextView missed unit_text
+    if parse_weight(name)[0] is None and extract_pack_count(name) == 1:
+        raw_texts = item.get("raw_texts")
+        if isinstance(raw_texts, list):
+            name_fold = ascii_fold(name)
+            for entry in raw_texts:
+                for part in re.split(r"[|\n]+", str(entry or "")):
+                    seg = re.sub(r"\s+", " ", part).strip()
+                    if not seg or len(seg) > 30:
+                        continue
+                    seg_fold = ascii_fold(seg)
+                    if seg_fold in name_fold or _RAW_PACK_NOISE_RE.search(seg_fold):
+                        continue
+                    if parse_weight(seg)[0] is not None or extract_pack_count(seg) >= 2:
+                        name = f"{name} {seg}".strip()
+                        return name
+    return name
+
+
 def _build_condition_text(item: dict[str, Any]) -> str:
     badge = str(item.get("badge") or "").strip()
+    mb = item.get("multi_buy")
+    mb_text = str(mb["text"]).strip() if isinstance(mb, dict) and mb.get("text") else ""
     if badge:
         m_buy = re.search(r"(\d{1,3}(?:\.\d{3})*,\d{1,2}|\d+(?:[.,]\d{1,2})?)\s*TL['’]?ye\s*al", badge, re.IGNORECASE)
         if m_buy:
             return f"Sepette {m_buy.group(1)} TL"
+        if mb_text:
+            ct_b, eff_b, _ = parse_condition(badge, 100.0)
+            if ct_b == ConditionType.CASH_SINGLE and eff_b == 100.0:
+                return mb_text
         return badge
-    mb = item.get("multi_buy")
-    if isinstance(mb, dict) and mb.get("text"):
-        return str(mb["text"])
+    if mb_text:
+        return mb_text
     return ""
 
 
@@ -426,10 +466,10 @@ def getir_items_to_offers_with_stock(
 
     offers: list[Offer] = []
     oos_items: list[dict[str, Any]] = []
-    seen_keys: set[str] = set()
+    seen_keys: set[tuple[str, int, str]] = set()
 
     for item in items:
-        name = str(item.get("name") or "").strip()
+        name = _compose_getir_product_name(item)
         price = item.get("price")
         if not name or not price or float(price) <= 0:
             continue
@@ -472,9 +512,10 @@ def getir_items_to_offers_with_stock(
             today=ref_today,
             is_snack_baseline=(old_price is None and not condition_text),
         )
-        if offer.normalized_key in seen_keys:
+        dedup_key = (offer.normalized_key, extract_pack_count(offer.product_name), offer.condition_type.value)
+        if dedup_key in seen_keys:
             continue
-        seen_keys.add(offer.normalized_key)
+        seen_keys.add(dedup_key)
         offers.append(offer)
 
     return offers, oos_items

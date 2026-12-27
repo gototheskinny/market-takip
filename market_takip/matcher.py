@@ -1,16 +1,91 @@
 from __future__ import annotations
 
 import re
-from datetime import date
+from datetime import date, datetime
 from typing import Any, Optional
 
 from .db import MarketDB
 from .models import ConditionType, EvaluatedOffer, Offer, OfferStatus
-from .normalizer import ascii_fold
+from .normalizer import ascii_fold, extract_pack_count, is_combo_bundle
 
 AGGREGATOR_MARKETS: frozenset[str] = frozenset({"Akakçe (Web)"})
 AGGREGATOR_OUTLIER_RATIO = 0.70
+BIM_ANTIQUE_OUTLIER_RATIO = 0.65
 UPCOMING_REASONABLE_MAX_DIFF_PCT = 15.0
+
+# Limited/seasonal/specialty items that must NEVER pass as permanent everyday BİM shelf staples
+BIM_NON_MAINSTREAM_PHRASES: tuple[str, ...] = (
+    " truf ",
+    " chamallows ",
+    " piknik ",
+    " damla ",
+    " flipperz ",
+    " master potato ",
+    " kent boringer ",
+    " schogetten ",
+    " sour patch ",
+    " sourpatch ",
+    " miami ",
+    " roulette ",
+    " phantasia ",
+    " labeby ",
+    " long chips ",
+    " funchos ",
+    " pukka ",
+    " friends ",
+)
+
+_BIM_ETI_CORE_LINES: tuple[str, ...] = (
+    " browni ",
+    " karam ",
+    " canga ",
+    " popkek ",
+    " tutku ",
+    " nero ",
+    " cin ",
+    " hosbes ",
+    " burcak ",
+    " benimo ",
+    " gong ",
+    " maximus ",
+    " topkek ",
+    " wanted ",
+    " alaska frigo ",
+)
+_BIM_DORITOS_CORE: tuple[str, ...] = (" taco ", " nacho ")
+_BIM_LAYS_CORE: tuple[str, ...] = (
+    " klasik ",
+    " classic ",
+    " original ",
+    " orijinal ",
+    " baharatli ",
+    " mevsim yesillikli ",
+    " mevsim yesillikleri ",
+    " firindan ",
+)
+_BIM_RUFFLES_CORE: tuple[str, ...] = (
+    " klasik ",
+    " classic ",
+    " original ",
+    " originals ",
+    " orijinal ",
+    " ketcap ",
+    " ketcapli ",
+)
+_BIM_CHIP_BRANDS: tuple[str, ...] = (" cheetos ", " patos ", " cerezza ", " cipso ")
+_BIM_HARIBO_CORE: tuple[str, ...] = (" altin ayicik ", " goldbears ", " starmix ", " happy cola ")
+_BIM_GLOBAL_BARS: tuple[str, ...] = (" snickers ", " twix ", " bounty ", " toblerone ")
+_BIM_MAGNUM_CORE: tuple[str, ...] = (
+    " classic ",
+    " klasik ",
+    " badem ",
+    " almond ",
+    " beyaz ",
+    " white ",
+    " double ",
+)
+_BIM_SPREADS: tuple[str, ...] = (" nutella ", " sarelle ")
+_BIM_KAHVE_DUNYASI_CORE: tuple[str, ...] = (" gofrik ", " bonte ", " tambol ")
 
 # Supermarket private-label brands that should not be promoted to "⭐ Sana Özel"
 STORE_OWN_BRANDS: frozenset[str] = frozenset(
@@ -342,7 +417,120 @@ SUBLINE_GROUPS: list[tuple[set[str], dict[str, str]]] = [
         {"fun", "egg", "eggs", "cornet", "popsy", "ogopogo", "farm", "dino", "hoppo"},
         {"eggs": "egg"},
     ),
+    # Bakery / pastry sub-lines (prevent simit vs kruvasan vs berliner vs borek leaks)
+    (
+        {"simit", "kruvasan", "berliner", "borek", "pogaca", "acma", "donut", "ekler", "muffin", "waffle"},
+        {"croissant": "kruvasan", "boregi": "borek"},
+    ),
 ]
+
+
+def _is_bim_ultra_mainstream(offer: Offer) -> bool:
+    """Return True ONLY for permanent everyday BİM shelf staples (rejecting seasonal/specialty/aktüel items)."""
+    hay = _norm_interest_text(offer)
+    if any(p in hay for p in BIM_NON_MAINSTREAM_PHRASES):
+        return False
+    if " eti " in hay and any(p in hay for p in _BIM_ETI_CORE_LINES):
+        return True
+    if " doritos " in hay and any(p in hay for p in _BIM_DORITOS_CORE):
+        return True
+    if (" lays " in hay or " lay s " in hay) and any(p in hay for p in _BIM_LAYS_CORE):
+        return True
+    if " ruffles " in hay and any(p in hay for p in _BIM_RUFFLES_CORE):
+        return True
+    if any(p in hay for p in _BIM_CHIP_BRANDS):
+        return True
+    if " haribo " in hay and any(p in hay for p in _BIM_HARIBO_CORE):
+        return True
+    if " tadelle " in hay:
+        return True
+    if any(p in hay for p in _BIM_GLOBAL_BARS):
+        return True
+    if " magnum " in hay and any(p in hay for p in _BIM_MAGNUM_CORE):
+        return True
+    if " cornetto " in hay:
+        return True
+    if any(p in hay for p in _BIM_SPREADS):
+        return True
+    if " kahve dunyasi " in hay and any(p in hay for p in _BIM_KAHVE_DUNYASI_CORE):
+        return True
+    return False
+
+
+def _is_aktuel_offer(offer: Offer) -> bool:
+    return offer.source == "bim.com.tr" or offer.source.startswith("indirimcipanda.com")
+
+
+def _is_past_launch_aktuel(offer: Offer, ref_today: date) -> bool:
+    return _is_aktuel_offer(offer) and offer.valid_from is not None and offer.valid_from < ref_today
+
+
+def _is_expired_hot_aktuel(
+    offer: Offer,
+    ref_today: date,
+    diff_pct: Optional[float] = None,
+    tier: Optional[str] = None,
+) -> bool:
+    """Return True if offer is a hot aktüel deal whose launch day has already passed (likely sold out)."""
+    if not _is_past_launch_aktuel(offer, ref_today):
+        return False
+    if offer.market == "BİM":
+        return True
+    if diff_pct is not None and diff_pct <= -20.0:
+        return True
+    if offer.discount_pct_own is not None and offer.discount_pct_own >= 20.0:
+        return True
+    eff_disc = _effective_promo_discount_pct(offer)
+    if eff_disc is not None and eff_disc >= 20.0:
+        return True
+    if tier == "EXTREME":
+        return True
+    return False
+
+
+def _fmt_pack_weight(val: float, unit: str) -> str:
+    if abs(val - round(val)) < 0.05:
+        return f"{int(round(val))}{unit}"
+    return f"{val:.1f}{unit}"
+
+
+def _build_rival_pack_info(target: Offer, rival: Optional[Offer]) -> tuple[int, str, Optional[float]]:
+    """Return (pack_count, pack_label, equiv_price_for_target) for a matched rival."""
+    if rival is None:
+        return 1, "", None
+
+    t_pack = max(1, extract_pack_count(target.product_name))
+    c_pack = max(1, extract_pack_count(rival.product_name))
+
+    if (
+        target.gram_or_ml
+        and rival.gram_or_ml
+        and target.gram_or_ml > 0
+        and rival.gram_or_ml > 0
+        and rival.tl_per_kg_or_l
+    ):
+        ratio = max(target.gram_or_ml, rival.gram_or_ml) / min(target.gram_or_ml, rival.gram_or_ml)
+        diff_weight = abs(rival.gram_or_ml - target.gram_or_ml) > 1e-6
+        pack_label = ""
+        if c_pack >= 2:
+            per_piece = rival.gram_or_ml / c_pack
+            pack_label = f"{c_pack}x{_fmt_pack_weight(per_piece, rival.unit_kind)}"
+        elif ratio >= 1.5:
+            pack_label = _fmt_pack_weight(rival.gram_or_ml, rival.unit_kind)
+        equiv_price = round(rival.tl_per_kg_or_l * target.gram_or_ml / 1000.0, 2) if diff_weight else None
+        return c_pack, pack_label, equiv_price
+
+    if not target.gram_or_ml and not rival.gram_or_ml:
+        pack_label = f"{c_pack}'li" if c_pack >= 2 else ""
+        equiv_price = (
+            round(rival.effective_unit_price / c_pack * t_pack, 2)
+            if (c_pack >= 2 and c_pack != t_pack)
+            else None
+        )
+        return c_pack, pack_label, equiv_price
+
+    pack_label = f"{c_pack}'li" if c_pack >= 2 else ""
+    return c_pack, pack_label, None
 
 
 def _raw_tokens(offer: Offer) -> set[str]:
@@ -362,6 +550,15 @@ def _has_product_conflict(target: Offer, cand: Offer) -> bool:
         {"patlamis", "popcorn"},
         {"salep"},
         {"dondurma"},
+        {"truf", "truffle"},
+        {"simit"},
+        {"kruvasan", "croissant"},
+        {"berliner"},
+        {"borek", "boregi"},
+        {"pogaca"},
+        {"acma"},
+        {"surup", "surubu", "syrup"},
+        {"tatlandirici", "stevia"},
     )
     for grp in asymmetric_groups:
         if bool(t_toks & grp) != bool(c_toks & grp):
@@ -406,10 +603,28 @@ def _core_tokens(offer: Offer) -> set[str]:
     return toks
 
 
-def _find_rivals(target: Offer, active_pool: list[Offer]) -> tuple[Optional[Offer], Optional[Offer]]:
+def _find_rivals(
+    target: Offer,
+    active_pool: list[Offer],
+    today: Optional[date] = None,
+    bim_corroborated_keys: Optional[set[str]] = None,
+) -> tuple[Optional[Offer], Optional[Offer]]:
     """Return (cheapest_overall_rival, cheapest_cash_single_rival)."""
+    ref_today = today or datetime.now().date()
+    if bim_corroborated_keys is None:
+        bim_corroborated_keys = {
+            o.normalized_key
+            for o in active_pool
+            if o.market == "BİM"
+            and o.source == "bim.com.tr"
+            and o.normalized_key
+            and not _is_expired_hot_aktuel(o, ref_today)
+        }
+
     target_brand = ascii_fold(target.brand).strip()
     target_tokens = _core_tokens(target)
+    target_is_combo = is_combo_bundle(target.product_name)
+    t_pack = max(1, extract_pack_count(target.product_name))
     retail_matches: list[tuple[float, float, str, Offer]] = []
     aggregator_matches: list[tuple[float, float, str, Offer]] = []
 
@@ -417,6 +632,20 @@ def _find_rivals(target: Offer, active_pool: list[Offer]) -> tuple[Optional[Offe
         if cand.market == target.market:
             continue
         if cand.unit_kind != target.unit_kind:
+            continue
+
+        # BİM rival restriction: permanent ultra-mainstream shelf staples only, never expired aktüel
+        if cand.market == "BİM":
+            if not _is_bim_ultra_mainstream(cand):
+                continue
+            if _is_expired_hot_aktuel(cand, ref_today):
+                continue
+        elif _is_expired_hot_aktuel(cand, ref_today):
+            continue
+
+        # Never match a combo bundle against a single SKU
+        cand_is_combo = is_combo_bundle(cand.product_name)
+        if target_is_combo != cand_is_combo:
             continue
 
         matched = cand.normalized_key == target.normalized_key
@@ -451,6 +680,10 @@ def _find_rivals(target: Offer, active_pool: list[Offer]) -> tuple[Optional[Offe
             if min_w > 0 and (max_w / min_w) > 4.0:
                 continue
 
+        c_pack = max(1, extract_pack_count(cand.product_name))
+        if (target_is_combo or cand_is_combo) and t_pack != c_pack:
+            continue
+
         if target.tl_per_kg_or_l and cand.tl_per_kg_or_l:
             metric = cand.tl_per_kg_or_l
             ref_metric = target.tl_per_kg_or_l
@@ -460,10 +693,14 @@ def _find_rivals(target: Offer, active_pool: list[Offer]) -> tuple[Optional[Offe
             ref_metric = target.effective_unit_price
             mode = "unit"
         elif not target.gram_or_ml and not cand.gram_or_ml:
-            metric = cand.effective_unit_price
-            ref_metric = target.effective_unit_price
+            metric = cand.effective_unit_price / c_pack
+            ref_metric = target.effective_unit_price / t_pack
             mode = "unit"
         else:
+            continue
+
+        # Also block past-launch-day aktüel items whose brochure price is a hot discount (>=20% below target)
+        if _is_past_launch_aktuel(cand, ref_today) and ref_metric > 0 and metric <= 0.80 * ref_metric:
             continue
 
         entry = (metric, ref_metric, mode, cand)
@@ -471,6 +708,55 @@ def _find_rivals(target: Offer, active_pool: list[Offer]) -> tuple[Optional[Offe
             aggregator_matches.append(entry)
         else:
             retail_matches.append(entry)
+
+    # Guard against antique/stale uncorroborated BİM marketfiyati.org.tr ghost low outliers.
+    if retail_matches:
+        bim_mf_uncorr: list[tuple[float, float, str, Offer]] = []
+        other_retail: list[tuple[float, float, str, Offer]] = []
+        for entry in retail_matches:
+            _, _, _, cand = entry
+            if (
+                cand.market == "BİM"
+                and cand.source.startswith("marketfiyati.org.tr")
+                and (not cand.normalized_key or cand.normalized_key not in bim_corroborated_keys)
+            ):
+                bim_mf_uncorr.append(entry)
+            else:
+                other_retail.append(entry)
+
+        if bim_mf_uncorr:
+            filtered_bim_mf: list[tuple[float, float, str, Offer]] = []
+            for metric, ref_metric, mode, cand in bim_mf_uncorr:
+                same_mode_non_bim = [
+                    (m, c) for m, _, r_mode, c in other_retail if r_mode == mode and c.market != "BİM"
+                ]
+                cash_by_market: dict[str, float] = {}
+                all_by_market: dict[str, float] = {}
+                for rm, rc in same_mode_non_bim:
+                    prev_all = all_by_market.get(rc.market)
+                    if prev_all is None or rm < prev_all:
+                        all_by_market[rc.market] = rm
+                    if rc.condition_type == ConditionType.CASH_SINGLE:
+                        prev_cash = cash_by_market.get(rc.market)
+                        if prev_cash is None or rm < prev_cash:
+                            cash_by_market[rc.market] = rm
+                peer_by_market = cash_by_market or all_by_market
+                if len(peer_by_market) >= 2:
+                    baseline = min(peer_by_market.values())
+                elif len(peer_by_market) == 1:
+                    if (
+                        target.market != "BİM"
+                        and (target.discount_pct_own or 0.0) < 20.0
+                        and target.condition_type == ConditionType.CASH_SINGLE
+                    ):
+                        baseline = min(*peer_by_market.values(), ref_metric)
+                    else:
+                        baseline = next(iter(peer_by_market.values()))
+                else:
+                    baseline = ref_metric
+                if metric >= BIM_ANTIQUE_OUTLIER_RATIO * baseline:
+                    filtered_bim_mf.append((metric, ref_metric, mode, cand))
+            retail_matches = other_retail + filtered_bim_mf
 
     # Guard against noisy web-aggregator low outliers (e.g. a 1-unit price sitting on a 3-pack page).
     if aggregator_matches and retail_matches:
@@ -598,9 +884,23 @@ def evaluate_offers(
     thresholds = cfg.get("thresholds", {})
     extreme_pct = float(thresholds.get("extreme_pct", 30.0))
     normal_pct = float(thresholds.get("normal_pct", 10.0))
+    ref_today = today or datetime.now().date()
 
-    # Active pool excludes pure UPCOMING deals so upcoming items are judged against today's live market
-    active_pool = [o for o in offers if o.status != OfferStatus.UPCOMING]
+    # Live bim.com.tr keys (not upcoming, not expired past-launch-day aktüel) corroborate BİM marketfiyati offers
+    bim_corroborated_keys = {
+        o.normalized_key
+        for o in offers
+        if o.market == "BİM"
+        and o.source == "bim.com.tr"
+        and o.status != OfferStatus.UPCOMING
+        and o.normalized_key
+        and not _is_expired_hot_aktuel(o, ref_today)
+    }
+
+    # Active pool excludes UPCOMING deals and expired past-launch-day hot aktüel deals
+    active_pool = [
+        o for o in offers if o.status != OfferStatus.UPCOMING and not _is_expired_hot_aktuel(o, ref_today)
+    ]
 
     evaluated_active: list[EvaluatedOffer] = []
     featured_scored: list[tuple[int, EvaluatedOffer]] = []
@@ -609,7 +909,12 @@ def evaluate_offers(
     for o in offers:
         if o.market in AGGREGATOR_MARKETS:
             continue
-        rival_overall, rival_cash = _find_rivals(o, active_pool)
+        rival_overall, rival_cash = _find_rivals(
+            o,
+            active_pool,
+            today=ref_today,
+            bim_corroborated_keys=bim_corroborated_keys,
+        )
         # If target is CASH_SINGLE and only a conditional POINTS_CASHBACK/MULTI_BUY rival beats/matches it,
         # benchmark against cheapest CASH_SINGLE rival so real cash deals aren't masked by points promos.
         if (
@@ -684,8 +989,14 @@ def evaluate_offers(
         if rival is not None:
             if o.tl_per_kg_or_l and rival.tl_per_kg_or_l:
                 diff_pct = round((o.tl_per_kg_or_l - rival.tl_per_kg_or_l) / rival.tl_per_kg_or_l * 100.0, 1)
-            else:
+            elif o.gram_or_ml and rival.gram_or_ml and o.gram_or_ml == rival.gram_or_ml:
                 diff_pct = round((o.effective_unit_price - rival.effective_unit_price) / rival.effective_unit_price * 100.0, 1)
+            else:
+                t_pack = max(1, extract_pack_count(o.product_name))
+                c_pack = max(1, extract_pack_count(rival.product_name))
+                o_unit = o.effective_unit_price / t_pack
+                r_unit = rival.effective_unit_price / c_pack
+                diff_pct = round((o_unit - r_unit) / r_unit * 100.0, 1)
 
             if rival_overall is not None and rival_overall is not rival:
                 notes.append(f"Ayrıca {rival_overall.market} puan/çoklu kampanyada ({rival_overall.effective_unit_price:.2f} TL)")
@@ -759,12 +1070,39 @@ def evaluate_offers(
             else:
                 tier = "KARSILASTIRILAMADI"
 
+        # Suspicious/antique BİM marketfiyati.org.tr target guard
+        demoted_to_other = False
+        if (
+            o.status != OfferStatus.UPCOMING
+            and o.market == "BİM"
+            and o.source.startswith("marketfiyati.org.tr")
+        ):
+            corroborated = bool(o.normalized_key and o.normalized_key in bim_corroborated_keys)
+            if not corroborated and (
+                not _is_bim_ultra_mainstream(o) or (diff_pct is not None and diff_pct <= -35.0)
+            ):
+                if not o.is_snack_baseline or tier in ("EXTREME", "YETERSIZ"):
+                    tier = "OTHER"
+                    demoted_to_other = True
+                    notes.append("BİM marketfiyati fiyatı eski/stoksuz olabilir — mağaza stoğu doğrulanmalı")
+
+        # Hot Aktüel launch-day sell-out guard (past valid_from < today)
+        if o.status != OfferStatus.UPCOMING and _is_expired_hot_aktuel(
+            o, ref_today, diff_pct=diff_pct, tier=tier
+        ):
+            tier = "OTHER"
+            demoted_to_other = True
+            notes.append(
+                f"Aktüel satış günü geçti ({o.valid_from.strftime('%d.%m')}) — iyi indirimler genelde ilk gün tükenir"
+            )
+
         if o.extreme_only and tier != "EXTREME":
             continue
         if o.extreme_only and tier == "EXTREME":
             notes.append("Antep Fıstığı (Yalnızca Extreme+ kuralı)")
 
         interest_score, interest_tag = _classify_snack_interest(o)
+        rival_pack_count, rival_pack_label, rival_equiv_price = _build_rival_pack_info(o, rival)
 
         ev = EvaluatedOffer(
             offer=o,
@@ -774,6 +1112,9 @@ def evaluate_offers(
             cheapest_rival_unit_price=rival.effective_unit_price if rival else None,
             cheapest_rival_tl_per_kg=rival.tl_per_kg_or_l if rival else None,
             cheapest_rival_condition=rival.condition_type if rival else None,
+            cheapest_rival_pack_count=rival_pack_count,
+            cheapest_rival_pack_label=rival_pack_label,
+            cheapest_rival_equiv_price=rival_equiv_price,
             diff_pct=diff_pct,
             history_avg_tl_per_kg=hist_avg,
             history_min_tl_per_kg=hist_min,
@@ -815,7 +1156,7 @@ def evaluate_offers(
             upcoming_scored.append((interest_score, ev))
         else:
             # Skip non-discounted baselines from deal report unless they are genuinely cheaper than a rival
-            if o.is_snack_baseline and tier not in ("EXTREME", "YETERSIZ"):
+            if o.is_snack_baseline and tier not in ("EXTREME", "YETERSIZ") and not demoted_to_other:
                 continue
             if _is_featured_candidate(ev, interest_score, extreme_pct):
                 ev.is_featured = True
@@ -859,6 +1200,6 @@ def evaluate_offers(
         "yetersiz": sorted([e for e in evaluated_active if e.tier == "YETERSIZ"], key=sort_key),
         "normal": [],
         "zayif": sorted([e for e in evaluated_active if e.tier == "ZAYIF"], key=lambda x: -(x.diff_pct or 0.0)),
-        "karsilastirilamadi": [e for e in evaluated_active if e.tier == "KARSILASTIRILAMADI"],
+        "karsilastirilamadi": [e for e in evaluated_active if e.tier in ("KARSILASTIRILAMADI", "OTHER")],
         "upcoming": [ev for _, ev in sorted(upcoming_scored, key=upcoming_sort_key)],
     }
