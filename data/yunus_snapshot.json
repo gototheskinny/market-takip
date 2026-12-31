@@ -1,8 +1,8 @@
 {
   "version": 1,
   "market": "Yunus Online",
-  "generated_at_utc": "2026-12-31T05:15:23+00:00",
-  "raw_count": 232,
+  "generated_at_utc": "2026-12-31T14:15:37+00:00",
+  "raw_count": 229,
   "note": "8 kategori + 1 kampanya tarandı (baz + indirim karşılaştırma)",
   "verified_queries": [
     [
@@ -10,7 +10,27 @@
       0
     ],
     [
+      "toffifee",
+      1
+    ],
+    [
+      "merci red",
+      0
+    ],
+    [
+      "schogetten winter",
+      0
+    ],
+    [
+      "patiswiss cilek",
+      0
+    ],
+    [
       "kinder minik",
+      0
+    ],
+    [
+      "patiswiss butun",
       0
     ],
     [
@@ -18,7 +38,15 @@
       4
     ],
     [
-      "haribo starmix",
+      "haribo eksi",
+      3
+    ],
+    [
+      "haribo mix",
+      3
+    ],
+    [
+      "master nut",
       1
     ],
     [
@@ -34,12 +62,44 @@
       2
     ],
     [
+      "gol findik",
+      1
+    ],
+    [
       "freedo fantastico",
+      0
+    ],
+    [
+      "migros kids",
+      0
+    ],
+    [
+      "beyoglu istiklal",
+      0
+    ],
+    [
+      "panettone ore",
+      0
+    ],
+    [
+      "dr gerard",
+      0
+    ],
+    [
+      "lindt tablet",
       0
     ],
     [
       "master potato 2lii",
       0
+    ],
+    [
+      "master potato acili",
+      1
+    ],
+    [
+      "lindt milk",
+      1
     ],
     [
       "flipperz hello",
@@ -492,6 +552,30 @@
       "url": "https://www.yunusonline.com/eti-hosbes-misket-limonlu-kremali-gof-66-gr-p-21563",
       "poster_url": "",
       "normalized_key": "eti_hosbes_misket_limonlu_kremali_gof__66",
+      "is_snack_baseline": true,
+      "extreme_only": false
+    },
+    {
+      "market": "Yunus Online",
+      "source": "yunusonline.com",
+      "product_name": "ETI HOSBES GOF.H.CEVIZLI 70 GR",
+      "brand": "Eti",
+      "gram_or_ml": 70.0,
+      "unit_kind": "g",
+      "regular_price": null,
+      "checkout_price": 34.0,
+      "effective_unit_price": 34.0,
+      "tl_per_kg_or_l": 485.71,
+      "discount_pct_own": null,
+      "condition_type": "CASH_SINGLE",
+      "condition_text": "",
+      "min_qty": 1,
+      "status": "ACTIVE",
+      "valid_from": null,
+      "valid_to": null,
+      "url": "https://www.yunusonline.com/eti-hosbes-gof-h-cevizli-70-gr-p-22624",
+      "poster_url": "",
+      "normalized_key": "eti_hosbes_gof_cevizli__70",
       "is_snack_baseline": true,
       "extreme_only": false
     },
@@ -2514,6 +2598,30 @@
     {
       "market": "Yunus Online",
       "source": "yunusonline.com (arama)",
+      "product_name": "TOFFIFEE 125 GR",
+      "brand": "Tanımsız",
+      "gram_or_ml": 125.0,
+      "unit_kind": "g",
+      "regular_price": null,
+      "checkout_price": 117.9,
+      "effective_unit_price": 117.9,
+      "tl_per_kg_or_l": 943.2,
+      "discount_pct_own": null,
+      "condition_type": "CASH_SINGLE",
+      "condition_text": "",
+      "min_qty": 1,
+      "status": "ACTIVE",
+      "valid_from": null,
+      "valid_to": null,
+      "url": "https://www.yunusonline.com/toffifee-125-gr-p-175261",
+      "poster_url": "",
+      "normalized_key": "tanimsiz_toffifee__125",
+      "is_snack_baseline": true,
+      "extreme_only": false
+    },
+    {
+      "market": "Yunus Online",
+      "source": "yunusonline.com (arama)",
       "product_name": "TADELLE MAXINUT GOFRETLI FINDIKLI 32 GR",
       "brand": "Tadelle",
       "gram_or_ml": 32.0,
@@ -2586,6 +2694,78 @@
     {
       "market": "Yunus Online",
       "source": "yunusonline.com (arama)",
+      "product_name": "HARIBO FRIES EKSI 80 GR",
+      "brand": "Haribo",
+      "gram_or_ml": 80.0,
+      "unit_kind": "g",
+      "regular_price": null,
+      "checkout_price": 24.95,
+      "effective_unit_price": 24.95,
+      "tl_per_kg_or_l": 311.88,
+      "discount_pct_own": null,
+      "condition_type": "CASH_SINGLE",
+      "condition_text": "",
+      "min_qty": 1,
+      "status": "ACTIVE",
+      "valid_from": null,
+      "valid_to": null,
+      "url": "https://www.yunusonline.com/haribo-fries-eksi-80-gr-p-27464",
+      "poster_url": "",
+      "normalized_key": "haribo_fries_eksi__80",
+      "is_snack_baseline": true,
+      "extreme_only": false
+    },
+    {
+      "market": "Yunus Online",
+      "source": "yunusonline.com (arama)",
+      "product_name": "HARIBO LIKIRR EKSI 80 GR",
+      "brand": "Haribo",
+      "gram_or_ml": 80.0,
+      "unit_kind": "g",
+      "regular_price": null,
+      "checkout_price": 24.95,
+      "effective_unit_price": 24.95,
+      "tl_per_kg_or_l": 311.88,
+      "discount_pct_own": null,
+      "condition_type": "CASH_SINGLE",
+      "condition_text": "",
+      "min_qty": 1,
+      "status": "ACTIVE",
+      "valid_from": null,
+      "valid_to": null,
+      "url": "https://www.yunusonline.com/haribo-likirr-eksi-80-gr-p-27465",
+      "poster_url": "",
+      "normalized_key": "haribo_likirr_eksi__80",
+      "is_snack_baseline": true,
+      "extreme_only": false
+    },
+    {
+      "market": "Yunus Online",
+      "source": "yunusonline.com (arama)",
+      "product_name": "HARIBO EKSII MIAMI 70 GR",
+      "brand": "Tanımsız",
+      "gram_or_ml": 70.0,
+      "unit_kind": "g",
+      "regular_price": null,
+      "checkout_price": 24.95,
+      "effective_unit_price": 24.95,
+      "tl_per_kg_or_l": 356.43,
+      "discount_pct_own": null,
+      "condition_type": "CASH_SINGLE",
+      "condition_text": "",
+      "min_qty": 1,
+      "status": "ACTIVE",
+      "valid_from": null,
+      "valid_to": null,
+      "url": "https://www.yunusonline.com/haribo-eksii-miami-70-gr-p-166419",
+      "poster_url": "",
+      "normalized_key": "tanimsiz_haribo_eksii_miami__70",
+      "is_snack_baseline": true,
+      "extreme_only": false
+    },
+    {
+      "market": "Yunus Online",
+      "source": "yunusonline.com (arama)",
       "product_name": "HARİBO STARMIX 80 GR",
       "brand": "Haribo",
       "gram_or_ml": 80.0,
@@ -2604,6 +2784,78 @@
       "url": "https://www.yunusonline.com/haribo-starmix-80-gr-p-18998",
       "poster_url": "",
       "normalized_key": "haribo_starmix__80",
+      "is_snack_baseline": true,
+      "extreme_only": false
+    },
+    {
+      "market": "Yunus Online",
+      "source": "yunusonline.com (arama)",
+      "product_name": "HARIBO FIZZ MIX 70 GR",
+      "brand": "Haribo",
+      "gram_or_ml": 70.0,
+      "unit_kind": "g",
+      "regular_price": null,
+      "checkout_price": 24.95,
+      "effective_unit_price": 24.95,
+      "tl_per_kg_or_l": 356.43,
+      "discount_pct_own": null,
+      "condition_type": "CASH_SINGLE",
+      "condition_text": "",
+      "min_qty": 1,
+      "status": "ACTIVE",
+      "valid_from": null,
+      "valid_to": null,
+      "url": "https://www.yunusonline.com/haribo-fizz-mix-70-gr-p-26138",
+      "poster_url": "",
+      "normalized_key": "haribo_fizz_mix__70",
+      "is_snack_baseline": true,
+      "extreme_only": false
+    },
+    {
+      "market": "Yunus Online",
+      "source": "yunusonline.com (arama)",
+      "product_name": "HARIBO MY MIX 450 GR",
+      "brand": "Tanımsız",
+      "gram_or_ml": 450.0,
+      "unit_kind": "g",
+      "regular_price": null,
+      "checkout_price": 189.9,
+      "effective_unit_price": 189.9,
+      "tl_per_kg_or_l": 422.0,
+      "discount_pct_own": null,
+      "condition_type": "CASH_SINGLE",
+      "condition_text": "",
+      "min_qty": 1,
+      "status": "ACTIVE",
+      "valid_from": null,
+      "valid_to": null,
+      "url": "https://www.yunusonline.com/haribo-my-mix-450-gr-p-174747",
+      "poster_url": "",
+      "normalized_key": "tanimsiz_haribo_my_mix__450",
+      "is_snack_baseline": true,
+      "extreme_only": false
+    },
+    {
+      "market": "Yunus Online",
+      "source": "yunusonline.com (arama)",
+      "product_name": "MASTER NUT ANTEP FISTIK 140 GR",
+      "brand": "Master Nut",
+      "gram_or_ml": 140.0,
+      "unit_kind": "g",
+      "regular_price": null,
+      "checkout_price": 322.9,
+      "effective_unit_price": 322.9,
+      "tl_per_kg_or_l": 2306.43,
+      "discount_pct_own": null,
+      "condition_type": "CASH_SINGLE",
+      "condition_text": "",
+      "min_qty": 1,
+      "status": "ACTIVE",
+      "valid_from": null,
+      "valid_to": null,
+      "url": "https://www.yunusonline.com/master-nut-antep-fistik-140-gr-p-30877",
+      "poster_url": "",
+      "normalized_key": "master_nut_antep_fistik__140",
       "is_snack_baseline": true,
       "extreme_only": false
     },
@@ -2748,6 +3000,78 @@
       "url": "https://www.yunusonline.com/eti-popkek-mini-bit-cikolatali-162-gr-p-28115",
       "poster_url": "",
       "normalized_key": "eti_popkek_mini_bit_cikolatali__162",
+      "is_snack_baseline": true,
+      "extreme_only": false
+    },
+    {
+      "market": "Yunus Online",
+      "source": "yunusonline.com (arama)",
+      "product_name": "SAGRA GOL DRAJE SUTLU FINDIKLI 33 GR",
+      "brand": "Tanımsız",
+      "gram_or_ml": 33.0,
+      "unit_kind": "g",
+      "regular_price": null,
+      "checkout_price": 38.9,
+      "effective_unit_price": 38.9,
+      "tl_per_kg_or_l": 1178.79,
+      "discount_pct_own": null,
+      "condition_type": "CASH_SINGLE",
+      "condition_text": "",
+      "min_qty": 1,
+      "status": "ACTIVE",
+      "valid_from": null,
+      "valid_to": null,
+      "url": "https://www.yunusonline.com/sagra-gol-draje-sutlu-findikli-33-gr-p-176539",
+      "poster_url": "",
+      "normalized_key": "tanimsiz_sagra_gol_draje_sutlu_findikli__33",
+      "is_snack_baseline": true,
+      "extreme_only": false
+    },
+    {
+      "market": "Yunus Online",
+      "source": "yunusonline.com (arama)",
+      "product_name": "MASTER POTATO ACILI &BAHARATLI  160 GR",
+      "brand": "Master Potato",
+      "gram_or_ml": 160.0,
+      "unit_kind": "g",
+      "regular_price": null,
+      "checkout_price": 84.9,
+      "effective_unit_price": 84.9,
+      "tl_per_kg_or_l": 530.62,
+      "discount_pct_own": null,
+      "condition_type": "CASH_SINGLE",
+      "condition_text": "",
+      "min_qty": 1,
+      "status": "ACTIVE",
+      "valid_from": null,
+      "valid_to": null,
+      "url": "https://www.yunusonline.com/master-potato-acili-baharatli-160-gr-p-31465",
+      "poster_url": "",
+      "normalized_key": "master_potato_acili_baharatli__160",
+      "is_snack_baseline": true,
+      "extreme_only": false
+    },
+    {
+      "market": "Yunus Online",
+      "source": "yunusonline.com (arama)",
+      "product_name": "LINDT EXCELLENCE MILK EXTRA CREAMY 100 GR",
+      "brand": "Tanımsız",
+      "gram_or_ml": 100.0,
+      "unit_kind": "g",
+      "regular_price": null,
+      "checkout_price": 538.9,
+      "effective_unit_price": 538.9,
+      "tl_per_kg_or_l": 5389.0,
+      "discount_pct_own": null,
+      "condition_type": "CASH_SINGLE",
+      "condition_text": "",
+      "min_qty": 1,
+      "status": "ACTIVE",
+      "valid_from": null,
+      "valid_to": null,
+      "url": "https://www.yunusonline.com/lindt-excellence-milk-extra-creamy-100-gr-p-176820",
+      "poster_url": "",
+      "normalized_key": "tanimsiz_lindt_excellence_milk_extra_creamy__100",
       "is_snack_baseline": true,
       "extreme_only": false
     },
