@@ -1,7 +1,7 @@
 {
   "version": 1,
   "market": "Yunus Online",
-  "generated_at_utc": "2027-01-01T05:15:36+00:00",
+  "generated_at_utc": "2027-01-01T14:15:36+00:00",
   "raw_count": 228,
   "note": "8 kategori + 0 kampanya tarandı (baz + indirim karşılaştırma)",
   "verified_queries": [
@@ -22,16 +22,20 @@
       0
     ],
     [
-      "schogetten winter",
+      "patiswiss muzlu",
       0
     ],
     [
-      "kinder minik",
+      "schogetten winter",
       0
     ],
     [
       "patiswiss butun",
       0
+    ],
+    [
+      "luppo",
+      9
     ],
     [
       "tadelle",
@@ -50,16 +54,16 @@
       2
     ],
     [
-      "gol findik",
-      1
-    ],
-    [
       "freedo fantastico",
       0
     ],
     [
       "migros kids",
       0
+    ],
+    [
+      "gol findik",
+      1
     ],
     [
       "beyoglu istiklal",
@@ -75,6 +79,22 @@
     ],
     [
       "lindt tablet",
+      0
+    ],
+    [
+      "reyondan balli",
+      0
+    ],
+    [
+      "milango antep",
+      0
+    ],
+    [
+      "patiswiss naneli",
+      0
+    ],
+    [
+      "only krema",
       0
     ],
     [
@@ -103,26 +123,6 @@
     ],
     [
       "flipperz hello",
-      0
-    ],
-    [
-      "labeby miskets",
-      0
-    ],
-    [
-      "kahve dunyasi nello",
-      0
-    ],
-    [
-      "haribo friends",
-      0
-    ],
-    [
-      "snickers",
-      1
-    ],
-    [
-      "witors harry",
       0
     ]
   ],
@@ -2530,6 +2530,198 @@
     {
       "market": "Yunus Online",
       "source": "yunusonline.com (arama)",
+      "product_name": "SOLEN LUPPO 184 GR",
+      "brand": "Şölen",
+      "gram_or_ml": 184.0,
+      "unit_kind": "g",
+      "regular_price": null,
+      "checkout_price": 82.9,
+      "effective_unit_price": 82.9,
+      "tl_per_kg_or_l": 450.54,
+      "discount_pct_own": null,
+      "condition_type": "CASH_SINGLE",
+      "condition_text": "",
+      "min_qty": 1,
+      "status": "ACTIVE",
+      "valid_from": null,
+      "valid_to": null,
+      "url": "https://www.yunusonline.com/solen-luppo-184-gr-p-20008",
+      "poster_url": "",
+      "normalized_key": "solen_luppo__184",
+      "is_snack_baseline": true,
+      "extreme_only": false
+    },
+    {
+      "market": "Yunus Online",
+      "source": "yunusonline.com (arama)",
+      "product_name": "SOLEN LUPPO KARAMEL 182 GR",
+      "brand": "Şölen",
+      "gram_or_ml": 182.0,
+      "unit_kind": "g",
+      "regular_price": null,
+      "checkout_price": 82.9,
+      "effective_unit_price": 82.9,
+      "tl_per_kg_or_l": 455.49,
+      "discount_pct_own": null,
+      "condition_type": "CASH_SINGLE",
+      "condition_text": "",
+      "min_qty": 1,
+      "status": "ACTIVE",
+      "valid_from": null,
+      "valid_to": null,
+      "url": "https://www.yunusonline.com/solen-luppo-karamel-182-gr-p-25087",
+      "poster_url": "",
+      "normalized_key": "solen_luppo_karamel__182",
+      "is_snack_baseline": true,
+      "extreme_only": false
+    },
+    {
+      "market": "Yunus Online",
+      "source": "yunusonline.com (arama)",
+      "product_name": "SOLEN LUPPO SUFLE CIKOLATALI 40 GR",
+      "brand": "Tanımsız",
+      "gram_or_ml": 40.0,
+      "unit_kind": "g",
+      "regular_price": null,
+      "checkout_price": 25.0,
+      "effective_unit_price": 25.0,
+      "tl_per_kg_or_l": 625.0,
+      "discount_pct_own": null,
+      "condition_type": "CASH_SINGLE",
+      "condition_text": "",
+      "min_qty": 1,
+      "status": "ACTIVE",
+      "valid_from": null,
+      "valid_to": null,
+      "url": "https://www.yunusonline.com/solen-luppo-sufle-cikolatali-40-gr-p-34244",
+      "poster_url": "",
+      "normalized_key": "tanimsiz_solen_luppo_sufle_cikolatali__40",
+      "is_snack_baseline": true,
+      "extreme_only": false
+    },
+    {
+      "market": "Yunus Online",
+      "source": "yunusonline.com (arama)",
+      "product_name": "SOLEN LUPPO CILEKLI 182 GR.",
+      "brand": "Tanımsız",
+      "gram_or_ml": 182.0,
+      "unit_kind": "g",
+      "regular_price": null,
+      "checkout_price": 82.9,
+      "effective_unit_price": 82.9,
+      "tl_per_kg_or_l": 455.49,
+      "discount_pct_own": null,
+      "condition_type": "CASH_SINGLE",
+      "condition_text": "",
+      "min_qty": 1,
+      "status": "ACTIVE",
+      "valid_from": null,
+      "valid_to": null,
+      "url": "https://www.yunusonline.com/solen-luppo-cilekli-182-gr-p-155276",
+      "poster_url": "",
+      "normalized_key": "tanimsiz_solen_luppo_cilekli__182",
+      "is_snack_baseline": true,
+      "extreme_only": false
+    },
+    {
+      "market": "Yunus Online",
+      "source": "yunusonline.com (arama)",
+      "product_name": "SOLEN LUPPO ANTEP FISTIKLI 182 GR",
+      "brand": "Tanımsız",
+      "gram_or_ml": 182.0,
+      "unit_kind": "g",
+      "regular_price": null,
+      "checkout_price": 109.9,
+      "effective_unit_price": 109.9,
+      "tl_per_kg_or_l": 603.85,
+      "discount_pct_own": null,
+      "condition_type": "CASH_SINGLE",
+      "condition_text": "",
+      "min_qty": 1,
+      "status": "ACTIVE",
+      "valid_from": null,
+      "valid_to": null,
+      "url": "https://www.yunusonline.com/solen-luppo-antep-fistikli-182-gr-p-167649",
+      "poster_url": "",
+      "normalized_key": "tanimsiz_solen_luppo_antep_fistikli__182",
+      "is_snack_baseline": true,
+      "extreme_only": false
+    },
+    {
+      "market": "Yunus Online",
+      "source": "yunusonline.com (arama)",
+      "product_name": "SOLEN LUPPO 189 GR DOUBLE MARSMALLO",
+      "brand": "Tanımsız",
+      "gram_or_ml": 189.0,
+      "unit_kind": "g",
+      "regular_price": null,
+      "checkout_price": 92.9,
+      "effective_unit_price": 92.9,
+      "tl_per_kg_or_l": 491.53,
+      "discount_pct_own": null,
+      "condition_type": "CASH_SINGLE",
+      "condition_text": "",
+      "min_qty": 1,
+      "status": "ACTIVE",
+      "valid_from": null,
+      "valid_to": null,
+      "url": "https://www.yunusonline.com/solen-luppo-189-gr-double-marsmallo-p-176165",
+      "poster_url": "",
+      "normalized_key": "tanimsiz_solen_luppo_double_marsmallo__189",
+      "is_snack_baseline": true,
+      "extreme_only": false
+    },
+    {
+      "market": "Yunus Online",
+      "source": "yunusonline.com (arama)",
+      "product_name": "SOLEN LUPPO SAND.MINI SADE 55 GR",
+      "brand": "Tanımsız",
+      "gram_or_ml": 55.0,
+      "unit_kind": "g",
+      "regular_price": null,
+      "checkout_price": 29.9,
+      "effective_unit_price": 29.9,
+      "tl_per_kg_or_l": 543.64,
+      "discount_pct_own": null,
+      "condition_type": "CASH_SINGLE",
+      "condition_text": "",
+      "min_qty": 1,
+      "status": "ACTIVE",
+      "valid_from": null,
+      "valid_to": null,
+      "url": "https://www.yunusonline.com/solen-luppo-sand-mini-sade-55-gr-p-173609",
+      "poster_url": "",
+      "normalized_key": "tanimsiz_solen_luppo_sand_mini_sade__55",
+      "is_snack_baseline": true,
+      "extreme_only": false
+    },
+    {
+      "market": "Yunus Online",
+      "source": "yunusonline.com (arama)",
+      "product_name": "SOLEN LUPPO SAND.MINI KAKAO 55 GR",
+      "brand": "Tanımsız",
+      "gram_or_ml": 55.0,
+      "unit_kind": "g",
+      "regular_price": null,
+      "checkout_price": 29.9,
+      "effective_unit_price": 29.9,
+      "tl_per_kg_or_l": 543.64,
+      "discount_pct_own": null,
+      "condition_type": "CASH_SINGLE",
+      "condition_text": "",
+      "min_qty": 1,
+      "status": "ACTIVE",
+      "valid_from": null,
+      "valid_to": null,
+      "url": "https://www.yunusonline.com/solen-luppo-sand-mini-kakao-55-gr-p-173608",
+      "poster_url": "",
+      "normalized_key": "tanimsiz_solen_luppo_sand_mini_kakao__55",
+      "is_snack_baseline": true,
+      "extreme_only": false
+    },
+    {
+      "market": "Yunus Online",
+      "source": "yunusonline.com (arama)",
       "product_name": "TADELLE MAXINUT GOFRETLI FINDIKLI 32 GR",
       "brand": "Tadelle",
       "gram_or_ml": 32.0,
@@ -2812,30 +3004,6 @@
       "url": "https://www.yunusonline.com/lindt-excellence-milk-extra-creamy-100-gr-p-176820",
       "poster_url": "",
       "normalized_key": "tanimsiz_lindt_excellence_milk_extra_creamy__100",
-      "is_snack_baseline": true,
-      "extreme_only": false
-    },
-    {
-      "market": "Yunus Online",
-      "source": "yunusonline.com (arama)",
-      "product_name": "SNICKERS 50 GR.",
-      "brand": "Snickers",
-      "gram_or_ml": 50.0,
-      "unit_kind": "g",
-      "regular_price": null,
-      "checkout_price": 49.9,
-      "effective_unit_price": 49.9,
-      "tl_per_kg_or_l": 998.0,
-      "discount_pct_own": null,
-      "condition_type": "CASH_SINGLE",
-      "condition_text": "",
-      "min_qty": 1,
-      "status": "ACTIVE",
-      "valid_from": null,
-      "valid_to": null,
-      "url": "https://www.yunusonline.com/snickers-50-gr-p-20870",
-      "poster_url": "",
-      "normalized_key": "snickers__50",
       "is_snack_baseline": true,
       "extreme_only": false
     }
