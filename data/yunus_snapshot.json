@@ -1,10 +1,14 @@
 {
   "version": 1,
   "market": "Yunus Online",
-  "generated_at_utc": "2027-01-01T14:15:36+00:00",
+  "generated_at_utc": "2027-01-02T05:15:35+00:00",
   "raw_count": 228,
   "note": "8 kategori + 0 kampanya tarandı (baz + indirim karşılaştırma)",
   "verified_queries": [
+    [
+      "haribo best",
+      0
+    ],
     [
       "haribo sirinler",
       0
@@ -14,23 +18,11 @@
       1
     ],
     [
-      "merci red",
-      0
-    ],
-    [
-      "patiswiss cilek",
-      0
-    ],
-    [
       "patiswiss muzlu",
       0
     ],
     [
       "schogetten winter",
-      0
-    ],
-    [
-      "patiswiss butun",
       0
     ],
     [
@@ -42,16 +34,16 @@
       4
     ],
     [
+      "haribo berry",
+      0
+    ],
+    [
       "lays tarcinli",
       0
     ],
     [
       "eti popkek",
       12
-    ],
-    [
-      "lays mevsim",
-      2
     ],
     [
       "freedo fantastico",
@@ -98,6 +90,10 @@
       0
     ],
     [
+      "glories date",
+      0
+    ],
+    [
       "master potato 2lii",
       0
     ],
@@ -123,6 +119,10 @@
     ],
     [
       "flipperz hello",
+      0
+    ],
+    [
+      "labeby miskets",
       0
     ]
   ],
